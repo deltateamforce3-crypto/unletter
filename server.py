@@ -58,7 +58,7 @@ FILES = {
     "/icon-180.png": ("icon-180.png", "image/png"),
     "/icon-512.png": ("icon-512.png", "image/png"),
     **{f"/{name}.js": (f"{name}.js", "text/javascript; charset=utf-8")
-       for name in ("app", "lib", "i18n", "examples", "prefs", "guide", "sw")},
+       for name in ("app", "lib", "i18n", "files", "examples", "prefs", "guide", "sw")},
     **{f"/lang/{f.name}": (f"lang/{f.name}", "text/plain; charset=utf-8")
        for f in (STATIC / "lang").glob("*.txt")},
 }
@@ -348,7 +348,9 @@ def read_letter(d: dict) -> dict:
         today = date.fromisoformat(d.get("today", ""))
     except (TypeError, ValueError):
         today = date.today()
-    source, files = None, d.get("files")
+    source, extra, files = None, _s(d.get("text"), MAX_TEXT + 1), d.get("files")
+    if len(extra) > MAX_TEXT:
+        raise AppError(413, "That's too much text for one letter. Try part of it.")
     if files:
         if not isinstance(files, list) or not all(isinstance(f, dict) for f in files):
             raise AppError(400, "Those files didn't upload properly. Try again.")
@@ -370,12 +372,13 @@ def read_letter(d: dict) -> dict:
             raise AppError(413, "Those files are over 3 MB together. Try fewer or smaller ones.")
         parts.append({"text": "Read this letter and make the plan."})
         rule = "copy out all the readable text of the letter, in its original language."
+        if extra:       # typed or pasted alongside the photos
+            parts.append({"text": f"This is also part of the letter:\n\n<letter>\n{extra}\n</letter>"})
+            rule += " Leave out the part between the <letter> tags."
     else:
-        source = _s(d.get("text"), MAX_TEXT + 1)
+        source = extra
         if len(source) < 20:
             raise AppError(400, "Add a photo, or paste a bit more of the letter.")
-        if len(source) > MAX_TEXT:
-            raise AppError(413, "That's too much text for one letter. Try part of it.")
         parts = [{"text": "Read this letter and make the plan.\n\n<letter>\n"
                           + source + "\n</letter>"}]
         rule = "leave empty."
@@ -384,6 +387,8 @@ def read_letter(d: dict) -> dict:
         raw = json.loads(gemini(system, parts, PLAN_SCHEMA))
     except json.JSONDecodeError:
         raise AppError(502, "The answer came back garbled. Try again.")
+    if files and extra and isinstance(raw, dict):
+        raw["transcript"] = f"{_s(raw.get('transcript'), MAX_TEXT)}\n\n{extra}"[-MAX_TEXT:]
     return clean_plan(raw, source)
 
 

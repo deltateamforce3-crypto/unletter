@@ -49,15 +49,18 @@
               <div class="pick">
                 <span class="on-phone"><input id="camera" class="sr" type="file" accept="image/*" capture="environment"><label for="camera" class="button">Take a photo</label></span>
                 <span class="on-phone"><input id="photos" class="sr" type="file" accept="image/*" multiple><label for="photos" class="button">Choose from your photos</label></span>
-                <span class="on-phone"><input id="pdf" class="sr" type="file" accept="application/pdf"><label for="pdf" class="button quiet">Choose a PDF</label></span>
-                <span class="on-computer"><input id="file" class="sr" type="file" accept="image/*,application/pdf" multiple><label for="file" class="button">Choose files</label></span>
+                <span class="on-phone"><input id="phoneFile" class="sr" type="file" accept="image/*,application/pdf,text/plain,.docx,.odt,.txt,.md,.html,.htm" multiple><label for="phoneFile" class="button quiet">Choose files</label></span>
+                <span class="on-computer"><input id="file" class="sr" type="file" accept="image/*,application/pdf,text/plain,.docx,.odt,.txt,.md,.html,.htm" multiple><label for="file" class="button">Choose files</label></span>
                 <span class="on-computer" id="folderWrap"><input id="folder" class="sr" type="file" webkitdirectory><label for="folder" class="button quiet">Choose a folder</label></span>
+                <span class="on-computer" id="webcamWrap"><button id="webcamGo" type="button" class="button quiet">Use the camera</button></span>
+                <span><button id="pasteGo" type="button" class="button quiet">Paste what you copied</button></span>
                 <span class="on-computer">or drop them here</span>
               </div>
+              <p class="small">You can mix photos, PDFs, Word documents and text in one letter.</p>
               <ol id="pages" class="pages" hidden></ol>
             </div>
             <details id="pasteBox">
-              <summary>Paste the text instead</summary>
+              <summary>Type or paste text</summary>
               <label for="text" class="sr">Text of the letter</label>
               <textarea id="text" rows="7" maxlength="30000"></textarea>
             </details>
@@ -76,6 +79,9 @@
           <button type="button" class="envelope" data-example="bill"><strong>An unpaid water bill</strong><span>Find the help hidden in the small print</span></button>
           <button type="button" class="envelope" data-example="school"><strong>A school trip</strong><span>A form, a fee and three dates</span></button>
           <button type="button" class="envelope" data-example="scam"><strong>A parcel notice</strong><span>Something isn't right with this one</span></button>
+          <button type="button" class="envelope" data-example="clinic"><strong>A hospital appointment</strong><span>What to bring and how to change it</span></button>
+          <button type="button" class="envelope" data-example="rent"><strong>A rent increase</strong><span>How much, from when, and how to reply</span></button>
+          <button type="button" class="envelope" data-example="parking"><strong>A parking fine</strong><span>Pay less if you pay early, or challenge it</span></button>
           <p class="small">New here? <a href="/guide.html">Practise with a pretend letter first</a>.</p>
         </section>
       </div>
@@ -191,6 +197,15 @@
     <div class="row">
       <button id="folderAdd" type="button" class="button">Add to my letter</button>
       <button id="folderCancel" type="button" class="button quiet">Cancel</button>
+    </div>
+  </dialog>
+  <dialog id="webcam" aria-labelledby="webcamTitle">
+    <h2 id="webcamTitle">Use the camera</h2>
+    <video id="webcamVideo" autoplay playsinline muted></video>
+    <p id="webcamStatus" role="status" aria-live="polite"></p>
+    <div class="row">
+      <button id="webcamSnap" type="button" class="button">Take a photo</button>
+      <button id="webcamClose" type="button" class="button quiet">Close</button>
     </div>
   </dialog>
   <dialog id="cover" aria-labelledby="coverTitle">

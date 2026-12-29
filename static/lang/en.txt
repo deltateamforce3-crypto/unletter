@@ -10,11 +10,11 @@ Get the next step.
 Add a bill, form or official letter. You'll get what it means, when it's due and what to do, in plain words.
 Take a photo
 Choose from your photos
-Choose a PDF
+Use the camera
 Choose files
 Choose a folder
 or drop them here
-Paste the text instead
+Type or paste text
 Text of the letter
 Read my letter
 Cancel
@@ -84,12 +84,12 @@ Something went wrong. Try again.
 This device is out of space, so your last change wasn't saved.
 You can add up to {n} pages at a time.
 PDFs can be up to 3 MB. Try a smaller one, or photograph the pages.
-That file couldn't be opened. Use a photo (JPG or PNG) or a PDF.
+That file couldn't be opened. Use a photo, PDF, Word document or text file.
 Page {n}
 Cover details
 Remove
 Those pages are too big together. Remove one and try again.
-There are no photos or PDFs in that folder.
+There are no files Unletter can read in that folder.
 Reading your letter. This can take a minute or two.
 Still reading. Longer letters take more time.
 Add a photo or paste the text first.
@@ -147,3 +147,14 @@ There wasn't enough readable text to make a plan. Try a clearer photo, or paste 
 Add a photo, or paste a bit more of the letter.
 Unletter has reached its limit for today. Come back tomorrow.
 You've reached the hourly limit. Try again later.
+Paste what you copied
+You can mix photos, PDFs, Word documents and text in one letter.
+The camera isn't available. Allow it in your browser settings, or choose a photo instead.
+That's too much text for one letter. Try part of it.
+There was nothing to paste. Copy your letter first.
+A hospital appointment
+What to bring and how to change it
+A rent increase
+How much, from when, and how to reply
+A parking fine
+Pay less if you pay early, or challenge it

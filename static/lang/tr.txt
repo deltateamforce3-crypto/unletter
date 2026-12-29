@@ -10,11 +10,11 @@ Ne yapacağınızı öğrenin.
 Bir fatura, form veya resmî mektup ekleyin. Ne anlama geldiğini, son tarihini ve ne yapmanız gerektiğini basit sözlerle öğrenin.
 Fotoğraf çek
 Fotoğraflarınızdan seçin
-PDF seç
+Kamerayı kullan
 Dosya seç
 Klasör seç
 veya buraya bırakın
-Metni yapıştır
+Metin yaz veya yapıştır
 Mektubun metni
 Mektubumu oku
 İptal
@@ -84,12 +84,12 @@ Bir sorun oldu. Yeniden deneyin.
 Bu cihazda yer kalmadı, son değişikliğiniz kaydedilmedi.
 Bir seferde en fazla {n} sayfa ekleyebilirsiniz.
 PDF en fazla 3 MB olabilir. Daha küçük bir dosya deneyin veya sayfaların fotoğrafını çekin.
-Bu dosya açılamadı. Bir fotoğraf (JPG veya PNG) ya da PDF kullanın.
+Bu dosya açılamadı. Bir fotoğraf, PDF, Word belgesi veya metin dosyası kullanın.
 Sayfa {n}
 Bilgileri kapat
 Kaldır
 Bu sayfalar birlikte çok büyük. Birini kaldırıp yeniden deneyin.
-Bu klasörde fotoğraf veya PDF yok.
+Bu klasörde Unletter'ın okuyabileceği dosya yok.
 Mektubunuz okunuyor. Bir iki dakika sürebilir.
 Hâlâ okunuyor. Uzun mektuplar daha çok zaman alır.
 Önce bir fotoğraf ekleyin veya metni yapıştırın.
@@ -147,3 +147,14 @@ Plan yapmaya yetecek okunaklı metin yoktu. Daha net bir fotoğraf deneyin veya 
 Bir fotoğraf ekleyin veya mektuptan biraz daha yapıştırın.
 Unletter bugünkü sınırına ulaştı. Yarın yeniden gelin.
 Saatlik sınıra ulaştınız. Daha sonra yeniden deneyin.
+Kopyaladığınızı yapıştırın
+Bir mektupta fotoğraf, PDF, Word belgesi ve metni bir arada kullanabilirsiniz.
+Kamera kullanılamıyor. Tarayıcı ayarlarından izin verin veya bir fotoğraf seçin.
+Bir mektup için çok fazla metin. Bir bölümünü deneyin.
+Yapıştırılacak bir şey yoktu. Önce mektubunuzu kopyalayın.
+Hastane randevusu
+Ne getirmeli ve nasıl değiştirmeli
+Kira artışı
+Ne kadar, ne zamandan ve nasıl yanıt verilir
+Park cezası
+Erken ödeyin, az ödeyin veya itiraz edin

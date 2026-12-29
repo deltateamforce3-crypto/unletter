@@ -10,11 +10,11 @@ Saiba o que fazer.
 Adicione uma conta, um formulário ou uma carta oficial. Você saberá o que significa, até quando e o que fazer, em palavras simples.
 Tirar uma foto
 Escolher das suas fotos
-Escolher um PDF
+Usar a câmera
 Escolher arquivos
 Escolher uma pasta
 ou solte-os aqui
-Colar o texto
+Digitar ou colar texto
 Texto da carta
 Ler minha carta
 Cancelar
@@ -84,12 +84,12 @@ Algo deu errado. Tente de novo.
 Este aparelho está sem espaço, então sua última mudança não foi salva.
 Você pode adicionar até {n} páginas por vez.
 PDFs podem ter até 3 MB. Tente um menor ou fotografe as páginas.
-Não foi possível abrir esse arquivo. Use uma foto (JPG ou PNG) ou um PDF.
+Não foi possível abrir esse arquivo. Use uma foto, um PDF, um documento do Word ou um arquivo de texto.
 Página {n}
 Cobrir dados
 Remover
 Essas páginas juntas são grandes demais. Remova uma e tente de novo.
-Não há fotos nem PDFs nessa pasta.
+Não há arquivos que o Unletter possa ler nessa pasta.
 Lendo sua carta. Pode levar um ou dois minutos.
 Ainda lendo. Cartas longas demoram mais.
 Primeiro adicione uma foto ou cole o texto.
@@ -147,3 +147,14 @@ Não havia texto legível suficiente para um plano. Tente uma foto mais nítida 
 Adicione uma foto ou cole um pouco mais da carta.
 O Unletter chegou ao limite de hoje. Volte amanhã.
 Você chegou ao limite por hora. Tente mais tarde.
+Colar o que você copiou
+Você pode misturar fotos, PDFs, documentos do Word e texto na mesma carta.
+A câmera não está disponível. Permita nas configurações do navegador ou escolha uma foto.
+É texto demais para uma carta. Tente uma parte.
+Não havia nada para colar. Copie sua carta primeiro.
+Uma consulta no hospital
+O que levar e como mudar a data
+Um aumento do aluguel
+Quanto, a partir de quando e como responder
+Uma multa de estacionamento
+Pague menos se pagar cedo, ou conteste

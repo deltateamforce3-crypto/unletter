@@ -10,11 +10,11 @@ Wissen, was zu tun ist.
 Fügen Sie eine Rechnung, ein Formular oder einen amtlichen Brief hinzu. Sie erfahren in einfachen Worten, was er bedeutet, bis wann und was zu tun ist.
 Foto aufnehmen
 Aus Ihren Fotos wählen
-PDF wählen
+Kamera benutzen
 Dateien wählen
 Ordner wählen
 oder hier ablegen
-Text einfügen
+Text schreiben oder einfügen
 Text des Briefs
 Meinen Brief lesen
 Abbrechen
@@ -84,12 +84,12 @@ Etwas ist schiefgelaufen. Versuchen Sie es erneut.
 Auf diesem Gerät ist kein Platz mehr. Ihre letzte Änderung wurde nicht gespeichert.
 Sie können bis zu {n} Seiten auf einmal hinzufügen.
 PDFs dürfen bis zu 3 MB groß sein. Nehmen Sie eine kleinere Datei oder fotografieren Sie die Seiten.
-Diese Datei ließ sich nicht öffnen. Nehmen Sie ein Foto (JPG oder PNG) oder ein PDF.
+Diese Datei ließ sich nicht öffnen. Nehmen Sie ein Foto, ein PDF, ein Word-Dokument oder eine Textdatei.
 Seite {n}
 Angaben verdecken
 Entfernen
 Die Seiten sind zusammen zu groß. Entfernen Sie eine und versuchen Sie es erneut.
-In diesem Ordner sind keine Fotos oder PDFs.
+In diesem Ordner sind keine Dateien, die Unletter lesen kann.
 Ihr Brief wird gelesen. Das kann ein bis zwei Minuten dauern.
 Es wird noch gelesen. Längere Briefe brauchen mehr Zeit.
 Fügen Sie zuerst ein Foto oder den Text hinzu.
@@ -147,3 +147,14 @@ Es gab zu wenig lesbaren Text für einen Plan. Nehmen Sie ein schärferes Foto o
 Fügen Sie ein Foto oder etwas mehr vom Brief hinzu.
 Unletter hat sein Tageslimit erreicht. Kommen Sie morgen wieder.
 Sie haben das Stundenlimit erreicht. Versuchen Sie es später erneut.
+Kopiertes einfügen
+Sie können Fotos, PDFs, Word-Dokumente und Text in einem Brief mischen.
+Die Kamera ist nicht verfügbar. Erlauben Sie sie in den Browser-Einstellungen oder wählen Sie ein Foto.
+Das ist zu viel Text für einen Brief. Versuchen Sie es mit einem Teil.
+Es gab nichts einzufügen. Kopieren Sie zuerst Ihren Brief.
+Ein Termin im Krankenhaus
+Was Sie mitbringen und wie Sie ihn ändern
+Eine Mieterhöhung
+Wie viel, ab wann und wie Sie antworten
+Ein Strafzettel fürs Parken
+Früh zahlen und sparen oder widersprechen

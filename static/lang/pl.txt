@@ -10,11 +10,11 @@ Dowiedz się, co dalej.
 Dodaj rachunek, formularz lub pismo urzędowe. Dowiesz się prostymi słowami, co oznacza, do kiedy i co trzeba zrobić.
 Zrób zdjęcie
 Wybierz ze swoich zdjęć
-Wybierz PDF
+Użyj kamery
 Wybierz pliki
 Wybierz folder
 lub upuść je tutaj
-Wklej tekst
+Wpisz lub wklej tekst
 Tekst listu
 Przeczytaj mój list
 Anuluj
@@ -84,12 +84,12 @@ Coś poszło nie tak. Spróbuj ponownie.
 Na tym urządzeniu brakuje miejsca, więc ostatnia zmiana nie została zapisana.
 Limit stron dodawanych naraz: {n}.
 PDF może mieć do 3 MB. Wybierz mniejszy albo zrób zdjęcia stron.
-Nie udało się otworzyć pliku. Użyj zdjęcia (JPG lub PNG) albo PDF.
+Nie udało się otworzyć pliku. Użyj zdjęcia, PDF, dokumentu Word lub pliku tekstowego.
 Strona {n}
 Zakryj dane
 Usuń
 Te strony są razem za duże. Usuń jedną i spróbuj ponownie.
-W tym folderze nie ma zdjęć ani plików PDF.
+W tym folderze nie ma plików, które Unletter może odczytać.
 Czytam list. Może to potrwać minutę lub dwie.
 Nadal czytam. Dłuższe listy zajmują więcej czasu.
 Najpierw dodaj zdjęcie lub wklej tekst.
@@ -147,3 +147,14 @@ Za mało czytelnego tekstu, aby zrobić plan. Zrób wyraźniejsze zdjęcie lub w
 Dodaj zdjęcie lub wklej większy fragment listu.
 Unletter osiągnął dzisiejszy limit. Wróć jutro.
 Osiągnięto limit godzinowy. Spróbuj później.
+Wklej skopiowane
+W jednym liście można łączyć zdjęcia, PDF, dokumenty Word i tekst.
+Kamera jest niedostępna. Zezwól na nią w ustawieniach przeglądarki albo wybierz zdjęcie.
+To za dużo tekstu na jeden list. Spróbuj z częścią.
+Nie było nic do wklejenia. Najpierw skopiuj list.
+Wizyta w szpitalu
+Co zabrać i jak zmienić termin
+Podwyżka czynszu
+Ile, od kiedy i jak odpowiedzieć
+Mandat za parkowanie
+Zapłać mniej wcześniej albo się odwołaj

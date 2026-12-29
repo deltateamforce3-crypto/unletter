@@ -1,5 +1,6 @@
-import { LANGUAGES, MAX_FILE, MAX_PAGES, calendarFile, countdown, daysLeft, findQuotes, isoDay, longDate,
+import { LANGUAGES, MAX_FILE, MAX_PAGES, MAX_TEXT, calendarFile, countdown, daysLeft, findQuotes, isoDay, longDate,
   nextStep, normalize, planText, upcoming } from "./lib.js";
+import { TEXT_FILE, fileText } from "./files.js";
 import { buildExamples } from "./examples.js";
 import { NATIVE, language, startLanguage, t } from "./i18n.js";
 
@@ -7,7 +8,7 @@ const $ = (id) => document.getElementById(id);
 const STORE = "unletter.plans";
 const OPEN = "unletter.open";
 let ai = false;
-let pages = [];          // { canvas, name } for photos, { data, size, name } for PDFs
+let pages = [];          // { canvas, name } for photos, { data, size, name } for PDFs, { text, name } for documents
 let plan = null;         // the plan on screen
 let images = [];         // object URLs of the photos on screen
 let reading = null;      // AbortController while a letter is being read
@@ -64,7 +65,7 @@ function toBase64(blob) {
   return new Promise((ok, fail) => {
     const r = new FileReader();
     r.onload = () => ok(r.result.slice(r.result.indexOf(",") + 1));
-    r.onerror = () => fail(new Error(t("That file couldn't be opened. Use a photo (JPG or PNG) or a PDF.")));
+    r.onerror = () => fail(new Error(t("That file couldn't be opened. Use a photo, PDF, Word document or text file.")));
     r.readAsDataURL(blob);
   });
 }
@@ -78,6 +79,7 @@ function scaled(source, longest) {
   return c;
 }
 const isPdf = (f) => f.type === "application/pdf" || /\.pdf$/i.test(f.name);
+const isText = (f) => TEXT_FILE.test(f.name) || f.type === "text/plain";
 const isPhoto = (f) => f.type.startsWith("image/") || /\.(jpe?g|png|webp|heic|heif)$/i.test(f.name);
 async function addFiles(files) {
   if (reading) return;
@@ -89,8 +91,13 @@ async function addFiles(files) {
         const used = pages.reduce((n, p) => n + (p.size || 0), 0);
         if (used + f.size > MAX_FILE) throw new Error(t("PDFs can be up to 3 MB. Try a smaller one, or photograph the pages."));
         pages.push({ data: await toBase64(f), size: f.size, name: f.name });
+      } else if (isText(f)) {
+        const text = await fileText(f).catch(() => "");
+        if (!text) throw new Error(t("That file couldn't be opened. Use a photo, PDF, Word document or text file."));
+        if (text.length > MAX_TEXT) throw new Error(t("That's too much text for one letter. Try part of it."));
+        pages.push({ text, name: f.name });
       } else {
-        const bitmap = await createImageBitmap(f).catch(() => { throw new Error(t("That file couldn't be opened. Use a photo (JPG or PNG) or a PDF.")); });
+        const bitmap = await createImageBitmap(f).catch(() => { throw new Error(t("That file couldn't be opened. Use a photo, PDF, Word document or text file.")); });
         pages.push({ canvas: scaled(bitmap, 2200), name: f.name });
         bitmap.close();
       }
@@ -101,7 +108,7 @@ async function addFiles(files) {
 function renderPages() {
   $("pages").hidden = !pages.length;
   $("pages").replaceChildren(...pages.map((p, i) => {
-    const thumb = p.canvas ? scaled(p.canvas, 240) : el("div", { className: "pdf", textContent: "PDF" });
+    const thumb = p.canvas ? scaled(p.canvas, 240) : el("div", { className: p.text ? "pdf words" : "pdf", textContent: p.text ? p.text.slice(0, 400) : "PDF" });
     if (p.canvas) { thumb.setAttribute("role", "img"); thumb.setAttribute("aria-label", t("Page {n}", { n: i + 1 })); }
     return el("li", {}, thumb, el("span", { className: "name", textContent: p.name }),
       p.canvas && link(t("Cover details"), () => openCover(p), `${t("Cover details")}: ${t("Page {n}", { n: i + 1 })}`),
@@ -113,6 +120,7 @@ async function encodePages() {
   const budget = (MAX_FILE - fixed) / Math.max(1, pages.filter((p) => p.canvas).length);
   const files = [], blobs = [];
   for (const p of pages) {
+    if (p.text) continue;      // goes along as text
     if (!p.canvas) { files.push({ mime: "application/pdf", data: p.data }); continue; }
     let blob = null;
     for (const [side, quality] of [[2200, 0.88], [2000, 0.75], [1700, 0.65], [1400, 0.5], [1000, 0.4]]) {
@@ -131,10 +139,10 @@ async function encodePages() {
 let folderUrls = [];
 function openFolder(files) {
   if (reading) return;
-  const usable = files.filter((f) => !f.name.startsWith(".") && (isPdf(f) || isPhoto(f)))
+  const usable = files.filter((f) => !f.name.startsWith(".") && (isPdf(f) || isPhoto(f) || isText(f)))
     .sort((a, b) => b.lastModified - a.lastModified).slice(0, 200);     // newest first
   const room = MAX_PAGES - pages.length;
-  if (!usable.length) return say("status", t("There are no photos or PDFs in that folder."), true);
+  if (!usable.length) return say("status", t("There are no files Unletter can read in that folder."), true);
   if (room < 1) return say("status", t("You can add up to {n} pages at a time.", { n: MAX_PAGES }), true);
   say("status", "");
   const boxes = usable.map(() => el("input", { type: "checkbox" }));
@@ -145,8 +153,8 @@ function openFolder(files) {
   };
   $("folderHint").textContent = t("Tick up to {n}. Nothing is sent until you choose “Read my letter”.", { n: room });
   $("folderList").replaceChildren(...usable.map((f, i) => {
-    let thumb = el("div", { className: "thumb pdf", textContent: "PDF" });
-    if (!isPdf(f)) {
+    let thumb = el("div", { className: "thumb pdf", textContent: isPdf(f) ? "PDF" : f.name.split(".").pop().toUpperCase().slice(0, 4) });
+    if (isPhoto(f)) {
       const src = URL.createObjectURL(f);
       folderUrls.push(src);
       thumb = el("img", { className: "thumb", loading: "lazy", alt: "", src });
@@ -172,6 +180,55 @@ async function dropped(data) {
   const entries = [...data.items].map((i) => i.webkitGetAsEntry?.()).filter(Boolean);
   if (!entries.some((e) => e.isDirectory)) return addFiles(files);
   openFolder((await Promise.all(entries.map((e) => filesIn(e).catch(() => [])))).flat());
+}
+
+// ---- pasting and the computer's camera ----
+async function pasteAnything() {
+  if (reading) return;
+  say("status", "");
+  let found = false;
+  try {
+    for (const item of await navigator.clipboard.read()) {
+      const photo = item.types.find((type) => type.startsWith("image/"));
+      if (photo) await addFiles([new File([await item.getType(photo)], "photo", { type: photo })]);
+      else if (item.types.includes("text/plain")) putText(await (await item.getType("text/plain")).text());
+      else continue;
+      found = true;
+    }
+  } catch {                       // not allowed or not supported: the box still takes a normal paste
+    $("pasteBox").open = true;
+    return $("text").focus();
+  }
+  if (!found) say("status", t("There was nothing to paste. Copy your letter first."), true);
+}
+function putText(text) {
+  if (!text.trim()) return;
+  $("pasteBox").open = true;
+  $("text").value = [$("text").value.trim(), text.trim()].filter(Boolean).join("\n\n");
+}
+let stream = null, asking = 0;
+async function openWebcam() {
+  if (reading) return;
+  say("status", "");
+  const mine = ++asking;
+  try {
+    const got = await navigator.mediaDevices.getUserMedia({ video: { width: { ideal: 2560 }, height: { ideal: 1440 } } });
+    if (mine !== asking) return got.getTracks().forEach((track) => track.stop());
+    stream = got;
+  } catch { return say("status", t("The camera isn't available. Allow it in your browser settings, or choose a photo instead."), true); }
+  $("webcamStatus").textContent = "";
+  $("webcamVideo").srcObject = stream;
+  $("webcam").showModal();
+}
+function snap() {
+  const v = $("webcamVideo");
+  if (!v.videoWidth) return;
+  if (pages.length >= MAX_PAGES) { $("webcamStatus").textContent = t("You can add up to {n} pages at a time.", { n: MAX_PAGES }); return; }
+  const c = el("canvas", { width: v.videoWidth, height: v.videoHeight });
+  c.getContext("2d").drawImage(v, 0, 0);
+  pages.push({ canvas: c, name: t("Page {n}", { n: pages.length + 1 }) });
+  renderPages();
+  $("webcamStatus").textContent = `${t("Page {n}", { n: pages.length })}: ${t("Done")}`;
 }
 
 // ---- covering private details ----
@@ -228,9 +285,10 @@ function stopReading() {
 }
 function readLetter(event) {
   event.preventDefault();
-  const text = $("text").value.trim(), into = language;
+  const text = [...pages.map((p) => p.text), $("text").value.trim()].filter(Boolean).join("\n\n"), into = language;
   if (!pages.length && !text) return say("status", t("Add a photo or paste the text first."), true);
-  requestPlan(pages.length ? { language: into, files: true } : { language: into, text }, (result, blobs) => {
+  if (text.length > MAX_TEXT) return say("status", t("That's too much text for one letter. Try part of it."), true);
+  requestPlan({ language: into, text, files: pages.some((p) => !p.text) }, (result, blobs) => {
     pages = [];
     renderPages();
     $("text").value = "";
@@ -543,7 +601,13 @@ await startLanguage((ok) => {
 $("relangGo").onclick = translatePlan;
 if ("speechSynthesis" in window) speechSynthesis.getVoices();     // some browsers only load the list once asked
 $("folderWrap").hidden = !("webkitdirectory" in $("folder"));
-for (const id of ["file", "camera", "photos", "pdf"]) $(id).onchange = async () => { await addFiles([...$(id).files]); $(id).value = ""; };
+$("pasteGo").onclick = pasteAnything;
+$("webcamWrap").hidden = !navigator.mediaDevices?.getUserMedia;
+$("webcamGo").onclick = openWebcam;
+$("webcamSnap").onclick = snap;
+$("webcamClose").onclick = () => $("webcam").close();
+$("webcam").onclose = () => { asking++; stream?.getTracks().forEach((track) => track.stop()); stream = null; $("webcamVideo").srcObject = null; };
+for (const id of ["file", "camera", "photos", "phoneFile"]) $(id).onchange = async () => { await addFiles([...$(id).files]); $(id).value = ""; };
 $("folder").onchange = () => { openFolder([...$("folder").files]); $("folder").value = ""; };
 $("folderCancel").onclick = () => $("folderPick").close();
 $("folderPick").onclose = () => { $("folderList").replaceChildren(); folderUrls.forEach((u) => URL.revokeObjectURL(u)); folderUrls = []; };

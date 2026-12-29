@@ -130,5 +130,128 @@ Claims Department`,
       terms: [{ term: "prosecution", meaning: "Being taken to court." }],
       unclear: ["Who sent it. The letter has no address, website or company number."],
     },
+    clinic: {
+      ...base, id: "example-clinic", sender: "Fairhaven Hospital", urgency: "soon",
+      title: "You have a hospital appointment for your eyes",
+      summary: "The hospital wants to see you for an eye check. Tell them if you can't come, and don't drive home afterwards.",
+      ifIgnored: "If you miss it without telling them, they may stop your referral and send you back to your doctor.",
+      letter: `FAIRHAVEN HOSPITAL
+Outpatient Department, Eye Clinic
+${day(-3)}
+
+Dear Patient,
+
+Following a referral from your doctor, an appointment has been arranged for you on ${day(17)} at 10:20 am. Please arrive 15 minutes early.
+
+Should this be inconvenient, kindly notify the department at least 3 working days beforehand so that the slot may be reallocated. Failure to attend without notice may result in discharge back to the care of your doctor.
+
+Please bring a list of current medication and any spectacles you use. Dilating drops may be administered, and patients are advised not to drive for the remainder of the day.
+
+If you require an interpreter, please contact the department by ${day(7)}.
+
+Outpatient Bookings`,
+      deadlines: [
+        { date: iso(7), what: "Ask for an interpreter, if you need one", quote: `please contact the department by ${day(7)}`, found: true, stated: true },
+        { date: null, what: "Tell them if you can't come", quote: "at least 3 working days beforehand", found: true, stated: false },
+        { date: iso(17), what: "Your appointment, at 10:20 am. Arrive by 10:05", quote: `arranged for you on ${day(17)} at 10:20 am`, found: true, stated: true },
+      ],
+      amounts: [],
+      steps: [
+        { title: "Check you can go on that day", detail: "If not, tell the clinic early so they can offer another time." },
+        { title: "Ask for an interpreter if it would help", detail: "The letter says you can ask for one." },
+        { title: "Plan how to get home", detail: "The eye drops can blur your sight, so don't drive that day." },
+        { title: "Write a list of your medicines", detail: "Take it with you, along with any glasses you use." },
+      ],
+      terms: [
+        { term: "referral", meaning: "Your doctor asked the hospital to see you." },
+        { term: "reallocated", meaning: "Given to someone else." },
+        { term: "discharge", meaning: "The clinic stops looking after you." },
+        { term: "Dilating drops", meaning: "Eye drops that make your pupils bigger, so the back of the eye can be checked." },
+      ],
+      unclear: ["The letter gives no phone number. Look on the hospital's official website."],
+    },
+    rent: {
+      ...base, id: "example-rent", sender: "Oakline Property Management", urgency: "soon",
+      title: "Your rent is going up",
+      summary: "Your landlord's agent wants to raise your rent from $1,150 to $1,240 a month. You can reply before it starts.",
+      ifIgnored: "The letter says that if you don't reply, they'll treat it as a yes.",
+      letter: `OAKLINE PROPERTY MANAGEMENT
+${day(-4)}
+
+Dear Tenant,
+
+NOTICE OF PROPOSED RENT ADJUSTMENT
+
+We write to advise that, with effect from ${day(41)}, the monthly rent payable in respect of your tenancy will increase from $1,150.00 to $1,240.00.
+
+Should you wish to make representations regarding this proposal, these must be submitted in writing no later than ${day(16)}. In the absence of a response, the revised rent will be deemed accepted.
+
+All other terms of your agreement remain unchanged.
+
+Yours faithfully,
+Lettings Team`,
+      deadlines: [
+        { date: iso(16), what: "Reply in writing if you don't agree or have questions", quote: `submitted in writing no later than ${day(16)}`, found: true, stated: true },
+        { date: iso(41), what: "The new rent starts", quote: `with effect from ${day(41)}`, found: true, stated: true },
+      ],
+      amounts: [
+        { amount: "$1,240.00", what: "New rent each month", quote: "will increase from $1,150.00 to $1,240.00", found: true },
+        { amount: "$1,150.00", what: "Rent you pay now", quote: "from $1,150.00", found: true },
+      ],
+      steps: [
+        { title: "Find your rental agreement", detail: "See what it says about when and how the rent can go up." },
+        { title: "Ask a free housing adviser about the rules where you live", detail: "Many places limit how much rent can rise and how much notice you must get." },
+        { title: "Decide what you want to say", detail: "You could accept, ask for a smaller increase or ask them to explain it." },
+        { title: "Reply in writing before the deadline", detail: "Keep a copy and note the date you sent it." },
+      ],
+      terms: [
+        { term: "with effect from", meaning: "Starting on." },
+        { term: "make representations", meaning: "Tell them what you think." },
+        { term: "deemed accepted", meaning: "Treated as if you said yes." },
+      ],
+      unclear: ["It doesn't give a reason for the increase.", "It doesn't say where to send your reply."],
+    },
+    parking: {
+      ...base, id: "example-parking", sender: "Castlebrook City Parking Services", urgency: "soon",
+      title: "You have a parking fine, and paying early halves it",
+      summary: "The city says your car stayed too long in a parking bay. You can pay a lower amount early, or challenge it if you think it's wrong.",
+      ifIgnored: "The fine goes up to $90, and it may be passed to a collection agency.",
+      letter: `CASTLEBROOK CITY PARKING SERVICES
+Penalty Notice EXAMPLE-7731
+${day(-5)}
+
+To the Registered Keeper,
+
+A vehicle registered to you was observed parked beyond the permitted period on ${day(-9)}. A penalty of $60.00 is now due.
+
+A reduced sum of $30.00 will be accepted in full settlement if received by ${day(9)}. Thereafter the full penalty is payable by ${day(23)}, after which a surcharge will apply, bringing the total to $90.00, and the matter may be referred to a collection agency.
+
+Should you wish to contest this notice, a written appeal with supporting evidence must be lodged by ${day(9)}. The reduced rate will be held while an appeal is considered.
+
+Parking Services`,
+      deadlines: [
+        { date: iso(9), what: "Pay the lower amount", quote: `if received by ${day(9)}`, found: true, stated: true },
+        { date: iso(9), what: "Or send your appeal", quote: `must be lodged by ${day(9)}`, found: true, stated: true },
+        { date: iso(23), what: "Last day to pay the full fine", quote: `the full penalty is payable by ${day(23)}`, found: true, stated: true },
+      ],
+      amounts: [
+        { amount: "$30.00", what: "If you pay early", quote: "A reduced sum of $30.00", found: true },
+        { amount: "$60.00", what: "The full fine", quote: "A penalty of $60.00", found: true },
+        { amount: "$90.00", what: "If you pay late", quote: "bringing the total to $90.00", found: true },
+      ],
+      steps: [
+        { title: "Check the details", detail: "Was it your car, and were you there on that date?" },
+        { title: "Choose: pay or appeal", detail: "The lower price is held while they look at your appeal." },
+        { title: "If you pay, use the city's official website", detail: "Fake parking fines are common, so don't use links sent by text message." },
+        { title: "If you appeal, gather evidence", detail: "For example your parking ticket, photos or a receipt." },
+      ],
+      terms: [
+        { term: "Registered Keeper", meaning: "The person the car is registered to." },
+        { term: "in full settlement", meaning: "Paying this finishes the matter." },
+        { term: "surcharge", meaning: "An extra charge." },
+        { term: "contest", meaning: "Say you think it's wrong." },
+      ],
+      unclear: ["It doesn't say which street or what time."],
+    },
   };
 }

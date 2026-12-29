@@ -10,11 +10,11 @@ Sabrás qué hacer.
 Añade una factura, un formulario o una carta oficial. Te diremos qué significa, cuándo vence y qué hacer, en palabras sencillas.
 Hacer una foto
 Elegir de tus fotos
-Elegir un PDF
+Usar la cámara
 Elegir archivos
 Elegir una carpeta
 o suéltalos aquí
-Pegar el texto
+Escribir o pegar texto
 Texto de la carta
 Leer mi carta
 Cancelar
@@ -84,12 +84,12 @@ Algo salió mal. Inténtalo de nuevo.
 Este dispositivo no tiene espacio, así que no se guardó tu último cambio.
 Puedes añadir hasta {n} páginas a la vez.
 Los PDF pueden ocupar hasta 3 MB. Prueba con uno más pequeño o haz fotos de las páginas.
-No se pudo abrir ese archivo. Usa una foto (JPG o PNG) o un PDF.
+No se pudo abrir ese archivo. Usa una foto, un PDF, un documento de Word o un archivo de texto.
 Página {n}
 Tapar datos
 Quitar
 Esas páginas ocupan demasiado juntas. Quita una e inténtalo de nuevo.
-No hay fotos ni PDF en esa carpeta.
+En esa carpeta no hay archivos que Unletter pueda leer.
 Leyendo tu carta. Puede tardar uno o dos minutos.
 Seguimos leyendo. Las cartas largas tardan más.
 Primero añade una foto o pega el texto.
@@ -147,3 +147,14 @@ No había suficiente texto legible para hacer un plan. Prueba con una foto más 
 Añade una foto o pega un poco más de la carta.
 Unletter ha llegado a su límite de hoy. Vuelve mañana.
 Has llegado al límite por hora. Inténtalo más tarde.
+Pegar lo que copiaste
+Puedes mezclar fotos, PDF, documentos de Word y texto en una misma carta.
+La cámara no está disponible. Permítela en los ajustes del navegador o elige una foto.
+Es demasiado texto para una carta. Prueba con una parte.
+No había nada que pegar. Copia primero tu carta.
+Una cita en el hospital
+Qué llevar y cómo cambiarla
+Una subida del alquiler
+Cuánto, desde cuándo y cómo responder
+Una multa de aparcamiento
+Paga menos si pagas pronto, o recúrrela

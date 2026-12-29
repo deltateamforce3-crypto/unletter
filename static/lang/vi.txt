@@ -10,11 +10,11 @@ Biết việc cần làm.
 Thêm hóa đơn, biểu mẫu hoặc thư chính thức. Bạn sẽ biết thư nói gì, hạn khi nào và cần làm gì, bằng lời dễ hiểu.
 Chụp ảnh
 Chọn từ ảnh của bạn
-Chọn tệp PDF
+Dùng máy ảnh
 Chọn tệp
 Chọn thư mục
 hoặc thả vào đây
-Dán văn bản
+Nhập hoặc dán văn bản
 Nội dung thư
 Đọc thư của tôi
 Hủy
@@ -84,12 +84,12 @@ Không kết nối được với Unletter. Kiểm tra mạng và thử lại.
 Thiết bị này hết dung lượng nên thay đổi cuối cùng chưa được lưu.
 Bạn có thể thêm tối đa {n} trang mỗi lần.
 PDF tối đa 3 MB. Hãy thử tệp nhỏ hơn hoặc chụp các trang.
-Không mở được tệp đó. Hãy dùng ảnh (JPG hoặc PNG) hoặc PDF.
+Không mở được tệp đó. Hãy dùng ảnh, PDF, tài liệu Word hoặc tệp văn bản.
 Trang {n}
 Che thông tin
 Bỏ ra
 Các trang này gộp lại quá lớn. Bỏ một trang và thử lại.
-Không có ảnh hay PDF trong thư mục đó.
+Không có tệp nào Unletter đọc được trong thư mục đó.
 Đang đọc thư của bạn. Có thể mất một hoặc hai phút.
 Vẫn đang đọc. Thư dài cần nhiều thời gian hơn.
 Trước tiên hãy thêm ảnh hoặc dán văn bản.
@@ -147,3 +147,14 @@ Không đủ chữ đọc được để lập kế hoạch. Hãy thử ảnh r�
 Thêm ảnh hoặc dán thêm nội dung thư.
 Unletter đã đạt giới hạn hôm nay. Hãy quay lại vào ngày mai.
 Bạn đã đạt giới hạn mỗi giờ. Hãy thử lại sau.
+Dán nội dung đã sao chép
+Bạn có thể kết hợp ảnh, PDF, tài liệu Word và văn bản trong một lá thư.
+Máy ảnh không khả dụng. Hãy cho phép trong cài đặt trình duyệt hoặc chọn một ảnh.
+Quá nhiều chữ cho một lá thư. Hãy thử một phần.
+Không có gì để dán. Hãy sao chép thư trước.
+Lịch hẹn ở bệnh viện
+Cần mang gì và cách đổi lịch
+Tăng tiền thuê nhà
+Bao nhiêu, từ khi nào và cách trả lời
+Phạt đỗ xe
+Trả sớm thì ít hơn, hoặc khiếu nại

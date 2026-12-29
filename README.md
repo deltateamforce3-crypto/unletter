@@ -26,7 +26,7 @@ Unletter turns a confusing bill, form or official letter into a plain-language s
 **Use it your way**
 - A tutorial with a practice letter, photo tips and a scam quiz
 - The whole app in 15 languages, except the tutorial page
-- Photos from the camera or gallery on a phone, and files or whole folders on a computer
+- Photos, PDFs, Word, OpenDocument, web and text files, whole folders, the camera, pasted or typed text, and any mix of them in one letter
 - A text size slider, wider spacing, dark mode and full keyboard use (except drawing over a photo)
 - Can be installed on a phone, and saved letters open offline
 - Private details in a photo can be covered before anything is sent

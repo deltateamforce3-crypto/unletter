@@ -6,6 +6,7 @@ export const LANGUAGES = {
 };
 export const MAX_FILE = 3 * 1024 * 1024;
 export const MAX_PAGES = 6;
+export const MAX_TEXT = 30000;
 
 export function isoDay(d) {
   return [d.getFullYear(), d.getMonth() + 1, d.getDate()].map((n) => String(n).padStart(2, "0")).join("-");

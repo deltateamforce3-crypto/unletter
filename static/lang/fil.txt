@@ -10,11 +10,11 @@ Alamin ang susunod.
 Magdagdag ng bayarin, form o opisyal na sulat. Malalaman mo sa simpleng salita ang ibig sabihin, hanggang kailan at kung ano ang gagawin.
 Kumuha ng litrato
 Pumili sa mga litrato mo
-Pumili ng PDF
+Gamitin ang camera
 Pumili ng mga file
 Pumili ng folder
 o i-drop dito
-I-paste ang teksto
+Mag-type o mag-paste ng teksto
 Teksto ng sulat
 Basahin ang sulat ko
 Kanselahin
@@ -84,12 +84,12 @@ May naging problema. Subukan muli.
 Puno na ang device na ito, kaya hindi na-save ang huling pagbabago mo.
 Hanggang {n} pahina ang maidaragdag nang sabay.
 Hanggang 3 MB lang ang PDF. Sumubok ng mas maliit, o kunan ng litrato ang mga pahina.
-Hindi mabuksan ang file. Gumamit ng litrato (JPG o PNG) o PDF.
+Hindi mabuksan ang file. Gumamit ng litrato, PDF, dokumentong Word o text file.
 Pahina {n}
 Takpan ang detalye
 Alisin
 Masyadong malaki ang mga pahinang ito kapag pinagsama. Mag-alis ng isa at subukan muli.
-Walang litrato o PDF sa folder na iyon.
+Walang file na mababasa ng Unletter sa folder na iyon.
 Binabasa ang sulat mo. Maaaring umabot ng isa o dalawang minuto.
 Binabasa pa rin. Mas matagal ang mahahabang sulat.
 Magdagdag muna ng litrato o i-paste ang teksto.
@@ -147,3 +147,14 @@ Kulang ang nababasang teksto para gumawa ng plano. Sumubok ng mas malinaw na lit
 Magdagdag ng litrato, o mag-paste pa ng bahagi ng sulat.
 Naabot na ng Unletter ang limitasyon ngayong araw. Bumalik bukas.
 Naabot mo na ang limitasyon kada oras. Subukan muli mamaya.
+I-paste ang kinopya mo
+Puwede mong pagsamahin ang mga litrato, PDF, dokumentong Word at teksto sa isang sulat.
+Hindi magamit ang camera. Payagan ito sa settings ng browser, o pumili ng litrato.
+Masyadong mahaba ang teksto para sa isang sulat. Subukan ang bahagi nito.
+Walang mai-paste. Kopyahin muna ang sulat mo.
+Appointment sa ospital
+Ano ang dadalhin at paano ito baguhin
+Pagtaas ng upa
+Magkano, kailan magsisimula at paano sumagot
+Multa sa paradahan
+Mas mababa kung maagang magbayad, o umapela

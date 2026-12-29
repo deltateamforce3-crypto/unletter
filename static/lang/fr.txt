@@ -10,11 +10,11 @@ Sachez quoi faire.
 Ajoutez une facture, un formulaire ou un courrier officiel. Vous saurez ce qu'il veut dire, pour quand et quoi faire, en mots simples.
 Prendre une photo
 Choisir dans vos photos
-Choisir un PDF
+Utiliser la caméra
 Choisir des fichiers
 Choisir un dossier
 ou déposez-les ici
-Coller le texte
+Écrire ou coller du texte
 Texte de la lettre
 Lire ma lettre
 Annuler
@@ -84,12 +84,12 @@ Un problème est survenu. Réessayez.
 Cet appareil n'a plus d'espace, votre dernière modification n'a pas été enregistrée.
 Vous pouvez ajouter jusqu'à {n} pages à la fois.
 Les PDF sont limités à 3 Mo. Essayez un fichier plus petit ou photographiez les pages.
-Impossible d'ouvrir ce fichier. Utilisez une photo (JPG ou PNG) ou un PDF.
+Impossible d'ouvrir ce fichier. Utilisez une photo, un PDF, un document Word ou un fichier texte.
 Page {n}
 Masquer des détails
 Retirer
 Ces pages sont trop lourdes ensemble. Retirez-en une et réessayez.
-Il n'y a ni photo ni PDF dans ce dossier.
+Ce dossier ne contient aucun fichier qu'Unletter peut lire.
 Lecture de votre lettre. Cela peut prendre une minute ou deux.
 Lecture en cours. Les longues lettres prennent plus de temps.
 Ajoutez d'abord une photo ou collez le texte.
@@ -147,3 +147,14 @@ Il n'y avait pas assez de texte lisible pour faire un plan. Essayez une photo pl
 Ajoutez une photo ou collez un peu plus de la lettre.
 Unletter a atteint sa limite du jour. Revenez demain.
 Vous avez atteint la limite horaire. Réessayez plus tard.
+Coller ce que vous avez copié
+Vous pouvez mélanger photos, PDF, documents Word et texte dans une même lettre.
+La caméra n'est pas disponible. Autorisez-la dans les réglages du navigateur ou choisissez une photo.
+C'est trop de texte pour une lettre. Essayez une partie.
+Il n'y avait rien à coller. Copiez d'abord votre lettre.
+Un rendez-vous à l'hôpital
+Quoi apporter et comment le changer
+Une hausse de loyer
+Combien, à partir de quand et comment répondre
+Une amende de stationnement
+Payez moins en payant tôt, ou contestez-la

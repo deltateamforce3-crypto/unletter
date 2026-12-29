@@ -10,11 +10,11 @@ Scopri cosa fare.
 Aggiungi una bolletta, un modulo o una lettera ufficiale. Saprai cosa significa, entro quando e cosa fare, in parole semplici.
 Scatta una foto
 Scegli dalle tue foto
-Scegli un PDF
+Usa la fotocamera
 Scegli i file
 Scegli una cartella
 o trascinali qui
-Incolla il testo
+Scrivi o incolla il testo
 Testo della lettera
 Leggi la mia lettera
 Annulla
@@ -84,12 +84,12 @@ Qualcosa è andato storto. Riprova.
 Lo spazio su questo dispositivo è finito, quindi l'ultima modifica non è stata salvata.
 Puoi aggiungere fino a {n} pagine alla volta.
 I PDF possono pesare fino a 3 MB. Provane uno più piccolo o fotografa le pagine.
-Impossibile aprire il file. Usa una foto (JPG o PNG) o un PDF.
+Impossibile aprire il file. Usa una foto, un PDF, un documento Word o un file di testo.
 Pagina {n}
 Copri i dati
 Rimuovi
 Queste pagine insieme sono troppo grandi. Rimuovine una e riprova.
-In questa cartella non ci sono foto o PDF.
+In questa cartella non ci sono file che Unletter può leggere.
 Sto leggendo la lettera. Può volerci un minuto o due.
 Sto ancora leggendo. Le lettere lunghe richiedono più tempo.
 Prima aggiungi una foto o incolla il testo.
@@ -147,3 +147,14 @@ Non c'era abbastanza testo leggibile per un piano. Prova una foto più nitida o 
 Aggiungi una foto o incolla un altro po' della lettera.
 Unletter ha raggiunto il limite di oggi. Torna domani.
 Hai raggiunto il limite orario. Riprova più tardi.
+Incolla ciò che hai copiato
+Puoi unire foto, PDF, documenti Word e testo in una sola lettera.
+La fotocamera non è disponibile. Consentila nelle impostazioni del browser o scegli una foto.
+È troppo testo per una lettera. Prova con una parte.
+Non c'era nulla da incollare. Prima copia la lettera.
+Una visita in ospedale
+Cosa portare e come cambiarla
+Un aumento dell'affitto
+Quanto, da quando e come rispondere
+Una multa per il parcheggio
+Paga meno se paghi presto, o contestala

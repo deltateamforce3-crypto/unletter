@@ -194,6 +194,16 @@ class ApiTest(unittest.TestCase):
         plan["warnings"] = ["Asks for gift cards"]
         self.assertEqual(server.clean_plan(plan, letter)["deadlines"], [])
 
+    def test_files_and_text_together(self):
+        photo = [{"mime": "image/jpeg", "data": base64.b64encode(b"x").decode()}]
+        FakeGemini.reply = json.dumps({**PLAN, "transcript": "From the photo."})
+        status, plan = self.post("/api/read", {"files": photo, "text": LETTER})
+        self.assertEqual(status, 200)
+        self.assertTrue(plan["letter"].startswith("From the photo."))
+        self.assertTrue(plan["amounts"][0]["found"])       # the quote is in the typed part
+        self.assertIn("you owe $80.00", json.dumps(FakeGemini.seen).lower())
+        self.assertEqual(self.post("/api/read", {"files": photo, "text": "x" * 30001})[0], 413)
+
     def test_bad_request_is_not_repeated(self):
         FakeGemini.status, FakeGemini.models = 400, []
         self.assertEqual(self.post("/api/read", {"text": LETTER})[0], 502)
