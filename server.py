@@ -27,8 +27,10 @@ PORT = int(os.environ.get("PORT", "8010"))
 STATIC = Path(__file__).parent / "static"
 API_KEY = os.environ.get("GEMINI_API_KEY", "")
 MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.8-flash")
-# Used when the main model is overloaded, out of quota or too slow. Empty turns it off.
-BACKUP_MODEL = os.environ.get("GEMINI_BACKUP_MODEL", "gemini-3.5-flash-lite")
+# Tried in order when the main model is overloaded, out of quota or too slow.
+BACKUP_MODELS = [m.strip() for m in os.environ.get(
+    "GEMINI_BACKUP_MODELS", "gemini-3.5-flash-lite,gemini-3.6-flash,gemini-3.1-flash-lite"
+).split(",") if m.strip()][:3]
 API_BASE = os.environ.get("GEMINI_BASE", "https://generativelanguage.googleapis.com/v1beta")
 # Vercel always sets X-Forwarded-For itself, so visitors can't fake it there.
 TRUST_PROXY = os.environ.get("TRUST_PROXY") == "1" or os.environ.get("VERCEL") == "1"
@@ -39,8 +41,8 @@ MAX_BODY = 4_400_000  # Vercel rejects requests over 4.5 MB
 MAX_FILE = 3 * 1024 * 1024  # files grow by a third when sent as base64
 MAX_TEXT = 30_000
 MAX_PAGES = 6
-RETRY_DELAYS = (1.5, 5, 10)  # seconds
-MAIN_TIMEOUT = 45  # seconds before giving up on the main model
+RETRY_DELAYS = (0.5, 1, 3)  # seconds
+MAIN_TIMEOUT = 40  # seconds before giving up on the main model
 BACKUP_TIMEOUT = 60
 MIME_TYPES = {"image/jpeg", "image/png", "image/webp", "application/pdf"}
 LANGUAGES = {
@@ -159,8 +161,8 @@ def gemini(system: str, parts: list, schema: dict | None = None) -> str:
         "contents": [{"role": "user", "parts": parts}],
         "generationConfig": config,
     }).encode()
-    # Busy spells often pass in seconds, so both models get a second go after longer waits.
-    tries = [(MODEL, MAIN_TIMEOUT), (BACKUP_MODEL or MODEL, BACKUP_TIMEOUT)] * 2
+    # One model can be overloaded while another is fine. With no backups, try the main one twice.
+    tries = [(MODEL, MAIN_TIMEOUT)] + [(m, BACKUP_TIMEOUT) for m in BACKUP_MODELS or [MODEL]]
     for attempt, (model, timeout) in enumerate(tries):
         last = attempt == len(tries) - 1
         req = urllib.request.Request(
@@ -177,7 +179,8 @@ def gemini(system: str, parts: list, schema: dict | None = None) -> str:
             print(f"{model} returned HTTP {e.code}", flush=True)
             e.close()
             busy = e.code in (429, 500, 503, 504)
-            if last or not busy:
+            # A backup may have been retired (404): move on to the next one.
+            if last or not (busy or (attempt and e.code == 404)):
                 if e.code == 429:
                     raise AppError(429, "Unletter has used up its Google AI allowance for now. "
                                         "Wait a minute and try again.")

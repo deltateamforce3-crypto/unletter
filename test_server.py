@@ -171,11 +171,11 @@ class ApiTest(unittest.TestCase):
             self.assertEqual(self.post("/api/read", body)[0], want)
 
     def test_backup_model(self):
-        main, backup = server.MODEL, server.BACKUP_MODEL
+        every = [server.MODEL, *server.BACKUP_MODELS]
         for name, busy, slow, want, used in (
-                ("busy", 1, 0, 200, [main, backup]), ("slow", 0, 1, 200, [main, backup]),
-                ("both busy", 2, 0, 200, [main, backup, main]),
-                ("still busy", 4, 0, 429, [main, backup] * 2)):
+                ("busy", 1, 0, 200, every[:2]), ("slow", 0, 1, 200, every[:2]),
+                ("three busy", 3, 0, 200, every),
+                ("all busy", 4, 0, 429, every)):
             with self.subTest(name), mock.patch.object(server, "MAIN_TIMEOUT", 0.2):
                 FakeGemini.busy, FakeGemini.slow, FakeGemini.models = busy, slow, []
                 self.assertEqual(self.post("/api/read", {"text": LETTER})[0], want)
@@ -200,7 +200,7 @@ class ApiTest(unittest.TestCase):
         self.assertEqual(FakeGemini.models, [server.MODEL])
 
     def test_backup_can_be_off(self):
-        with mock.patch.object(server, "BACKUP_MODEL", ""):
+        with mock.patch.object(server, "BACKUP_MODELS", []):
             FakeGemini.busy, FakeGemini.models = 1, []
             self.assertEqual(self.post("/api/read", {"text": LETTER})[0], 200)
             self.assertEqual(FakeGemini.models, [server.MODEL] * 2)
