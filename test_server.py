@@ -171,13 +171,15 @@ class ApiTest(unittest.TestCase):
             self.assertEqual(self.post("/api/read", body)[0], want)
 
     def test_backup_model(self):
-        both = [server.MODEL, server.BACKUP_MODEL]
-        for name, busy, slow, want in (("busy", 1, 0, 200), ("slow", 0, 1, 200),
-                                       ("both busy", 2, 0, 429)):
+        main, backup = server.MODEL, server.BACKUP_MODEL
+        for name, busy, slow, want, used in (
+                ("busy", 1, 0, 200, [main, backup]), ("slow", 0, 1, 200, [main, backup]),
+                ("both busy", 2, 0, 200, [main, backup, backup]),
+                ("still busy", 3, 0, 429, [main, backup, backup])):
             with self.subTest(name), mock.patch.object(server, "MAIN_TIMEOUT", 0.2):
                 FakeGemini.busy, FakeGemini.slow, FakeGemini.models = busy, slow, []
                 self.assertEqual(self.post("/api/read", {"text": LETTER})[0], want)
-                self.assertEqual(FakeGemini.models, both)
+                self.assertEqual(FakeGemini.models, used)
 
     def test_bad_request_is_not_repeated(self):
         FakeGemini.status, FakeGemini.models = 400, []

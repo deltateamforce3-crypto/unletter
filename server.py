@@ -41,7 +41,7 @@ MAX_TEXT = 30_000
 MAX_PAGES = 6
 RETRY_DELAY = 1.5
 MAIN_TIMEOUT = 45  # seconds before giving up on the main model
-BACKUP_TIMEOUT = 90
+BACKUP_TIMEOUT = 60
 MIME_TYPES = {"image/jpeg", "image/png", "image/webp", "application/pdf"}
 LANGUAGES = {
     "English", "Spanish", "French", "German", "Portuguese", "Italian", "Polish",
@@ -85,7 +85,9 @@ sentences. Explain any official term you must use.
 - quote fields must be copied exactly from the letter, in its original language.
 - deadlines: only dates by which the reader must or may act, or appointments. Use \
 YYYY-MM-DD. For a relative deadline ("within 14 days"), work it out from the letter's own \
-date; if that is not shown, leave date empty. Today is {today}.
+date; if that is not shown, leave date empty but still include the deadline. Never skip \
+a time limit, even one for something optional such as an appeal or a payment plan. When a \
+step has a time limit, say it in the step. Today is {today}.
 - steps: 1 to 7 concrete actions in the order to do them, each starting with a verb. Do \
 not advise ignoring the letter.
 - warnings: signs of a scam (pressure, gift cards, odd payment routes, mismatched sender). \
@@ -155,8 +157,9 @@ def gemini(system: str, parts: list, schema: dict | None = None) -> str:
         "contents": [{"role": "user", "parts": parts}],
         "generationConfig": config,
     }).encode()
-    # With no backup, the second try goes to the main model again.
-    tries = [(MODEL, MAIN_TIMEOUT), (BACKUP_MODEL or MODEL, BACKUP_TIMEOUT)]
+    # Busy spells often pass in seconds, so the backup gets a second go after a longer wait.
+    backup = BACKUP_MODEL or MODEL
+    tries = [(MODEL, MAIN_TIMEOUT), (backup, BACKUP_TIMEOUT), (backup, BACKUP_TIMEOUT)]
     for attempt, (model, timeout) in enumerate(tries):
         last = attempt == len(tries) - 1
         req = urllib.request.Request(
@@ -181,7 +184,7 @@ def gemini(system: str, parts: list, schema: dict | None = None) -> str:
             print(f"{model} failed: {type(e).__name__}", flush=True)
             if last:
                 raise AppError(502, "The reading service can't be reached. Try again shortly.")
-        time.sleep(RETRY_DELAY)
+        time.sleep(RETRY_DELAY * (1 + 2 * attempt))
     candidate = (data.get("candidates") or [{}])[0]
     out = "".join(p.get("text", "") for p in candidate.get("content", {}).get("parts", [])
                   if not p.get("thought"))
