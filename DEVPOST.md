@@ -47,5 +47,5 @@ where \\(\subseteq\\) means "appears inside". If the check fails, the app tells 
 ## What's next
 
 - Test with people who struggle with paperwork, and measure accuracy on real letters
-- Translate the buttons and labels as well as the explanations
+- Have native speakers check our translations, and translate the tutorial
 - Suggest trusted local advice services

@@ -25,7 +25,9 @@ Unletter turns a confusing bill, form or official letter into a plain-language s
 
 **Use it your way**
 - A tutorial with a practice letter, photo tips and a scam quiz
-- Larger text, wider spacing, dark mode and full keyboard use (except drawing over a photo)
+- The whole app in 15 languages, except the tutorial page
+- Photos from the camera or gallery on a phone, and files or whole folders on a computer
+- A text size slider, wider spacing, dark mode and full keyboard use (except drawing over a photo)
 - Can be installed on a phone, and saved letters open offline
 - Private details in a photo can be covered before anything is sent
 
@@ -67,4 +69,4 @@ Letters are sent to Google Gemini to be read, and Google's terms for your API ke
 
 ## Limits
 
-AI can misread letters. For photos and PDFs, quotes are checked against the AI's own transcript, so compare them with the original. Buttons and labels are in English only. Unletter doesn't give legal, medical or financial advice.
+AI can misread letters. For photos and PDFs, quotes are checked against the AI's own transcript, so compare them with the original. The tutorial page is in English only, and the translations haven't been checked by native speakers. Unletter doesn't give legal, medical or financial advice.
