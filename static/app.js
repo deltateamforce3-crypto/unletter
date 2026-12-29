@@ -1,370 +1,552 @@
-"use strict";
+import { LANGUAGES, MAX_FILE, MAX_PAGES, calendarFile, countdown, daysLeft, findQuotes, isoDay, longDate,
+  nextStep, normalize, planText, upcoming } from "./lib.js";
+import { buildExamples } from "./examples.js";
+
 const $ = (id) => document.getElementById(id);
-const LANGUAGES = {
-  "English": "en", "Spanish": "es", "French": "fr", "German": "de", "Portuguese": "pt",
-  "Italian": "it", "Polish": "pl", "Ukrainian": "uk", "Arabic": "ar", "Urdu": "ur",
-  "Hindi": "hi", "Chinese (Simplified)": "zh-CN", "Vietnamese": "vi", "Tagalog": "tl", "Turkish": "tr",
-};
 const STORE = "unletter.plans";
-const MAX_FILE = 3 * 1024 * 1024;
+const OPEN = "unletter.open";
 let ai = false;
-let file = null;        // { mime, data, url } chosen on the first screen
-let plan = null;        // the plan on screen
-let request = 0;        // ignores answers that arrive after the user moved on
+let pages = [];          // { canvas, name } for photos, { data, size, name } for PDFs
+let plan = null;         // the plan on screen
+let images = [];         // object URLs of the photos on screen
+let reading = null;      // AbortController while a letter is being read
+let helping = 0;         // ignores answers that arrive after the dialog closed
+let focusMode = false;
+let focusAt = 0;
 
 // ---- helpers ----
 function el(tag, props = {}, ...children) {
   const node = Object.assign(document.createElement(tag), props);
-  node.append(...children);
+  node.append(...children.filter(Boolean));
   return node;
 }
-function isoDay(d) {
-  return [d.getFullYear(), d.getMonth() + 1, d.getDate()].map((n) => String(n).padStart(2, "0")).join("-");
+function link(text, onclick, label) {
+  const b = el("button", { type: "button", className: "link", textContent: text, onclick });
+  if (label) b.setAttribute("aria-label", label);
+  return b;
 }
-function fromIso(s) { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); }
-function longDate(d) { return d.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }); }
-function daysLeft(iso) {
-  const t = new Date();
-  return Math.round((fromIso(iso) - new Date(t.getFullYear(), t.getMonth(), t.getDate())) / 864e5);
+function say(id, message, isError = false) {
+  $(id).textContent = message;
+  $(id).classList.toggle("error", isError);
 }
-function setStatus(message, isError = false) {
-  $("status").textContent = message;
-  $("status").classList.toggle("error", isError);
-}
-async function post(url, body) {
+async function post(url, body, signal) {
   let res;
   try {
-    res = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
-  } catch { throw new Error("Can't reach Unletter. Check your connection and try again."); }
+    res = await fetch(url, { method: "POST", signal, headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  } catch (e) {
+    if (e.name === "AbortError") throw e;
+    throw new Error("Can't reach Unletter. Check your connection and try again.");
+  }
   const data = await res.json().catch(() => ({}));
   if (!res.ok) throw new Error(data.error || "Something went wrong. Try again.");
   return data;
 }
+function remember(key, value) { try { localStorage.setItem(key, value); return true; } catch { return false; } }
 function savedPlans() {
-  try { const v = JSON.parse(localStorage.getItem(STORE)); return Array.isArray(v) ? v : []; } catch { return []; }
+  try {
+    const v = JSON.parse(localStorage.getItem(STORE));
+    return Array.isArray(v) ? v.filter((p) => p && Array.isArray(p.steps)).map(normalize) : [];
+  } catch { return []; }
 }
-function writePlans(list) {
-  try { localStorage.setItem(STORE, JSON.stringify(list)); return true; } catch { return false; }
+function isSaved() { return savedPlans().some((p) => p.id === plan.id); }
+function persist() {      // keeps ticks and notes for good only if the person chose to save the letter
+  keepOpen();
+  const list = savedPlans();
+  const at = list.findIndex((p) => p.id === plan.id);
+  if (at < 0) return;
+  list[at] = plan;
+  if (!remember(STORE, JSON.stringify(list))) say("planStatus", "This device is out of space, so your last change wasn't saved.", true);
 }
 
-// ---- choosing a letter ----
-function readAsBase64(blob) {
+// ---- adding pages ----
+function toBase64(blob) {
   return new Promise((ok, fail) => {
     const r = new FileReader();
-    r.onload = () => ok(r.result.split(",")[1]);
+    r.onload = () => ok(r.result.slice(r.result.indexOf(",") + 1));
     r.onerror = () => fail(new Error("That file couldn't be opened."));
     r.readAsDataURL(blob);
   });
 }
-async function shrink(f) {
-  const bitmap = await createImageBitmap(f).catch(() => { throw new Error("That photo couldn't be opened. Try a JPG or PNG."); });
-  const scale = Math.min(1, 2200 / Math.max(bitmap.width, bitmap.height));
-  const canvas = el("canvas", { width: Math.round(bitmap.width * scale), height: Math.round(bitmap.height * scale) });
-  const ctx = canvas.getContext("2d");
+function scaled(source, longest) {
+  const k = Math.min(1, longest / Math.max(source.width, source.height));
+  const c = el("canvas", { width: Math.max(1, Math.round(source.width * k)), height: Math.max(1, Math.round(source.height * k)) });
+  const ctx = c.getContext("2d");
   ctx.fillStyle = "#fff";
-  ctx.fillRect(0, 0, canvas.width, canvas.height);
-  ctx.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
-  // Re-encoding also drops location data.
-  for (const quality of [0.88, 0.7, 0.5]) {
-    const blob = await new Promise((ok) => canvas.toBlob(ok, "image/jpeg", quality));
-    if (blob && blob.size <= MAX_FILE) return blob;
+  ctx.fillRect(0, 0, c.width, c.height);
+  ctx.drawImage(source, 0, 0, c.width, c.height);
+  return c;
+}
+async function addFiles(files) {
+  if (reading) return;
+  say("status", "");
+  for (const f of files) {
+    try {
+      if (pages.length >= MAX_PAGES) throw new Error(`You can add up to ${MAX_PAGES} pages at a time.`);
+      if (f.type === "application/pdf") {
+        const used = pages.reduce((n, p) => n + (p.size || 0), 0);
+        if (used + f.size > MAX_FILE) throw new Error("PDFs can be up to 3 MB. Try a smaller one, or photograph the pages.");
+        pages.push({ data: await toBase64(f), size: f.size, name: f.name });
+      } else {
+        const bitmap = await createImageBitmap(f).catch(() => { throw new Error("That file couldn't be opened. Use a photo (JPG or PNG) or a PDF."); });
+        pages.push({ canvas: scaled(bitmap, 2200), name: f.name });
+        bitmap.close();
+      }
+    } catch (e) { say("status", e.message, true); break; }
   }
-  throw new Error("That photo is too big. Try a smaller one.");
+  renderPages();
 }
-async function chooseFile(f) {
-  if (!f) return;
-  clearFile();
-  try {
-    if (f.type === "application/pdf") {
-      if (f.size > MAX_FILE) throw new Error("That PDF is over 3 MB. Try a smaller one, or photograph the page.");
-      file = { mime: f.type, data: await readAsBase64(f), url: null };
-    } else if (["image/jpeg", "image/png", "image/webp"].includes(f.type)) {
-      const blob = await shrink(f);
-      file = { mime: "image/jpeg", data: await readAsBase64(blob), url: URL.createObjectURL(blob) };
-      $("preview").src = file.url;
-      $("preview").hidden = false;
-    } else throw new Error("Use a JPG, PNG or WebP photo, or a PDF.");
-    $("fileName").textContent = f.name;
-    $("removeFile").hidden = false;
-    setStatus("");
-  } catch (e) { clearFile(); setStatus(e.message, true); }
+function renderPages() {
+  $("pages").hidden = !pages.length;
+  $("pages").replaceChildren(...pages.map((p, i) => {
+    const thumb = p.canvas ? scaled(p.canvas, 240) : el("div", { className: "pdf", textContent: "PDF" });
+    if (p.canvas) { thumb.setAttribute("role", "img"); thumb.setAttribute("aria-label", `Page ${i + 1}`); }
+    return el("li", {}, thumb, el("span", { className: "name", textContent: p.name }),
+      p.canvas && link("Cover details", () => openCover(p), `Cover details on page ${i + 1}`),
+      link("Remove", () => { pages = pages.filter((x) => x !== p); renderPages(); $("file").focus(); }, `Remove page ${i + 1}`));
+  }));
 }
-function clearFile() {
-  file = null;
-  $("file").value = "";
-  $("preview").hidden = true;
-  $("preview").removeAttribute("src");
-  $("removeFile").hidden = true;
-  $("fileName").textContent = "or drop one here";
+async function encodePages() {
+  const fixed = pages.reduce((n, p) => n + (p.size || 0), 0);
+  const budget = (MAX_FILE - fixed) / Math.max(1, pages.filter((p) => p.canvas).length);
+  const files = [], blobs = [];
+  for (const p of pages) {
+    if (!p.canvas) { files.push({ mime: "application/pdf", data: p.data }); continue; }
+    let blob = null;
+    for (const [side, quality] of [[2200, 0.88], [2000, 0.75], [1700, 0.65], [1400, 0.5], [1000, 0.4]]) {
+      blob = await new Promise((ok) => scaled(p.canvas, side).toBlob(ok, "image/jpeg", quality)); // also drops location data
+      if (blob && blob.size <= budget) break;
+      blob = null;
+    }
+    if (!blob) throw new Error("Those pages are too big together. Remove one and try again.");
+    blobs.push(blob);
+    files.push({ mime: "image/jpeg", data: await toBase64(blob) });
+  }
+  return { files, blobs };
 }
 
-async function readLetter(event) {
-  event.preventDefault();
-  const text = $("text").value.trim();
-  if (!file && !text) return setStatus("Add a photo or paste the text first.", true);
-  const mine = ++request;
-  const image = file && file.url;
-  const language = $("language").value;
-  const body = { language, today: isoDay(new Date()) };
-  if (file) body.file = { mime: file.mime, data: file.data }; else body.text = text;
-  $("submit").disabled = true;
-  setStatus("Reading your letter. This can take up to a minute.");
+// ---- covering private details ----
+let covering = null;     // { page, boxes, from }
+function drawCover(extra) {
+  const c = $("coverCanvas"), ctx = c.getContext("2d");
+  ctx.drawImage(covering.page.canvas, 0, 0);
+  ctx.fillStyle = "#000";
+  for (const b of [...covering.boxes, extra].filter(Boolean)) ctx.fillRect(...b);
+}
+function openCover(page) {
+  covering = { page, boxes: [], from: null };
+  Object.assign($("coverCanvas"), { width: page.canvas.width, height: page.canvas.height });
+  drawCover();
+  $("cover").showModal();
+}
+function coverPoint(e) {
+  const c = $("coverCanvas"), r = c.getBoundingClientRect();
+  return [(e.clientX - r.left) * c.width / r.width, (e.clientY - r.top) * c.height / r.height];
+}
+function coverBox(e) {
+  const [x, y] = coverPoint(e), [a, b] = covering.from;
+  return [Math.min(x, a), Math.min(y, b), Math.abs(x - a), Math.abs(y - b)];
+}
+
+// ---- reading ----
+async function requestPlan(body, onDone, statusId) {
+  if (reading) return;
+  const control = reading = new AbortController();
+  $("submit").disabled = $("language2").disabled = true;
+  $("cancel").hidden = $("working").hidden = false;
+  say(statusId, "Reading your letter. This can take up to a minute.");
+  const slow = setTimeout(() => say(statusId, "Still reading. Longer letters take more time."), 20000);
   try {
-    const result = await post("/api/read", body);
-    if (mine !== request) return;
-    setStatus("");
-    show({ ...result, id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now()), language, done: [] }, image);
+    const { files, blobs } = body.files ? await encodePages() : {};
+    if (files) body.files = files;
+    const result = await post("/api/read", { ...body, today: isoDay(new Date()) }, control.signal);
+    if (reading !== control) return;
+    say(statusId, "");
+    onDone(result, blobs || []);
   } catch (e) {
-    if (mine === request) setStatus(e.message, true);
-  } finally { if (mine === request) $("submit").disabled = false; }
+    if (reading === control && e.name !== "AbortError") say(statusId, e.message, true);
+  } finally {
+    clearTimeout(slow);
+    if (reading === control) stopReading();
+  }
+}
+function stopReading() {
+  reading?.abort();
+  reading = null;
+  $("submit").disabled = !ai;
+  $("language2").disabled = false;
+  $("cancel").hidden = $("working").hidden = true;
+}
+function readLetter(event) {
+  event.preventDefault();
+  const text = $("text").value.trim(), language = $("language").value;
+  if (!pages.length && !text) return say("status", "Add a photo or paste the text first.", true);
+  requestPlan(pages.length ? { language, files: true } : { language, text }, (result, blobs) => {
+    pages = [];
+    renderPages();
+    $("text").value = "";
+    show(newPlan(result, language), blobs.map((b) => URL.createObjectURL(b)));
+  }, "status");
+}
+function newPlan(result, language) {
+  return normalize({ ...result, id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`, language });
+}
+function translatePlan() {
+  const language = $("language2").value, old = plan;
+  if (language === old.language || !old.letter) return;
+  requestPlan({ language, text: old.letter }, (result) => {
+    if (plan !== old) return;
+    const saved = isSaved();
+    const next = { ...newPlan(result, language), id: saved ? old.id : undefined, notes: old.notes, fromText: old.fromText };
+    next.id ??= `${Date.now()}`;
+    show(next, images, true);
+    if (saved) persist();
+  }, "planStatus").then(() => { if (plan === old) $("language2").value = old.language; });
 }
 
 // ---- showing the plan ----
-function markLetter(text, quotes) {
-  // Quotes can differ from the letter in spacing, so match word by word.
-  const spans = [];
-  for (const q of quotes) {
-    const words = q.trim().split(/\s+/).map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
-    const m = words[0] && new RegExp(words.join("\\s+"), "iu").exec(text);
-    if (m) spans.push([m.index, m.index + m[0].length]);
-  }
-  spans.sort((a, b) => a[0] - b[0]);
+let markFor = [], jumpedFrom = null;
+function markLetter() {
+  const facts = [...plan.deadlines, ...plan.amounts];
+  const spans = findQuotes(plan.letter, facts.map((f) => (f.found ? f.quote : "")));
   const box = $("letterText");
   box.replaceChildren();
-  let at = 0;
-  for (const [from, to] of spans) {
-    if (to <= at) continue;
-    const start = Math.max(from, at);
-    box.append(text.slice(at, start), el("mark", { textContent: text.slice(start, to) }));
-    at = to;
-  }
-  box.append(text.slice(at));
+  markFor = [];
+  let at = 0, last = null;
+  spans.map((s, i) => [s, i]).filter(([s]) => s).sort((a, b) => a[0][0] - b[0][0]).forEach(([[from, to], i]) => {
+    if (to > at) {
+      const start = Math.max(from, at);
+      last = el("mark", { textContent: plan.letter.slice(start, to) });
+      box.append(plan.letter.slice(at, start), last);
+      at = to;
+    }
+    markFor[i] = last;
+  });
+  box.append(plan.letter.slice(at));
 }
-function countdown(iso) {
-  const n = daysLeft(iso);
-  const words = n < 0 ? `${-n} day${n === -1 ? "" : "s"} ago` : n === 0 ? "Today" : n === 1 ? "Tomorrow" : `in ${n} days`;
-  return el("span", { className: "left" + (n <= 3 ? " late" : ""), textContent: words });
-}
-function evidence(item) {
+function evidence(item, i) {
   const out = [];
   if (item.quote) out.push(el("p", {}, el("q", { textContent: item.quote, dir: "auto" })));
   if (!item.found) out.push(el("p", { className: "check", textContent: "This wording wasn't found in the letter. Check it yourself." }));
+  else if (markFor[i]) {
+    const b = link("Show in letter", () => {
+      jumpedFrom = b;
+      const m = markFor[i];
+      m.scrollIntoView({ block: "center" });
+      m.classList.remove("flash");
+      void m.offsetWidth;      // restarts the animation
+      m.classList.add("flash");
+      $("letterText").focus({ preventScroll: true });
+      $("backToPlan").hidden = false;
+    }, `Show in letter: ${item.what}`);
+    out.push(b);
+  }
   return out;
 }
-function deadlineItem(d) {
-  const li = el("li", {}, el("strong", { textContent: d.date ? longDate(fromIso(d.date)) : "Date not clear" }));
-  if (d.date) li.append(countdown(d.date));
-  li.append(el("p", { textContent: d.what, dir: "auto" }), ...evidence(d));
+function deadlineItem(d, i) {
+  const li = el("li", {}, el("strong", { textContent: d.date ? longDate(d.date, plan.language) : "Date not clear" }));
+  if (d.date) li.append(el("span", { className: "left" + (daysLeft(d.date) <= 3 ? " late" : ""), textContent: countdown(d.date, plan.language) }));
+  li.append(el("p", { textContent: d.what, dir: "auto" }));
   if (d.date && d.found && !d.stated) {
-    li.append(el("p", { className: "check", textContent: "This date was worked out from the wording. Check it before relying on it." }));
+    li.append(el("p", { className: "check", textContent: "Unletter worked this date out from the wording. Check it before relying on it." }));
   }
-  if (d.date) {
-    const b = el("button", { type: "button", className: "link", textContent: "Add to calendar" });
-    b.onclick = () => downloadCalendar(d);
-    li.append(b);
-  }
+  li.append(...evidence(d, i));
+  if (d.date) li.append(link("Add to calendar", () => downloadCalendar([d]), `Add to calendar: ${d.what}`));
   return li;
 }
-function stepItem(step, i) {
-  const box = el("input", { type: "checkbox", checked: plan.done.includes(i) });
-  const li = el("li", { className: box.checked ? "done" : "" },
-    el("label", {}, box, el("span", { textContent: step.title, dir: "auto" })));
-  box.onchange = () => {
-    plan.done = box.checked ? [...plan.done, i] : plan.done.filter((x) => x !== i);
-    li.classList.toggle("done", box.checked);
-    const list = savedPlans();
-    const at = list.findIndex((p) => p.id === plan.id);
-    if (at >= 0) { list[at] = plan; writePlans(list); }
-  };
-  if (step.detail) li.append(el("p", { textContent: step.detail, dir: "auto" }));
-  if (ai) {
-    const tools = el("div", { className: "tools" });
-    for (const [action, label] of [["reply", "Draft a reply"], ["call", "Phone script"], ["explain", "Explain more simply"]]) {
-      const b = el("button", { type: "button", className: "link", textContent: label });
-      b.onclick = () => getHelp(action, label, step);
-      tools.append(b);
-    }
-    li.append(tools);
-  }
-  return li;
+function setDone(i, done) {
+  plan.done = done ? [...new Set([...plan.done, i])] : plan.done.filter((x) => x !== i);
+  persist();
 }
-function show(next, image = null) {
-  speechSynthesis?.cancel();
-  plan = next;
+function stepHelp(step) {
+  if (!ai) return null;
+  return el("div", { className: "tools" }, ...[["reply", "Draft a reply"], ["call", "Phone script"], ["explain", "Explain more simply"]]
+    .filter(([action]) => action === "explain" || !plan.warnings.length)   // never help someone answer a scammer
+    .map(([action, label]) => link(label, () => getHelp(action, label, step), `${label}: ${step.title}`)));
+}
+function renderSteps(moveFocus = false) {
+  const total = plan.steps.length, count = plan.done.length, finished = count >= total;
+  $("progress").textContent = finished ? "All done. That's everything for this letter." : `${count} of ${total} done`;
+  $("focusToggle").textContent = focusMode ? "Show all steps" : "One step at a time";
+  if (focusMode && !finished) {
+    const step = plan.steps[focusAt];
+    const go = (n) => { focusAt = (n + total) % total; renderSteps(true); };
+    const heading = el("h3", { textContent: step.title, dir: "auto", tabIndex: -1 });
+    const done = plan.done.includes(focusAt);
+    $("steps").replaceChildren(el("li", { className: "one" },
+      el("p", { className: "small", textContent: `Step ${focusAt + 1} of ${total}${done ? ", done" : ""}` }), heading,
+      step.detail && el("p", { textContent: step.detail, dir: "auto" }), stepHelp(step),
+      el("div", { className: "row" },
+        el("button", { type: "button", className: "button", textContent: done ? "Mark as not done" : "Done, next step",
+          onclick: () => { setDone(focusAt, !done); if (!done) { const n = nextStep(plan); go(n < 0 ? 0 : n); } else renderSteps(true); } }),
+        el("button", { type: "button", className: "button quiet", textContent: "Skip for now", onclick: () => go(focusAt + 1) }))));
+    if (moveFocus) heading.focus({ preventScroll: true });
+    return;
+  }
+  $("steps").replaceChildren(...plan.steps.map((step, i) => {
+    const box = el("input", { type: "checkbox", checked: plan.done.includes(i) });
+    const li = el("li", { className: box.checked ? "done" : "" }, el("label", {}, box, el("span", { textContent: step.title, dir: "auto" })),
+      step.detail && el("p", { textContent: step.detail, dir: "auto" }), stepHelp(step));
+    box.onchange = () => {
+      setDone(i, box.checked);
+      li.classList.toggle("done", box.checked);
+      $("progress").textContent = plan.done.length >= total ? "All done. That's everything for this letter." : `${plan.done.length} of ${total} done`;
+    };
+    return li;
+  }));
+  if (moveFocus) $("stepsHead").focus({ preventScroll: true });
+}
+function show(next, urls = [], keepPlace = false) {
+  stopSpeaking();
+  if (urls !== images) images.forEach((u) => URL.revokeObjectURL(u));
+  plan = normalize(next);
+  images = urls;
+  focusMode = false;
   $("intake").hidden = true;
   $("result").hidden = false;
   $("exampleNote").hidden = !plan.example;
   $("sender").textContent = plan.sender ? `From ${plan.sender}` : "";
   $("title").textContent = plan.title;
   $("summary").textContent = plan.summary;
-  $("letterImage").hidden = !image;
-  if (image) $("letterImage").src = image; else $("letterImage").removeAttribute("src");
-  markLetter(plan.letter, [...plan.deadlines, ...plan.amounts].filter((x) => x.found).map((x) => x.quote));
+  $("ignored").hidden = !plan.ifIgnored;
+  $("ignored").lastElementChild.textContent = plan.ifIgnored;
+  $("letterImages").replaceChildren(...images.map((src, i) => el("img", { src, alt: `Page ${i + 1} of your letter` })));
+  markLetter();
   $("letterText").hidden = !plan.letter;
   const fill = (box, list, items) => { $(box).hidden = !items.length; list.replaceChildren(...items); };
   const line = (t) => el("li", { textContent: t, dir: "auto" });
   fill("warnings", $("warnings").querySelector("ul"), plan.warnings.map(line));
   fill("deadlineBox", $("deadlines"), plan.deadlines.map(deadlineItem));
-  fill("amountBox", $("amounts"), plan.amounts.map((a) => el("li", {},
-    el("strong", { textContent: a.amount }), el("p", { textContent: a.what, dir: "auto" }), ...evidence(a))));
+  $("allDates").hidden = plan.deadlines.filter((d) => d.date).length < 2;
+  fill("amountBox", $("amounts"), plan.amounts.map((a, i) => el("li", {},
+    el("strong", { textContent: a.amount }), el("p", { textContent: a.what, dir: "auto" }), ...evidence(a, plan.deadlines.length + i))));
+  fill("termBox", $("terms"), plan.terms.map((t) => el("div", {}, el("dt", { textContent: t.term, dir: "auto" }), el("dd", { textContent: t.meaning, dir: "auto" }))));
   fill("unclearBox", $("unclear"), plan.unclear.map(line));
-  $("steps").replaceChildren(...plan.steps.map(stepItem));
-  $("save").textContent = savedPlans().some((p) => p.id === plan.id) ? "Saved" : "Save on this device";
+  renderSteps();
+  $("askBox").hidden = !ai;
+  $("answers").replaceChildren();
+  $("question").value = "";
+  $("notes").value = plan.notes;
+  $("relang").hidden = !ai || !plan.letter;
+  $("language2").value = plan.language;
+  $("save").textContent = isSaved() ? "Saved" : "Save to My letters";
   $("speak").hidden = !("speechSynthesis" in window);
-  $("speak").textContent = "Read aloud";
-  scrollTo(0, 0);
-  $("title").focus({ preventScroll: true });
+  $("backToPlan").hidden = true;
+  say("planStatus", "");
+  keepOpen();
+  document.title = `${plan.title} - Unletter`;
+  if (!history.state?.letter) history.pushState({ letter: true }, "", "#letter");
+  if (!keepPlace) { scrollTo(0, 0); $("title").focus({ preventScroll: true }); }
 }
-function goHome() {
-  request++;
-  speechSynthesis?.cancel();
-  $("submit").disabled = !ai;
+function showHome() {
+  stopReading();
+  stopSpeaking();
+  try { sessionStorage.removeItem(OPEN); } catch { /* storage is off */ }
   $("result").hidden = true;
   $("intake").hidden = false;
-  setStatus("");
-  renderSaved();
-  scrollTo(0, 0);
+  document.title = "Unletter: snap the letter, get the next step";
+  say("status", "");
+  renderMine();
 }
+function leaveLetter(then) {
+  if ($("result").hidden) return then?.();
+  afterHome = then;
+  history.back();              // the popstate handler shows the first screen
+}
+let afterHome = null;
 
-// ---- actions ----
+// ---- actions on a plan ----
 async function getHelp(action, label, step) {
-  const mine = ++request;
+  const mine = ++helping;
   $("helpTitle").textContent = label;
   $("helpText").textContent = "Writing…";
   $("copy").disabled = true;
   $("copy").textContent = "Copy";
   $("help").showModal();
   try {
-    const { text } = await post("/api/help", {
-      action, language: plan.language, step: `${step.title}. ${step.detail}`, summary: plan.summary, letter: plan.letter,
-    });
-    if (mine !== request) return;
+    const { text } = await post("/api/help", { action, language: plan.language, step: `${step.title}. ${step.detail}`, summary: plan.summary, letter: plan.letter });
+    if (mine !== helping) return;
     $("helpText").textContent = text;
     $("copy").disabled = false;
-  } catch (e) { if (mine === request) $("helpText").textContent = e.message; }
+  } catch (e) { if (mine === helping) $("helpText").textContent = e.message; }
 }
-function calendarFile(d, title) {
-  const esc = (s) => s.replace(/\\/g, "\\\\").replace(/\r?\n/g, "\\n").replace(/([,;])/g, "\\$1");
-  const fold = (s) => {   // lines may hold at most 75 bytes
-    const out = [];
-    let cur = "", size = 0;
-    for (const ch of s) {
-      const n = new TextEncoder().encode(ch).length;
-      if (size + n > 73) { out.push(cur); cur = " "; size = 1; }
-      cur += ch; size += n;
-    }
-    return [...out, cur].join("\r\n");
-  };
-  const day = d.date.replace(/-/g, "");
-  const next = fromIso(d.date);
-  next.setDate(next.getDate() + 1);
-  const stamp = new Date().toISOString().replace(/[-:]|\.\d{3}/g, "");
-  return ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Unletter//EN", "BEGIN:VEVENT",
-    `UID:${stamp}-${Math.random().toString(36).slice(2)}@unletter`, `DTSTAMP:${stamp}`,
-    `DTSTART;VALUE=DATE:${day}`, `DTEND;VALUE=DATE:${isoDay(next).replace(/-/g, "")}`,
-    `SUMMARY:${esc(d.what)}`, `DESCRIPTION:${esc(`${title}\nFrom the letter: ${d.quote}`)}`,
-    "BEGIN:VALARM", "ACTION:DISPLAY", `DESCRIPTION:${esc(d.what)}`, "TRIGGER:-P2D", "END:VALARM",
-    "END:VEVENT", "END:VCALENDAR", ""].map(fold).join("\r\n");
+async function ask(event) {
+  event.preventDefault();
+  const question = $("question").value.trim(), about = plan, button = $("askForm").querySelector("button");
+  if (!question) return $("question").focus();
+  const answer = el("p", { className: "pre", textContent: "Looking in your letter…", dir: "auto" });
+  $("answers").prepend(el("div", { className: "answer" }, el("h3", { textContent: question, dir: "auto" }), answer));
+  $("question").value = "";
+  button.disabled = true;
+  try {
+    answer.textContent = (await post("/api/help", { action: "ask", language: about.language, step: question, summary: about.summary, letter: about.letter })).text;
+  } catch (e) { answer.textContent = e.message; } finally { button.disabled = false; }
 }
-function downloadCalendar(d) {
-  const url = URL.createObjectURL(new Blob([calendarFile(d, plan.title)], { type: "text/calendar" }));
-  el("a", { href: url, download: "unletter-date.ics" }).click();
+function downloadCalendar(dates) {
+  const url = URL.createObjectURL(new Blob([calendarFile(dates, plan.title)], { type: "text/calendar" }));
+  el("a", { href: url, download: "unletter-dates.ics" }).click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
+async function sharePlan() {
+  const text = planText(plan);
+  if (navigator.share) {
+    try { await navigator.share({ title: plan.title, text }); return; } catch (e) { if (e.name === "AbortError") return; }
+  }
+  try { await navigator.clipboard.writeText(text); say("planStatus", "Plan copied. Paste it into a message or email."); }
+  catch { say("planStatus", "Your browser blocked copying. Try Print instead.", true); }
+}
+let speakingRun = 0;
+function stopSpeaking() {
+  speakingRun++;
+  if ("speechSynthesis" in window) speechSynthesis.cancel();
+  document.querySelectorAll(".speaking").forEach((n) => n.classList.remove("speaking"));
+  $("speak").textContent = "Read aloud";
+}
 function speak() {
-  if (speechSynthesis.speaking) { speechSynthesis.cancel(); $("speak").textContent = "Read aloud"; return; }
-  const words = [plan.title, plan.summary, ...plan.warnings, ...plan.steps.map((s, i) => `${i + 1}. ${s.title}. ${s.detail}`)];
-  const u = new SpeechSynthesisUtterance(words.join("\n"));
-  u.lang = LANGUAGES[plan.language] || "en";
-  u.rate = 0.95;
-  u.onend = u.onerror = () => { $("speak").textContent = "Read aloud"; };
+  if ($("speak").textContent !== "Read aloud") return stopSpeaking();
+  const run = ++speakingRun, items = $("steps").children;
+  const lines = [[$("title"), plan.title], [$("summary"), plan.summary], [$("warnings"), plan.warnings.join(" ")], [$("ignored"), plan.ifIgnored],
+    ...plan.steps.map((s, i) => [focusMode ? null : items[i], `${i + 1}. ${s.title}. ${s.detail}`]),
+    ...plan.deadlines.filter((d) => d.date).map((d, i) => [$("deadlines").children[i], `${longDate(d.date, plan.language)}. ${d.what}`])].filter(([, t]) => t);
   $("speak").textContent = "Stop reading";
-  speechSynthesis.speak(u);
+  lines.forEach(([node, text], i) => {   // short pieces, because some browsers cut off long ones
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = LANGUAGES[plan.language] || "en-GB";
+    u.rate = 0.95;
+    u.onstart = () => { if (run === speakingRun) node?.classList.add("speaking"); };
+    u.onend = () => { node?.classList.remove("speaking"); if (run === speakingRun && i === lines.length - 1) stopSpeaking(); };
+    u.onerror = () => { if (run === speakingRun) stopSpeaking(); };
+    speechSynthesis.speak(u);
+  });
 }
 function savePlan() {
-  const ok = writePlans([plan, ...savedPlans().filter((p) => p.id !== plan.id)]);
-  $("save").textContent = ok ? "Saved" : "Couldn't save here";
+  if (isSaved()) return say("planStatus", "This letter is already in My letters.");
+  const ok = remember(STORE, JSON.stringify([plan, ...savedPlans()]));
+  if (ok) $("save").textContent = "Saved";
+  say("planStatus", ok ? "Saved on this device. Find it under My letters." : "Your browser wouldn't save it. Print or share it instead.", !ok);
 }
-function renderSaved() {
-  const list = savedPlans();
-  $("savedBox").hidden = !list.length;
+
+// ---- my letters ----
+function renderMine() {
+  const list = savedPlans(), soon = upcoming(list).slice(0, 5);
+  $("empty").hidden = !!list.length;
+  $("mineFull").hidden = !list.length;
+  $("soonBox").hidden = !soon.length;
+  $("soon").replaceChildren(...soon.map((d) => el("li", {},
+    el("strong", { textContent: longDate(d.date, d.plan.language) }),
+    el("span", { className: "left" + (daysLeft(d.date) <= 3 ? " late" : ""), textContent: countdown(d.date, d.plan.language) }),
+    el("p", { textContent: d.what, dir: "auto" }), link(d.plan.title, () => openPlan(d.plan)))));
   $("saved").replaceChildren(...list.map((p) => {
-    const open = el("button", { type: "button", className: "link", textContent: `${p.title} (${p.done.length} of ${p.steps.length} done)` });
-    open.onclick = () => show(p);
-    const del = el("button", { type: "button", className: "link", textContent: "Delete" });
-    del.setAttribute("aria-label", `Delete ${p.title}`);
-    del.onclick = () => { writePlans(savedPlans().filter((x) => x.id !== p.id)); renderSaved(); };
-    return el("li", {}, open, del);
+    const n = nextStep(p);
+    return el("li", {}, link(p.title, () => openPlan(p)),
+      el("p", { className: "small", dir: "auto", textContent: n < 0 ? "All done" : `${p.done.length} of ${p.steps.length} done. Next: ${p.steps[n].title}` }),
+      link("Delete", () => { remember(STORE, JSON.stringify(savedPlans().filter((x) => x.id !== p.id))); renderMine(); $("mineHead").focus(); }, `Delete ${p.title}`));
   }));
+  $("deleteAll").textContent = "Delete all saved letters";
 }
-
-// ---- the example: an invented letter, dated relative to today ----
-function examplePlan() {
-  const day = (n) => { const d = new Date(); d.setDate(d.getDate() + n); return d; };
-  const sent = longDate(day(-6)), due = longDate(day(8)), visit = longDate(day(15));
-  const letter = `NORTHMERE WATER
-Customer Accounts
-${sent}
-
-Account reference: EXAMPLE-0042
-
-Dear Customer,
-
-NOTICE OF OUTSTANDING BALANCE
-
-Further to our previous correspondence, our records indicate that the sum of £186.40 remains outstanding in respect of the above account. Payment in full must be received no later than ${due}.
-
-Should you be experiencing difficulty in meeting this liability, you may make application for a payment arrangement or for assessment under our Reduced Tariff Scheme. Applications must be received within 14 days of the date of this letter and be accompanied by evidence of household income.
-
-In the absence of payment or contact, a field officer will attend the property on ${visit} and a visit charge of £25.00 may be applied to the account.
-
-Yours faithfully,
-Accounts Recovery Team`;
-  return {
-    id: "example", example: true, language: "English", done: [], letter, sender: "Northmere Water", fromText: true,
-    title: "You have an unpaid water bill, and you can ask for help paying",
-    summary: "The water company says you owe £186.40. You can pay it all, ask to pay in smaller amounts, or apply for a cheaper rate. If you do nothing, someone may visit and add a £25 charge.",
-    urgency: "soon", warnings: [],
-    deadlines: [
-      { date: isoDay(day(8)), what: "Pay the full amount, if you can", quote: `no later than ${due}`, found: true, stated: true },
-      { date: isoDay(day(8)), what: "Apply for a payment plan or the cheaper rate", quote: "within 14 days of the date of this letter", found: true, stated: false },
-      { date: isoDay(day(15)), what: "Someone may visit if you haven't paid or been in touch", quote: `a field officer will attend the property on ${visit}`, found: true, stated: true },
-    ],
-    amounts: [
-      { amount: "£186.40", what: "The unpaid bill", quote: "the sum of £186.40 remains outstanding", found: true },
-      { amount: "£25.00", what: "Possible extra charge if they have to visit", quote: "a visit charge of £25.00 may be applied", found: true },
-    ],
-    steps: [
-      { title: "Check that you owe this", detail: "Compare the amount with your last bill and any payments you've made." },
-      { title: "Decide whether you can pay it all", detail: "If you can, pay using the details on a previous bill or the company's official website." },
-      { title: "If you can't, ask for a payment plan", detail: "This lets you pay in smaller amounts. Contact them before the date above." },
-      { title: "Collect proof of your income", detail: "For example payslips or benefit letters. You need these for the cheaper rate." },
-      { title: "Write down who you spoke to and when", detail: "Keep it with the letter in case there's a disagreement later." },
-    ],
-    unclear: ["The letter gives no phone number or address. Look on a previous bill.", "It doesn't say who can get the cheaper rate."],
-  };
+function deleteAll() {
+  if ($("deleteAll").textContent !== "Tap again to delete them all") { $("deleteAll").textContent = "Tap again to delete them all"; return; }
+  try { localStorage.removeItem(STORE); } catch { /* storage is off */ }
+  renderMine();
+  $("mineHead").focus();
+}
+function openPlan(p) {       // a letter still being read must not replace the one just opened
+  stopReading();
+  show(p);
+}
+function openExample(name) {
+  const example = buildExamples()[name];
+  if (example) openPlan(savedPlans().find((p) => p.id === example.id) || example);
 }
 
 // ---- start ----
-for (const name of Object.keys(LANGUAGES)) $("language").append(el("option", { textContent: name }));
+for (const id of ["language", "language2"]) $(id).append(...Object.keys(LANGUAGES).map((name) => el("option", { textContent: name })));
 try { const l = localStorage.getItem("unletter.language"); if (l in LANGUAGES) $("language").value = l; } catch { /* storage is off */ }
-$("language").onchange = () => { try { localStorage.setItem("unletter.language", $("language").value); } catch { /* storage is off */ } };
-$("file").onchange = () => chooseFile($("file").files[0]);
-$("removeFile").onclick = clearFile;
+$("language").onchange = () => remember("unletter.language", $("language").value);
+$("language2").onchange = translatePlan;
+$("cameraWrap").hidden = !matchMedia("(pointer: coarse)").matches;
+for (const id of ["file", "camera"]) $(id).onchange = async () => { await addFiles([...$(id).files]); $(id).value = ""; };
 $("drop").ondragover = (e) => { e.preventDefault(); $("drop").classList.add("over"); };
 $("drop").ondragleave = () => $("drop").classList.remove("over");
-$("drop").ondrop = (e) => { e.preventDefault(); $("drop").classList.remove("over"); chooseFile(e.dataTransfer.files[0]); };
+$("drop").ondrop = (e) => { e.preventDefault(); $("drop").classList.remove("over"); addFiles([...e.dataTransfer.files]); };
+document.addEventListener("paste", (e) => {
+  if (!$("intake").hidden && e.clipboardData?.files.length) { e.preventDefault(); addFiles([...e.clipboardData.files]); }
+});
+$("coverCanvas").onpointerdown = (e) => { covering.from = coverPoint(e); $("coverCanvas").setPointerCapture(e.pointerId); };
+$("coverCanvas").onpointermove = (e) => { if (covering?.from) drawCover(coverBox(e)); };
+$("coverCanvas").onpointerup = (e) => {
+  if (!covering?.from) return;
+  const b = coverBox(e);
+  covering.from = null;
+  if (b[2] > 4 && b[3] > 4) covering.boxes.push(b);
+  drawCover();
+};
+$("coverCanvas").onpointercancel = () => { covering.from = null; drawCover(); };
+$("coverUndo").onclick = () => { covering.boxes.pop(); drawCover(); };
+$("coverCancel").onclick = () => $("cover").close();
+$("coverDone").onclick = () => {
+  const ctx = covering.page.canvas.getContext("2d");
+  ctx.fillStyle = "#000";
+  covering.boxes.forEach((b) => ctx.fillRect(...b));   // painted over for good, before anything is sent
+  $("cover").close();
+  renderPages();
+};
 $("form").onsubmit = readLetter;
-$("example").onclick = () => { request++; $("submit").disabled = !ai; show(savedPlans().find((p) => p.id === "example") || examplePlan()); };
-$("home").onclick = goHome;
-$("speak").onclick = speak;
+$("cancel").onclick = () => { stopReading(); say("status", "Stopped."); };
+document.querySelectorAll("[data-example]").forEach((b) => { b.onclick = () => openExample(b.dataset.example); });
+$("home").onclick = (e) => { e.preventDefault(); leaveLetter(() => { scrollTo(0, 0); $("hero").focus({ preventScroll: true }); }); };
+$("mineLink").onclick = (e) => { e.preventDefault(); leaveLetter(() => { $("mine").scrollIntoView(); $("mineHead").focus({ preventScroll: true }); }); };
 $("save").onclick = savePlan;
+$("speak").onclick = speak;
+$("share").onclick = sharePlan;
+$("print").onclick = () => print();
+$("allDates").onclick = () => downloadCalendar(plan.deadlines.filter((d) => d.date));
+$("focusToggle").onclick = () => { focusMode = !focusMode; focusAt = Math.max(0, nextStep(plan)); stopSpeaking(); renderSteps(true); };
+$("backToPlan").onclick = () => { $("backToPlan").hidden = true; jumpedFrom?.scrollIntoView({ block: "center" }); jumpedFrom?.focus({ preventScroll: true }); };
+$("notes").oninput = () => { plan.notes = $("notes").value; persist(); };
+$("notes").onchange = () => { if (plan.notes && !isSaved()) say("planStatus", ""), $("noteHint").textContent = "Save this letter to keep your notes."; };
+$("askForm").onsubmit = ask;
 $("closeHelp").onclick = () => $("help").close();
-$("help").onclose = () => { request++; };
+$("help").onclose = () => { helping++; };
 $("copy").onclick = async () => {
   try { await navigator.clipboard.writeText($("helpText").textContent); $("copy").textContent = "Copied"; }
   catch { $("copy").textContent = "Select the text to copy"; }
 };
-renderSaved();
-fetch("/api/config").then((r) => r.json()).then((c) => { ai = c.ai; $("offline").hidden = ai; $("submit").disabled = !ai; })
-  .catch(() => setStatus("Can't reach Unletter. Check your connection and reload.", true));
+$("deleteAll").onclick = deleteAll;
+addEventListener("popstate", () => {
+  if (history.state?.letter && plan) return show(plan, images);
+  showHome();
+  const then = afterHome;
+  afterHome = null;
+  then?.();
+  followHash();
+});
+function openLetter() {       // the letter on screen, kept for this tab only, so a refresh doesn't lose it
+  try { return JSON.parse(sessionStorage.getItem(OPEN)); } catch { return null; }
+}
+function keepOpen() {
+  try { sessionStorage.setItem(OPEN, JSON.stringify(plan)); } catch { /* storage is off */ }
+}
+function followHash() {      // links such as /#example-scam and /#mine
+  const hash = location.hash;
+  if (!hash) return;
+  if (hash === "#letter") {
+    const last = openLetter();
+    if (last?.steps) return show(last);
+  }
+  history.replaceState(null, "", location.pathname);
+  if (hash.startsWith("#example-")) openExample(hash.slice(9));
+  else if (hash === "#mine") { $("mine").scrollIntoView(); $("mineHead").focus({ preventScroll: true }); }
+}
+renderMine();
+followHash();
+$("submit").disabled = true;
+fetch("/api/config").then((r) => r.json()).then((c) => {
+  ai = !!c.ai;
+  $("offline").hidden = ai;
+  $("offline").textContent = "Reading your own letters is off because this server has no Gemini key. The example letters still work.";
+  $("submit").disabled = !ai;
+  if (plan && !$("result").hidden) { renderSteps(); $("askBox").hidden = !ai; $("relang").hidden = !ai || !plan.letter; }
+}).catch(() => {
+  $("offline").hidden = false;
+  $("offline").textContent = "You seem to be offline. Saved letters and examples still open. Reload when you're connected to read a new one.";
+});

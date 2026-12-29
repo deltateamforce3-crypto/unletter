@@ -8,19 +8,20 @@ We wanted to go from **"what does this mean?"** to **"what do I do next?"**
 
 ## What it does
 
-Add a photo, a PDF or pasted text. Unletter gives you:
+Add photos, a PDF or pasted text. Unletter helps you:
 
-- **A plain-language summary** in one of 15 languages
-- **Dates and amounts**, each with the exact words from the letter
-- **A checklist** of what to do, in order
-- **Help with each step**: a draft reply, a phone script or a simpler explanation
-- **Scam warnings**, calendar reminders and read-aloud
+- **Understand it.** A plain-language summary in one of 15 languages, what happens if you do nothing, and official words explained. You can ask questions or have it read aloud.
+- **Trust it.** Every date and amount comes with the exact words from the letter. Anything Unletter had to work out or couldn't match is flagged.
+- **Act on it.** A checklist you can take one step at a time, with draft replies, phone scripts and calendar reminders.
+- **Stay safe.** It points out signs of a scam and won't help you reply to one. You can black out private details in a photo before sending it.
+
+**My letters** keeps your saved letters and their next dates on your own device, even offline. A **tutorial** lets you practise on a pretend letter and take a short scam quiz.
 
 ## How we built it
 
 The backend is a small Python server that uses only the standard library. The frontend is plain HTML, CSS and JavaScript. Google Gemini reads the letter and returns structured data, which our server checks before anyone sees it. We built it with help from Claude Code, an AI coding assistant.
 
-Unletter's server doesn't store letters. Saved plans stay in the user's own browser.
+Unletter's server doesn't store letters. Saved letters stay in the user's own browser. We tested it on desktop and phone sizes, in light and dark mode, with large text, offline and with server failures.
 
 ## Challenges we faced
 
@@ -40,6 +41,7 @@ where \\(\subseteq\\) means "appears inside". If the check fails, the app tells 
 
 - Showing the evidence matters as much as giving the answer.
 - Saying "couldn't tell from the letter" is more useful than guessing.
+- Seven steps at once can feel like too much, so we added a way to see just one.
 - Clear wording and large, readable text are features, not finishing touches.
 
 ## What's next

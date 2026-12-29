@@ -23,18 +23,24 @@ PLAN = {
         {"date": "2027-02-30", "what": "Impossible date", "quote": "made up words"},
     ],
     "amounts": [{"amount": "$80.00", "what": "Bill", "quote": "you owe $80.00"}],
+    "if_ignored": "They may add a charge.",
+    "terms": [{"term": "customer", "meaning": "You."}, {"term": "arrears", "meaning": "Not in it."}],
     "steps": [{"title": "Pay", "detail": "Use the website."}],
 }
 
 
 class FakeGemini(BaseHTTPRequestHandler):
-    reply, status, seen = "", 200, None
+    reply, status, seen, busy = "", 200, None, 0
 
     def do_POST(self):
         FakeGemini.seen = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
         body = json.dumps({"candidates": [{"content": {"parts": [
             {"text": "private thinking", "thought": True}, {"text": FakeGemini.reply}]}}]}).encode()
-        self.send_response(FakeGemini.status)
+        status = FakeGemini.status
+        if FakeGemini.busy:
+            FakeGemini.busy -= 1
+            status = 503
+        self.send_response(status)
         self.send_header("Content-Length", str(len(body)))
         self.end_headers()
         self.wfile.write(body)
@@ -54,6 +60,7 @@ class ApiTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         server.Handler.log_message = lambda *a: None
+        server.RETRY_DELAY = 0
         cls.fake, server.API_BASE = start(FakeGemini)
         cls.app, cls.url = start(server.Handler)
 
@@ -85,12 +92,15 @@ class ApiTest(unittest.TestCase):
         self.assertEqual((pay["found"], pay["stated"]), (True, True))
         self.assertEqual((bad["date"], bad["found"]), (None, False))
         self.assertTrue(plan["amounts"][0]["found"])
+        self.assertEqual([x["term"] for x in plan["terms"]], ["customer"])
+        self.assertEqual(plan["ifIgnored"], "They may add a charge.")
         self.assertIn("Spanish", FakeGemini.seen["systemInstruction"]["parts"][0]["text"])
 
     def test_reads_photo_using_transcript(self):
         FakeGemini.reply = json.dumps({**PLAN, "transcript": LETTER})
         data = base64.b64encode(b"fake image").decode()
-        status, plan = self.post("/api/read", {"file": {"mime": "image/jpeg", "data": data}})
+        status, plan = self.post("/api/read", {"files": [{"mime": "image/jpeg", "data": data}] * 2})
+        self.assertEqual(len(FakeGemini.seen["contents"][0]["parts"]), 3)
         self.assertEqual((status, plan["fromText"], plan["letter"]), (200, False, LETTER))
         sent = FakeGemini.seen["contents"][0]["parts"][0]["inlineData"]
         self.assertEqual(sent, {"mimeType": "image/jpeg", "data": data})
@@ -105,8 +115,13 @@ class ApiTest(unittest.TestCase):
             ("/api/read", {"text": "short"}, 400),
             ("/api/read", {"text": LETTER, "language": "Klingon"}, 400),
             ("/api/read", {"text": LETTER, "language": ["English"]}, 400),
-            ("/api/read", {"file": {"mime": "text/html", "data": ""}}, 415),
-            ("/api/read", {"file": {"mime": "image/png", "data": "***"}}, 400),
+            ("/api/read", {"files": [{"mime": "text/html", "data": ""}]}, 415),
+            ("/api/read", {"files": [{"mime": "image/png", "data": "***"}]}, 400),
+            ("/api/read", {"files": "nope"}, 400),
+            ("/api/read", {"files": [1]}, 400),
+            ("/api/read", {"files": [{"mime": ["x"], "data": "eA=="}]}, 415),
+            ("/api/read", {"files": [{"mime": "image/png", "data": "eA=="}] * 7}, 413),
+            ("/api/help", {"action": "ask", "step": " "}, 400),
             ("/api/read", b"not json", 400),
             ("/api/read", [], 400),
             ("/api/help", {"action": "hack", "step": "x"}, 400),
@@ -145,9 +160,21 @@ class ApiTest(unittest.TestCase):
     def test_file_size_limit(self):
         for size, want in ((server.MAX_FILE, 200), (server.MAX_FILE + 1, 413)):
             data = base64.b64encode(b"x" * size).decode()
-            body = {"file": {"mime": "application/pdf", "data": data}}
+            body = {"files": [{"mime": "application/pdf", "data": data}]}
             self.assertLess(len(json.dumps(body)), server.MAX_BODY)
             self.assertEqual(self.post("/api/read", body)[0], want)
+
+    def test_retries_once_when_busy(self):
+        FakeGemini.busy = 1
+        self.assertEqual(self.post("/api/read", {"text": LETTER})[0], 200)
+        FakeGemini.busy = 2
+        self.assertEqual(self.post("/api/read", {"text": LETTER})[0], 429)
+
+    def test_ask(self):
+        FakeGemini.reply = "The letter doesn't say."
+        status, answer = self.post("/api/help", {"action": "ask", "step": "Can I pay by card?"})
+        self.assertEqual((status, answer["text"]), (200, "The letter doesn't say."))
+        self.assertIn("Question: Can I pay by card?", json.dumps(FakeGemini.seen))
 
     def test_no_key(self):
         server.API_KEY = ""

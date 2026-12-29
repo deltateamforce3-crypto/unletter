@@ -6,12 +6,30 @@ Unletter turns a confusing bill, form or official letter into a plain-language s
 
 ## What it does
 
-- Reads a photo, a PDF or pasted text, and explains it in one of 15 languages
-- Shows the exact words behind each date and amount, highlighted in the letter text
+**Understand it**
+- Reads photos (up to 6 pages), a PDF or pasted text, and explains it in one of 15 languages
+- Says what happens if you do nothing, and explains official words
+- Answers questions about the letter
+- Reads the plan aloud
+
+**Trust it**
+- Shows the exact words behind each date and amount, and where they are in the letter
 - Flags quotes it can't find in the letter, and dates it had to work out or that could be read two ways
-- Points out signs of a scam
-- Drafts a reply, writes a phone script or explains a step more simply
-- Adds dates to your calendar and reads the plan aloud
+- Points out signs of a scam, and won't help you reply to one
+
+**Act on it**
+- A checklist you can tick off, or take one step at a time
+- Draft replies and phone scripts
+- Calendar reminders, sharing and printing
+- My letters: saved letters with their next dates and your notes
+
+**Use it your way**
+- A tutorial with a practice letter, photo tips and a scam quiz
+- Larger text, wider spacing, dark mode and full keyboard use (except drawing over a photo)
+- Can be installed on a phone, and saved letters open offline
+- Private details in a photo can be covered before anything is sent
+
+Three invented letters work without an API key: `/#example-bill`, `/#example-school` and `/#example-scam`.
 
 ## Run it
 
@@ -23,7 +41,7 @@ GEMINI_API_KEY=your-key python3 server.py
 
 Then open http://localhost:8010. Without a key, the example letter still works.
 
-Run the tests with `python3 -m unittest`. They use a stand-in for Gemini, so they need no key.
+Run the tests with `python3 -m unittest` and `node --test`. They use a stand-in for Gemini, so they need no key.
 
 | Setting | Default | What it does |
 |---|---|---|
@@ -44,7 +62,7 @@ Files can be up to 3 MB. Photos are shrunk in the browser first.
 
 ## Privacy
 
-Letters are sent to Google Gemini to be read, and Google's terms for your API key apply. The Unletter server doesn't store them. Saved plans, including the letter's text, stay in the visitor's own browser until they delete them.
+Letters are sent to Google Gemini to be read, and Google's terms for your API key apply. The Unletter server doesn't store them. Saved letters stay in the visitor's own browser until they delete them, and include the text but not the photos. The letter that's open is also kept in that browser tab, so a refresh doesn't lose it.
 
 ## Limits
 

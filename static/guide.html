@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How Unletter works</title>
+  <meta name="description" content="Practise with a pretend letter, take a good photo, read your results and spot a scam.">
+  <meta name="theme-color" content="#182a4d">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icon-180.png">
+  <link rel="apple-touch-icon" href="/icon-180.png">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/prefs.js"></script>
+  <script type="module" src="/guide.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <a class="brand" href="/">Un<mark>letter</mark></a>
+    <nav aria-label="Main">
+      <a href="/#mine">My letters</a>
+      <a href="/guide.html" aria-current="page">How it works</a>
+      <details class="display">
+        <summary>Text size</summary>
+        <div class="menu">
+          <fieldset>
+            <legend>Text size</legend>
+            <label><input type="radio" name="size" value="normal"> Normal</label>
+            <label><input type="radio" name="size" value="large"> Large</label>
+            <label><input type="radio" name="size" value="xlarge"> Extra large</label>
+          </fieldset>
+          <label><input type="checkbox"> More space between lines and words</label>
+        </div>
+      </details>
+    </nav>
+  </header>
+
+  <main id="main" class="guide" tabindex="-1">
+    <h1>Every letter answers <mark>four questions</mark></h1>
+    <p class="lead">Practise finding them below, then let Unletter do it for you.</p>
+    <ul class="contents">
+      <li><a href="#practice">Practise with a pretend letter</a></li>
+      <li><a href="#photo">Take a photo that works</a></li>
+      <li><a href="#results">Understand your results</a></li>
+      <li><a href="#scams">Spot a scam</a></li>
+      <li><a href="#privacy">Keep your details private</a></li>
+      <li><a href="#questions">Common questions</a></li>
+    </ul>
+
+    <section id="practice" aria-labelledby="practiceHead">
+      <h2 id="practiceHead">Practise with a pretend letter</h2>
+      <div class="practice">
+        <div class="paper" id="practiceLetter">
+          <p><span data-part="who">Hillside Library, Membership Team</span></p>
+          <p>Dear Member,</p>
+          <p>Our records show that <span data-part="what">two items on your account have not been returned</span>. Kindly return these <span data-part="when">on or before 30 June</span>.</p>
+          <p>Items not returned by this date will be deemed lost, and <span data-part="else">a replacement charge will be added to your account</span>.</p>
+          <p>Should you require additional time, please contact any member of staff.</p>
+        </div>
+        <div>
+          <p id="practiceCount" class="small"></p>
+          <h3 id="practiceTitle" tabindex="-1"></h3>
+          <p id="practiceText"></p>
+          <div class="row">
+            <button id="practiceNext" type="button" class="button"></button>
+            <button id="practiceBack" type="button" class="button quiet">Back</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="photo" aria-labelledby="photoHead">
+      <h2 id="photoHead">Take a photo that works</h2>
+      <p>If you can read every word in the photo, Unletter usually can too.</p>
+      <ul class="photos">
+        <li><svg viewBox="0 0 200 150" aria-hidden="true"><rect x="48" y="8" width="104" height="134" fill="#fff"/><path d="M60 28h50M60 46h80M60 60h80M60 74h70M60 96h80M60 110h55" stroke="#182a4d" stroke-width="4"/></svg>
+          <strong>Do: lay it flat and fill the frame</strong>Include all four corners.</li>
+        <li><svg viewBox="0 0 200 150" aria-hidden="true"><rect x="48" y="8" width="104" height="134" fill="#fff"/><path d="M60 28h50M60 46h80M60 60h80M60 74h70M60 96h80M60 110h55" stroke="#182a4d" stroke-width="4"/><path d="M0 150V70L120 0h80v40L70 150z" fill="#000" opacity=".6"/></svg>
+          <strong>Avoid: shadows across the page</strong>Face a window, or turn on a light beside you.</li>
+        <li><svg viewBox="0 0 200 150" aria-hidden="true"><g transform="rotate(24 100 75) translate(40 -30)"><rect x="48" y="8" width="104" height="134" fill="#fff"/><path d="M60 28h50M60 46h80M60 60h80M60 74h70M60 96h80M60 110h55" stroke="#182a4d" stroke-width="4"/></g></svg>
+          <strong>Avoid: tilted or cut off</strong>Hold the phone directly above the letter.</li>
+      </ul>
+      <p>For a letter with more than one page, add each page in order, up to six. Don't forget the back.</p>
+    </section>
+
+    <section id="results" aria-labelledby="resultsHead">
+      <h2 id="resultsHead">Understand your results</h2>
+      <dl class="terms">
+        <div><dt>What to do</dt><dd>Your checklist, in order. If it feels like too much, choose “One step at a time”.</dd></div>
+        <div><dt>The words in quotes</dt><dd>These come from your letter. Choose “Show in letter” to see where.</dd></div>
+        <div><dt>“Unletter worked this date out”</dt><dd>The letter didn't print a clear date. It may have said “within 14 days”, or used a date like 03/04 that can be read two ways. Check it with the sender.</dd></div>
+        <div><dt>“This wording wasn't found in the letter”</dt><dd>Unletter couldn't match this to your letter. Don't rely on it until you've checked.</dd></div>
+        <div><dt>Words explained</dt><dd>Official words from your letter, in everyday language.</dd></div>
+        <div><dt>Couldn't tell from the letter</dt><dd>Things that are missing or hard to read. These are good questions to ask the sender.</dd></div>
+      </dl>
+    </section>
+
+    <section id="scams" aria-labelledby="scamHead">
+      <h2 id="scamHead">Spot a scam</h2>
+      <p>Which of these are warning signs?</p>
+      <ol id="quiz" class="quiz"></ol>
+      <p>If you're unsure, don't use the phone number or link in the letter. Find the organisation's details yourself, on an old bill or its official website, and ask.</p>
+      <p><a href="/#example-scam">See how Unletter handles a scam letter</a></p>
+    </section>
+
+    <section id="privacy" aria-labelledby="privacyHead">
+      <h2 id="privacyHead">Keep your details private</h2>
+      <ul class="plainlist">
+        <li>Your letter is sent to Google Gemini, which reads it. Google's own rules apply to what it receives.</li>
+        <li>Unletter doesn't keep a copy of your letter.</li>
+        <li>The letter you have open is remembered in that browser tab until you go back to the start or close the tab.</li>
+        <li>Letters you save stay in this browser. Anyone who uses this device could open them, so don't save on a shared computer.</li>
+        <li>To hide something in a photo, choose “Cover details” and drag across it before you send. You can also cover it on paper before taking the photo.</li>
+      </ul>
+    </section>
+
+    <section id="questions" aria-labelledby="faqHead">
+      <h2 id="faqHead">Common questions</h2>
+      <details class="faq"><summary>Can it be wrong?</summary><p>Yes. AI can misread letters. That's why dates and amounts come with the words behind them. Always check those against the original.</p></details>
+      <details class="faq"><summary>My letter isn't in English. Does that matter?</summary><p>No. Add it as it is and choose the language you want it explained in. Buttons and menus are only in English for now.</p></details>
+      <details class="faq"><summary>Can I help someone else with their letter?</summary><p>Yes. Open their letter with them, then use Share to send them the plan, or print it. Saved letters keep the text and the plan, but not the photos.</p></details>
+      <details class="faq"><summary>How do I put it on my phone's home screen?</summary><p>On iPhone, open Unletter in Safari, tap the share button, then “Add to Home Screen”. On Android, open the browser menu and look for “Install app” or “Add to Home screen”.</p></details>
+      <details class="faq"><summary>Does it work without internet?</summary><p>Letters you've saved still open. Reading a new letter needs a connection.</p></details>
+      <details class="faq"><summary>Is this legal or medical advice?</summary><p>No. It helps you understand a letter. For court papers, debt, health or immigration, speak to a qualified adviser. Many places have free ones.</p></details>
+    </section>
+
+    <section aria-label="Start"><a class="button" href="/">Read a letter</a></section>
+  </main>
+</body>
+</html>

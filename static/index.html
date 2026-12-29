@@ -3,81 +3,159 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Unletter</title>
-  <meta name="description" content="Snap the letter. Get the next step.">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23182a4d'/%3E%3Cpath d='M7 10h18M7 22h11' stroke='white' stroke-width='3'/%3E%3Cpath d='M7 16h14' stroke='%23ffdc3d' stroke-width='5'/%3E%3C/svg%3E">
+  <title>Unletter: snap the letter, get the next step</title>
+  <meta name="description" content="Turn a confusing bill, form or official letter into plain words, dates and a checklist.">
+  <meta name="theme-color" content="#182a4d">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icon-180.png">
+  <link rel="apple-touch-icon" href="/icon-180.png">
   <link rel="stylesheet" href="/style.css">
-  <script src="/app.js" defer></script>
+  <script src="/prefs.js"></script>
+  <script type="module" src="/app.js"></script>
 </head>
 <body>
+  <a class="skip" href="#main">Skip to content</a>
   <header class="top">
-    <button id="home" class="brand" type="button">Un<mark>letter</mark></button>
-    <label class="lang">Explain in <select id="language"></select></label>
+    <a id="home" class="brand" href="/">Un<mark>letter</mark></a>
+    <nav aria-label="Main">
+      <a id="mineLink" href="/#mine">My letters</a>
+      <a href="/guide.html">How it works</a>
+      <details class="display">
+        <summary>Text size</summary>
+        <div class="menu">
+          <fieldset>
+            <legend>Text size</legend>
+            <label><input type="radio" name="size" value="normal"> Normal</label>
+            <label><input type="radio" name="size" value="large"> Large</label>
+            <label><input type="radio" name="size" value="xlarge"> Extra large</label>
+          </fieldset>
+          <label><input type="checkbox"> More space between lines and words</label>
+        </div>
+      </details>
+    </nav>
   </header>
 
-  <main>
-    <section id="intake">
-      <h1>Snap the letter.<br><mark>Get the next step.</mark></h1>
-      <p class="lead">Add a bill, form or official letter. You'll get what it means, when it's due and what to do, in plain words.</p>
-      <p id="offline" class="notice" hidden>Reading your own letters is off because this server has no Gemini key. The example letter still works.</p>
+  <main id="main" tabindex="-1">
+    <div id="intake">
+      <div class="start">
+        <section aria-labelledby="hero">
+          <h1 id="hero" tabindex="-1">Snap the letter.<br><mark>Get the next step.</mark></h1>
+          <p class="lead">Add a bill, form or official letter. You'll get what it means, when it's due and what to do, in plain words.</p>
+          <p id="offline" class="notice" hidden></p>
 
-      <form id="form">
-        <div id="drop" class="drop">
-          <input id="file" class="sr" type="file" accept="image/jpeg,image/png,image/webp,application/pdf">
-          <label for="file" class="button">Choose a photo or PDF</label>
-          <span id="fileName">or drop one here</span>
-          <img id="preview" alt="The letter you chose" hidden>
-          <button id="removeFile" class="link" type="button" hidden>Remove</button>
-        </div>
-        <label for="text" class="field">Or paste the text</label>
-        <textarea id="text" rows="5" maxlength="30000"></textarea>
-        <div class="row">
-          <button id="submit" type="submit" class="button">Read my letter</button>
-          <button id="example" type="button" class="button quiet">Try the example letter</button>
-        </div>
-      </form>
-      <p id="status" role="status" aria-live="polite"></p>
-      <p class="small">Your letter is sent to Google Gemini to be read. Unletter doesn't store it. Cover account numbers you don't want to share.</p>
+          <form id="form">
+            <div id="drop" class="drop">
+              <div class="pick">
+                <span id="cameraWrap"><input id="camera" class="sr" type="file" accept="image/*" capture="environment"><label for="camera" class="button">Take a photo</label></span>
+                <span><input id="file" class="sr" type="file" accept="image/*,application/pdf" multiple><label for="file" class="button">Choose photos or a PDF</label></span>
+                <span class="hint">or drop them here</span>
+              </div>
+              <ol id="pages" class="pages" hidden></ol>
+            </div>
+            <details id="pasteBox">
+              <summary>Paste the text instead</summary>
+              <label for="text" class="sr">Text of the letter</label>
+              <textarea id="text" rows="7" maxlength="30000"></textarea>
+            </details>
+            <div class="row end">
+              <label class="lang">Explain it in <select id="language"></select></label>
+              <button id="submit" type="submit" class="button">Read my letter</button>
+              <button id="cancel" type="button" class="button quiet" hidden>Cancel</button>
+            </div>
+            <div id="working" class="working" hidden></div>
+          </form>
+          <p id="status" role="status" aria-live="polite"></p>
+          <p class="small">Your letter is sent to Google Gemini to be read. Unletter doesn't store it. <a href="/guide.html#privacy">How your privacy works</a></p>
+        </section>
 
-      <section id="savedBox" hidden>
-        <h2>Saved on this device</h2>
-        <ul id="saved" class="saved"></ul>
+        <section class="try" aria-labelledby="tryHead">
+          <h2 id="tryHead">No letter handy? Open one of ours</h2>
+          <button type="button" class="envelope" data-example="bill"><strong>An unpaid water bill</strong><span>Find the help hidden in the small print</span></button>
+          <button type="button" class="envelope" data-example="school"><strong>A school trip</strong><span>A form, a fee and three dates</span></button>
+          <button type="button" class="envelope" data-example="scam"><strong>A parcel notice</strong><span>Something isn't right with this one</span></button>
+          <p class="small">New here? <a href="/guide.html">Practise with a pretend letter first</a>.</p>
+        </section>
+      </div>
+
+      <section id="mine" aria-labelledby="mineHead">
+        <h2 id="mineHead" tabindex="-1">My letters</h2>
+        <p id="empty">Letters you save show up here, with their next dates. They stay on this device.</p>
+        <div id="mineFull" class="mine" hidden>
+          <div id="soonBox"><h3>Coming up</h3><ul id="soon" class="soon"></ul></div>
+          <div><h3>Saved</h3><ul id="saved" class="saved"></ul>
+            <button id="deleteAll" type="button" class="link">Delete all saved letters</button></div>
+        </div>
       </section>
-    </section>
+    </div>
 
-    <section id="result" hidden>
+    <div id="result" hidden>
       <p id="exampleNote" class="notice" hidden>This is an invented letter with a plan written in advance. No AI was used for it.</p>
       <div class="columns">
         <aside aria-labelledby="letterHead">
           <h2 id="letterHead">The letter</h2>
-          <img id="letterImage" alt="Your letter" hidden>
-          <div id="letterText" class="paper" dir="auto" tabindex="0"></div>
+          <div id="letterImages"></div>
+          <div id="letterText" class="paper" dir="auto" tabindex="0" role="region" aria-labelledby="letterHead"></div>
+          <button id="backToPlan" type="button" class="button" hidden>Back to the plan</button>
         </aside>
-        <div class="plan">
+        <article class="plan">
           <p id="sender" class="small" dir="auto"></p>
           <h1 id="title" dir="auto" tabindex="-1"></h1>
           <p id="summary" class="lead" dir="auto"></p>
-          <div class="row">
-            <button id="speak" type="button" class="button quiet">Read aloud</button>
-            <button id="save" type="button" class="button quiet">Save on this device</button>
-          </div>
           <div id="warnings" class="warnings" hidden><h2>This could be a scam</h2><ul></ul></div>
-          <section id="deadlineBox"><h2>Dates</h2><ul id="deadlines" class="facts"></ul></section>
+          <p id="ignored" hidden><strong>If you do nothing:</strong> <span dir="auto"></span></p>
+          <div class="row tools-row">
+            <button id="save" type="button" class="button">Save to My letters</button>
+            <button id="speak" type="button" class="button quiet">Read aloud</button>
+            <button id="share" type="button" class="button quiet">Share</button>
+            <button id="print" type="button" class="button quiet">Print</button>
+          </div>
+          <p id="relang" class="row" hidden><label class="lang">Explain it in <select id="language2"></select></label></p>
+          <p id="planStatus" role="status" aria-live="polite"></p>
+
+          <section aria-labelledby="stepsHead">
+            <div class="split"><h2 id="stepsHead" tabindex="-1">What to do</h2><button id="focusToggle" type="button" class="link"></button></div>
+            <p id="progress" class="small"></p>
+            <ol id="steps" class="steps"></ol>
+          </section>
+          <section id="deadlineBox" aria-labelledby="datesHead">
+            <div class="split"><h2 id="datesHead">Dates</h2><button id="allDates" type="button" class="link">Add all to calendar</button></div>
+            <ul id="deadlines" class="facts"></ul>
+          </section>
           <section id="amountBox"><h2>Money</h2><ul id="amounts" class="facts"></ul></section>
-          <section><h2>What to do</h2><ol id="steps" class="steps"></ol></section>
+          <section id="termBox"><h2>Words explained</h2><dl id="terms" class="terms"></dl></section>
           <section id="unclearBox"><h2>Couldn't tell from the letter</h2><ul id="unclear"></ul></section>
+          <section id="askBox" hidden>
+            <h2><label for="question">Ask about this letter</label></h2>
+            <form id="askForm" class="ask"><input id="question" maxlength="400" autocomplete="off" placeholder="Can I pay in smaller amounts?"><button type="submit" class="button">Ask</button></form>
+            <div id="answers" aria-live="polite"></div>
+          </section>
+          <section id="noteBox">
+            <h2><label for="notes">My notes</label></h2>
+            <p id="noteHint" class="small">Who you spoke to, when, and any reference number.</p>
+            <textarea id="notes" rows="3" maxlength="4000" aria-describedby="noteHint"></textarea>
+          </section>
           <p class="small">AI can misread letters. Check dates and amounts against the original. This isn't legal, medical or financial advice.</p>
-        </div>
+        </article>
       </div>
-    </section>
+    </div>
   </main>
 
   <dialog id="help" aria-labelledby="helpTitle">
     <h2 id="helpTitle"></h2>
-    <div id="helpText" dir="auto" aria-live="polite"></div>
+    <div id="helpText" class="pre" dir="auto" aria-live="polite" tabindex="0"></div>
     <div class="row">
       <button id="copy" type="button" class="button">Copy</button>
       <button id="closeHelp" type="button" class="button quiet">Close</button>
+    </div>
+  </dialog>
+  <dialog id="cover" aria-labelledby="coverTitle">
+    <h2 id="coverTitle">Cover private details</h2>
+    <p>Drag across anything you don't want to send, such as an account number.</p>
+    <canvas id="coverCanvas"></canvas>
+    <div class="row">
+      <button id="coverDone" type="button" class="button">Done</button>
+      <button id="coverUndo" type="button" class="button quiet">Undo last</button>
+      <button id="coverCancel" type="button" class="button quiet">Cancel</button>
     </div>
   </dialog>
 </body>
