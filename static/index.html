@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Unletter</title>
+  <meta name="description" content="Snap the letter. Get the next step.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23182a4d'/%3E%3Cpath d='M7 10h18M7 22h11' stroke='white' stroke-width='3'/%3E%3Cpath d='M7 16h14' stroke='%23ffdc3d' stroke-width='5'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <button id="home" class="brand" type="button">Un<mark>letter</mark></button>
+    <label class="lang">Explain in <select id="language"></select></label>
+  </header>
+
+  <main>
+    <section id="intake">
+      <h1>Snap the letter.<br><mark>Get the next step.</mark></h1>
+      <p class="lead">Add a bill, form or official letter. You'll get what it means, when it's due and what to do, in plain words.</p>
+      <p id="offline" class="notice" hidden>Reading your own letters is off because this server has no Gemini key. The example letter still works.</p>
+
+      <form id="form">
+        <div id="drop" class="drop">
+          <input id="file" class="sr" type="file" accept="image/jpeg,image/png,image/webp,application/pdf">
+          <label for="file" class="button">Choose a photo or PDF</label>
+          <span id="fileName">or drop one here</span>
+          <img id="preview" alt="The letter you chose" hidden>
+          <button id="removeFile" class="link" type="button" hidden>Remove</button>
+        </div>
+        <label for="text" class="field">Or paste the text</label>
+        <textarea id="text" rows="5" maxlength="30000"></textarea>
+        <div class="row">
+          <button id="submit" type="submit" class="button">Read my letter</button>
+          <button id="example" type="button" class="button quiet">Try the example letter</button>
+        </div>
+      </form>
+      <p id="status" role="status" aria-live="polite"></p>
+      <p class="small">Your letter is sent to Google Gemini to be read. Unletter doesn't store it. Cover account numbers you don't want to share.</p>
+
+      <section id="savedBox" hidden>
+        <h2>Saved on this device</h2>
+        <ul id="saved" class="saved"></ul>
+      </section>
+    </section>
+
+    <section id="result" hidden>
+      <p id="exampleNote" class="notice" hidden>This is an invented letter with a plan written in advance. No AI was used for it.</p>
+      <div class="columns">
+        <aside aria-labelledby="letterHead">
+          <h2 id="letterHead">The letter</h2>
+          <img id="letterImage" alt="Your letter" hidden>
+          <div id="letterText" class="paper" dir="auto" tabindex="0"></div>
+        </aside>
+        <div class="plan">
+          <p id="sender" class="small" dir="auto"></p>
+          <h1 id="title" dir="auto" tabindex="-1"></h1>
+          <p id="summary" class="lead" dir="auto"></p>
+          <div class="row">
+            <button id="speak" type="button" class="button quiet">Read aloud</button>
+            <button id="save" type="button" class="button quiet">Save on this device</button>
+          </div>
+          <div id="warnings" class="warnings" hidden><h2>This could be a scam</h2><ul></ul></div>
+          <section id="deadlineBox"><h2>Dates</h2><ul id="deadlines" class="facts"></ul></section>
+          <section id="amountBox"><h2>Money</h2><ul id="amounts" class="facts"></ul></section>
+          <section><h2>What to do</h2><ol id="steps" class="steps"></ol></section>
+          <section id="unclearBox"><h2>Couldn't tell from the letter</h2><ul id="unclear"></ul></section>
+          <p class="small">AI can misread letters. Check dates and amounts against the original. This isn't legal, medical or financial advice.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="help" aria-labelledby="helpTitle">
+    <h2 id="helpTitle"></h2>
+    <div id="helpText" dir="auto" aria-live="polite"></div>
+    <div class="row">
+      <button id="copy" type="button" class="button">Copy</button>
+      <button id="closeHelp" type="button" class="button quiet">Close</button>
+    </div>
+  </dialog>
+</body>
+</html>
