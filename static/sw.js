@@ -1,6 +1,6 @@
 // Lets saved letters open without a connection. Always tries the network first,
 // so a new version shows up straight away. Letters and answers are never cached.
-const CACHE = "unletter-4";
+const CACHE = "unletter-5";
 const FILES = ["/", "/guide.html", "/style.css", "/prefs.js", "/lib.js", "/i18n.js", "/files.js", "/examples.js", "/app.js", "/guide.js",
   "/manifest.webmanifest", "/icon-180.png", "/icon-512.png",
   ...["en", "es", "fr", "de", "pt", "it", "pl", "uk", "ar", "ur", "hi", "zh-CN", "vi", "fil", "tr"].map((c) => `/lang/${c}.txt`)];
