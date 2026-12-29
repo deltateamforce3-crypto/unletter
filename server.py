@@ -27,6 +27,8 @@ PORT = int(os.environ.get("PORT", "8010"))
 STATIC = Path(__file__).parent / "static"
 API_KEY = os.environ.get("GEMINI_API_KEY", "")
 MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.8-flash")
+# Used when the main model is overloaded, out of quota or too slow. Empty turns it off.
+BACKUP_MODEL = os.environ.get("GEMINI_BACKUP_MODEL", "gemini-3.5-flash-lite")
 API_BASE = os.environ.get("GEMINI_BASE", "https://generativelanguage.googleapis.com/v1beta")
 # Vercel always sets X-Forwarded-For itself, so visitors can't fake it there.
 TRUST_PROXY = os.environ.get("TRUST_PROXY") == "1" or os.environ.get("VERCEL") == "1"
@@ -38,6 +40,8 @@ MAX_FILE = 3 * 1024 * 1024  # files grow by a third when sent as base64
 MAX_TEXT = 30_000
 MAX_PAGES = 6
 RETRY_DELAY = 1.5
+MAIN_TIMEOUT = 45  # seconds before giving up on the main model
+BACKUP_TIMEOUT = 90
 MIME_TYPES = {"image/jpeg", "image/png", "image/webp", "application/pdf"}
 LANGUAGES = {
     "English", "Spanish", "French", "German", "Portuguese", "Italian", "Polish",
@@ -146,35 +150,38 @@ def gemini(system: str, parts: list, schema: dict | None = None) -> str:
     config: dict = {"maxOutputTokens": 16384, "thinkingConfig": {"thinkingLevel": "low"}}
     if schema:
         config.update(responseMimeType="application/json", responseSchema=schema)
-    req = urllib.request.Request(
-        f"{API_BASE}/models/{urllib.parse.quote(MODEL)}:generateContent",
-        data=json.dumps({
-            "systemInstruction": {"parts": [{"text": system}]},
-            "contents": [{"role": "user", "parts": parts}],
-            "generationConfig": config,
-        }).encode(),
-        headers={"Content-Type": "application/json", "x-goog-api-key": API_KEY},
-        method="POST",
-    )
-    try:
+    body = json.dumps({
+        "systemInstruction": {"parts": [{"text": system}]},
+        "contents": [{"role": "user", "parts": parts}],
+        "generationConfig": config,
+    }).encode()
+    # With no backup, the second try goes to the main model again.
+    tries = [(MODEL, MAIN_TIMEOUT), (BACKUP_MODEL or MODEL, BACKUP_TIMEOUT)]
+    for attempt, (model, timeout) in enumerate(tries):
+        last = attempt == len(tries) - 1
+        req = urllib.request.Request(
+            f"{API_BASE}/models/{urllib.parse.quote(model)}:generateContent", data=body,
+            headers={"Content-Type": "application/json", "x-goog-api-key": API_KEY},
+            method="POST",
+        )
         try:
-            with urllib.request.urlopen(req, timeout=90) as resp:
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
                 data = json.loads(resp.read())
+            break
         except urllib.error.HTTPError as e:
-            if e.code not in (500, 503):
-                raise
+            # Log the status only: error bodies can echo parts of the letter.
+            print(f"{model} returned HTTP {e.code}", flush=True)
             e.close()
-            time.sleep(RETRY_DELAY)  # overloaded: one more try
-            with urllib.request.urlopen(req, timeout=90) as resp:
-                data = json.loads(resp.read())
-    except urllib.error.HTTPError as e:
-        # Log the status only: error bodies can echo parts of the letter.
-        print(f"Gemini returned HTTP {e.code}")
-        if e.code in (429, 503):
-            raise AppError(429, "The reading service is busy. Try again in a minute.")
-        raise AppError(502, "The reading service returned an error. Try again shortly.")
-    except (OSError, ValueError):
-        raise AppError(502, "The reading service can't be reached. Try again shortly.")
+            busy = e.code in (429, 500, 503, 504)
+            if last or not busy:
+                if busy:
+                    raise AppError(429, "The reading service is busy. Try again in a minute.")
+                raise AppError(502, "The reading service returned an error. Try again shortly.")
+        except (OSError, ValueError) as e:
+            print(f"{model} failed: {type(e).__name__}", flush=True)
+            if last:
+                raise AppError(502, "The reading service can't be reached. Try again shortly.")
+        time.sleep(RETRY_DELAY)
     candidate = (data.get("candidates") or [{}])[0]
     out = "".join(p.get("text", "") for p in candidate.get("content", {}).get("parts", [])
                   if not p.get("thought"))

@@ -4,7 +4,9 @@ import base64
 import importlib.util
 import json
 import threading
+import time
 import unittest
+from unittest import mock
 import urllib.error
 import urllib.request
 from datetime import date
@@ -30,13 +32,17 @@ PLAN = {
 
 
 class FakeGemini(BaseHTTPRequestHandler):
-    reply, status, seen, busy = "", 200, None, 0
+    reply, status, seen, busy, slow, models = "", 200, None, 0, 0, []
 
     def do_POST(self):
         FakeGemini.seen = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
         body = json.dumps({"candidates": [{"content": {"parts": [
             {"text": "private thinking", "thought": True}, {"text": FakeGemini.reply}]}}]}).encode()
         status = FakeGemini.status
+        FakeGemini.models.append(self.path.split("/")[-1].split(":")[0])
+        if FakeGemini.slow:
+            FakeGemini.slow -= 1
+            time.sleep(0.6)
         if FakeGemini.busy:
             FakeGemini.busy -= 1
             status = 503
@@ -164,11 +170,25 @@ class ApiTest(unittest.TestCase):
             self.assertLess(len(json.dumps(body)), server.MAX_BODY)
             self.assertEqual(self.post("/api/read", body)[0], want)
 
-    def test_retries_once_when_busy(self):
-        FakeGemini.busy = 1
-        self.assertEqual(self.post("/api/read", {"text": LETTER})[0], 200)
-        FakeGemini.busy = 2
-        self.assertEqual(self.post("/api/read", {"text": LETTER})[0], 429)
+    def test_backup_model(self):
+        both = [server.MODEL, server.BACKUP_MODEL]
+        for name, busy, slow, want in (("busy", 1, 0, 200), ("slow", 0, 1, 200),
+                                       ("both busy", 2, 0, 429)):
+            with self.subTest(name), mock.patch.object(server, "MAIN_TIMEOUT", 0.2):
+                FakeGemini.busy, FakeGemini.slow, FakeGemini.models = busy, slow, []
+                self.assertEqual(self.post("/api/read", {"text": LETTER})[0], want)
+                self.assertEqual(FakeGemini.models, both)
+
+    def test_bad_request_is_not_repeated(self):
+        FakeGemini.status, FakeGemini.models = 400, []
+        self.assertEqual(self.post("/api/read", {"text": LETTER})[0], 502)
+        self.assertEqual(FakeGemini.models, [server.MODEL])
+
+    def test_backup_can_be_off(self):
+        with mock.patch.object(server, "BACKUP_MODEL", ""):
+            FakeGemini.busy, FakeGemini.models = 1, []
+            self.assertEqual(self.post("/api/read", {"text": LETTER})[0], 200)
+            self.assertEqual(FakeGemini.models, [server.MODEL] * 2)
 
     def test_ask(self):
         FakeGemini.reply = "The letter doesn't say."
