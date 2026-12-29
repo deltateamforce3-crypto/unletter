@@ -1,6 +1,7 @@
 """Run with: python3 -m unittest. Uses a stand-in for Gemini, so no key is needed."""
 
 import base64
+import importlib.util
 import json
 import threading
 import unittest
@@ -8,6 +9,7 @@ import urllib.error
 import urllib.request
 from datetime import date
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
 
 import server
 
@@ -124,6 +126,28 @@ class ApiTest(unittest.TestCase):
         self.assertEqual(self.post("/api/read", {"text": LETTER})[0], 422)
         FakeGemini.status = 429
         self.assertEqual(self.post("/api/read", {"text": LETTER})[0], 429)
+
+    def test_vercel_functions(self):
+        for name, body in (("config", None), ("read", {"text": LETTER}),
+                           ("help", {"action": "call", "step": "Pay"})):
+            path = Path(__file__).parent / "api" / f"{name}.py"
+            spec = importlib.util.spec_from_file_location(f"vercel_{name}", path)
+            module = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(module)
+            app, url = start(module.handler)
+            data = None if body is None else json.dumps(body).encode()
+            with self.subTest(name=name), urllib.request.urlopen(f"{url}/api/{name}", data=data) as r:
+                self.assertEqual(r.status, 200)
+                self.assertTrue(json.loads(r.read()))
+            app.shutdown()
+            app.server_close()
+
+    def test_file_size_limit(self):
+        for size, want in ((server.MAX_FILE, 200), (server.MAX_FILE + 1, 413)):
+            data = base64.b64encode(b"x" * size).decode()
+            body = {"file": {"mime": "application/pdf", "data": data}}
+            self.assertLess(len(json.dumps(body)), server.MAX_BODY)
+            self.assertEqual(self.post("/api/read", body)[0], want)
 
     def test_no_key(self):
         server.API_KEY = ""

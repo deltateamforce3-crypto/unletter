@@ -28,12 +28,13 @@ STATIC = Path(__file__).parent / "static"
 API_KEY = os.environ.get("GEMINI_API_KEY", "")
 MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.8-flash")
 API_BASE = os.environ.get("GEMINI_BASE", "https://generativelanguage.googleapis.com/v1beta")
-TRUST_PROXY = os.environ.get("TRUST_PROXY") == "1"
+# Vercel always sets X-Forwarded-For itself, so visitors can't fake it there.
+TRUST_PROXY = os.environ.get("TRUST_PROXY") == "1" or os.environ.get("VERCEL") == "1"
 HOURLY_PER_VISITOR = int(os.environ.get("HOURLY_PER_VISITOR", "20"))
 DAILY_TOTAL = int(os.environ.get("DAILY_TOTAL", "300"))
 
-MAX_BODY = 12 * 1024 * 1024
-MAX_FILE = 8 * 1024 * 1024
+MAX_BODY = 4_400_000  # Vercel rejects requests over 4.5 MB
+MAX_FILE = 3 * 1024 * 1024  # files grow by a third when sent as base64
 MAX_TEXT = 30_000
 MIME_TYPES = {"image/jpeg", "image/png", "image/webp", "application/pdf"}
 LANGUAGES = {
@@ -288,7 +289,7 @@ def read_letter(d: dict) -> dict:
         if not blob:
             raise AppError(400, "That file is empty.")
         if len(blob) > MAX_FILE:
-            raise AppError(413, "That file is over 8 MB. Try a smaller one.")
+            raise AppError(413, "That file is over 3 MB. Try a smaller one.")
         parts = [{"inlineData": {"mimeType": upload["mime"], "data": upload["data"]}},
                  {"text": "Read this letter and make the plan."}]
         rule = "copy out all the readable text of the letter, in its original language."
@@ -404,7 +405,7 @@ class Handler(BaseHTTPRequestHandler):
                 self.close_connection = True  # the body is left unread
                 if handler is None:
                     raise AppError(404, "Not found.")
-                raise AppError(413, "That file is too big. Try one under 8 MB.")
+                raise AppError(413, "That file is too big. Try one under 3 MB.")
             try:
                 data = json.loads(self.rfile.read(size))
             except ValueError:

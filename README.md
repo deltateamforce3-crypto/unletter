@@ -34,7 +34,13 @@ Run the tests with `python3 -m unittest`. They use a stand-in for Gemini, so the
 | `HOST`, `PORT` | `127.0.0.1`, `8010` | Where the server listens |
 | `TRUST_PROXY` | off | Set to `1` only behind a proxy such as Render |
 
-`render.yaml` is ready for deploying to Render.
+## Deploy it
+
+**Vercel:** import the repo, add `GEMINI_API_KEY` as an environment variable, and deploy. `vercel.json` sets the rest. The usage limits above are counted separately by each running copy of a function, so also set a limit on your Gemini key.
+
+**Render:** create a Blueprint from the repo. `render.yaml` sets the rest.
+
+Files can be up to 3 MB. Photos are shrunk in the browser first.
 
 ## Privacy
 

@@ -6,6 +6,7 @@ const LANGUAGES = {
   "Hindi": "hi", "Chinese (Simplified)": "zh-CN", "Vietnamese": "vi", "Tagalog": "tl", "Turkish": "tr",
 };
 const STORE = "unletter.plans";
+const MAX_FILE = 3 * 1024 * 1024;
 let ai = false;
 let file = null;        // { mime, data, url } chosen on the first screen
 let plan = null;        // the plan on screen
@@ -63,14 +64,19 @@ async function shrink(f) {
   ctx.fillStyle = "#fff";
   ctx.fillRect(0, 0, canvas.width, canvas.height);
   ctx.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
-  return new Promise((ok) => canvas.toBlob(ok, "image/jpeg", 0.88)); // also drops location data
+  // Re-encoding also drops location data.
+  for (const quality of [0.88, 0.7, 0.5]) {
+    const blob = await new Promise((ok) => canvas.toBlob(ok, "image/jpeg", quality));
+    if (blob && blob.size <= MAX_FILE) return blob;
+  }
+  throw new Error("That photo is too big. Try a smaller one.");
 }
 async function chooseFile(f) {
   if (!f) return;
   clearFile();
   try {
     if (f.type === "application/pdf") {
-      if (f.size > 8 * 1024 * 1024) throw new Error("That PDF is over 8 MB. Try a smaller one.");
+      if (f.size > MAX_FILE) throw new Error("That PDF is over 3 MB. Try a smaller one, or photograph the page.");
       file = { mime: f.type, data: await readAsBase64(f), url: null };
     } else if (["image/jpeg", "image/png", "image/webp"].includes(f.type)) {
       const blob = await shrink(f);
