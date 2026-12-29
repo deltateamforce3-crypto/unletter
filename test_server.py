@@ -66,7 +66,7 @@ class ApiTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         server.Handler.log_message = lambda *a: None
-        server.RETRY_DELAY = 0
+        server.RETRY_DELAYS = (0, 0, 0)
         cls.fake, server.API_BASE = start(FakeGemini)
         cls.app, cls.url = start(server.Handler)
 
@@ -174,12 +174,25 @@ class ApiTest(unittest.TestCase):
         main, backup = server.MODEL, server.BACKUP_MODEL
         for name, busy, slow, want, used in (
                 ("busy", 1, 0, 200, [main, backup]), ("slow", 0, 1, 200, [main, backup]),
-                ("both busy", 2, 0, 200, [main, backup, backup]),
-                ("still busy", 3, 0, 429, [main, backup, backup])):
+                ("both busy", 2, 0, 200, [main, backup, main]),
+                ("still busy", 4, 0, 429, [main, backup] * 2)):
             with self.subTest(name), mock.patch.object(server, "MAIN_TIMEOUT", 0.2):
                 FakeGemini.busy, FakeGemini.slow, FakeGemini.models = busy, slow, []
                 self.assertEqual(self.post("/api/read", {"text": LETTER})[0], want)
                 self.assertEqual(FakeGemini.models, used)
+
+    def test_missed_time_limits(self):
+        letter = "Pay $80. If you cannot, call us within 14 days\nof this letter. Thank you."
+        found = server.missed_limits(letter, "Pay the bill")
+        self.assertEqual([(d["date"], d["quote"]) for d in found],
+                         [(None, "If you cannot, call us within 14 days of this letter.")])
+        self.assertEqual(server.missed_limits(letter, "Call within 14 days"), [])
+        self.assertEqual(server.missed_limits("We replied within our office.", ""), [])
+
+        plan = {**PLAN, "deadlines": []}
+        self.assertEqual(len(server.clean_plan(plan, letter)["deadlines"]), 1)
+        plan["warnings"] = ["Asks for gift cards"]
+        self.assertEqual(server.clean_plan(plan, letter)["deadlines"], [])
 
     def test_bad_request_is_not_repeated(self):
         FakeGemini.status, FakeGemini.models = 400, []

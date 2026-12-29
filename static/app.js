@@ -250,7 +250,7 @@ function deadlineItem(d, i) {
     li.append(el("p", { className: "check", textContent: "Unletter worked this date out from the wording. Check it before relying on it." }));
   }
   li.append(...evidence(d, i));
-  if (d.date) li.append(link("Add to calendar", () => downloadCalendar([d]), `Add to calendar: ${d.what}`));
+  if (d.date && !plan.warnings.length) li.append(link("Add to calendar", () => downloadCalendar([d]), `Add to calendar: ${d.what}`));
   return li;
 }
 function setDone(i, done) {
@@ -316,7 +316,7 @@ function show(next, urls = [], keepPlace = false) {
   const line = (t) => el("li", { textContent: t, dir: "auto" });
   fill("warnings", $("warnings").querySelector("ul"), plan.warnings.map(line));
   fill("deadlineBox", $("deadlines"), plan.deadlines.map(deadlineItem));
-  $("allDates").hidden = plan.deadlines.filter((d) => d.date).length < 2;
+  $("allDates").hidden = plan.warnings.length > 0 || plan.deadlines.filter((d) => d.date).length < 2;
   fill("amountBox", $("amounts"), plan.amounts.map((a, i) => el("li", {},
     el("strong", { textContent: a.amount }), el("p", { textContent: a.what, dir: "auto" }), ...evidence(a, plan.deadlines.length + i))));
   fill("termBox", $("terms"), plan.terms.map((t) => el("div", {}, el("dt", { textContent: t.term, dir: "auto" }), el("dd", { textContent: t.meaning, dir: "auto" }))));
