@@ -21,17 +21,21 @@ function firstChoice() {
   }
   return "English";
 }
+const loaded = new Map();
 async function lines(code) {
-  const res = await fetch(`/lang/${code}.txt`);
-  if (!res.ok) throw new Error(code);
-  return (await res.text()).trimEnd().split("\n");
+  if (!loaded.has(code)) {
+    const res = await fetch(`/lang/${code}.txt`);
+    if (!res.ok) throw new Error(code);
+    loaded.set(code, (await res.text()).trimEnd().split("\n"));
+  }
+  return loaded.get(code);
 }
 function remember(root) {
   fixed = [];
   const walk = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
   while (walk.nextNode()) {
     const node = walk.currentNode, text = node.data.trim();
-    if (text && !node.parentElement.closest("script, select, [data-english]")) fixed.push([node, "data", text, node.data]);
+    if (text && !node.parentElement.closest("script, select")) fixed.push([node, "data", text, node.data]);
   }
   for (const name of ["placeholder", "aria-label"]) {
     root.querySelectorAll(`[${name}]`).forEach((n) => fixed.push([n, name, n.getAttribute(name)]));
@@ -46,16 +50,20 @@ function paint() {
     else node.setAttribute(where, t(text));
   }
 }
-export async function setLanguage(name, save = true) {
+let latest = 0;
+export async function setLanguage(name, save = true) {      // false if another choice was made meanwhile
+  const mine = ++latest;
   let next = new Map();
   if (name !== "English") {
     const [from, to] = await Promise.all([lines("en"), lines(LANGUAGES[name])]);
     next = new Map(from.map((line, i) => [line, to[i]]));
   }
+  if (mine !== latest) return false;
   words = next;
   language = name;
   if (save) try { localStorage.setItem(KEY, name); } catch { /* storage is off */ }
   paint();
+  return true;
 }
 // Fills the language menu and shows the page in the visitor's language.
 export async function startLanguage(onChange = () => {}) {
@@ -65,7 +73,6 @@ export async function startLanguage(onChange = () => {}) {
   await setLanguage(firstChoice(), false).catch(() => {});
   menu.value = language;
   menu.onchange = async () => {
-    try { await setLanguage(menu.value); } catch { menu.value = language; return onChange(false); }
-    onChange(true);
+    try { if (await setLanguage(menu.value)) onChange(true); } catch { menu.value = language; onChange(false); }
   };
 }

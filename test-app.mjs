@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { calendarFile, countdown, daysLeft, findQuotes, longDate, nextStep, normalize, planText, upcoming, LANGUAGES } from "./static/lib.js";
+import { calendarFile, countdown, daysLeft, findQuotes, longDate, mapWords, nextStep, normalize, planText, planWords, upcoming, LANGUAGES } from "./static/lib.js";
 import { buildExamples } from "./static/examples.js";
 
 const now = new Date(2026, 11, 28, 23, 30);
@@ -39,10 +39,23 @@ test("saved letters", () => {
   assert.equal(normalize({ steps: [] }).notes, "");
   assert.equal(nextStep({ ...bill, done: [0, 1] }), 2);
   const finished = { ...school, done: school.steps.map((_, i) => i) };
-  assert.deepEqual(upcoming([bill, finished], now).map((d) => d.date), ["2027-01-05", "2027-01-05", "2027-01-12"]);
+  const mine = (p) => ({ ...p, example: false });
+  assert.deepEqual(upcoming([bill], now), []);      // practice dates never show as coming up
+  assert.deepEqual(upcoming([mine(bill), mine(finished)], now).map((d) => d.date), ["2027-01-05", "2027-01-05", "2027-01-12"]);
   const text = planText({ ...bill, done: [0] });
   assert.ok(text.includes("[x] Check that you owe this. Compare"));
   assert.ok(text.includes("(check this date)"));
+});
+
+test("changing language keeps everything but the words", () => {
+  const p = { ...buildExamples(now).bill, done: [1], notes: "mine" };
+  p.deadlines.push({ date: null, what: "The letter gives a time limit: within 14 days", quote: "within 14 days" });
+  const words = planWords(p), next = mapWords(p, (s) => `es ${s}`);
+  assert.ok(words.length > 20 && !words.some((w) => w.startsWith("The letter gives a time")));
+  assert.deepEqual(planWords(next), words.map((w) => `es ${w}`));
+  for (const k of ["letter", "sender", "done", "notes"]) assert.deepEqual(next[k], p[k]);
+  next.deadlines.forEach((d, i) => assert.deepEqual([d.date, d.quote], [p.deadlines[i].date, p.deadlines[i].quote]));
+  assert.equal(next.deadlines.at(-1).what, p.deadlines.at(-1).what);
 });
 
 test("offline file list matches what the server offers", () => {
@@ -64,12 +77,16 @@ test("every phrase exists in every language", () => {
       assert.ok(other[i].trim(), `${code} line ${i + 1}`);
       assert.equal(blanks(other[i]), blanks(line), `${code} line ${i + 1}`);
     });
-    const same = en.filter((line, i) => line === other[i] && line.length > 12);
+    const same = en.filter((line, i) => line === other[i] && line.length > 12 && !line.startsWith("Hillside"));
     assert.deepEqual(same, [], code);
   }
 
   const known = new Set(en), used = [];
   const page = readFileSync("static/index.html", "utf8").replace(/^[\s\S]*<body>/, "").replace(/<select[\s\S]*?<\/select>/g, "");
+  const guide = readFileSync("static/guide.html", "utf8").replace(/^[\s\S]*<main/, "<main");
+  for (const m of guide.matchAll(/>([^<>]+)</g)) used.push(m[1].trim());
+  for (const p of Object.values(buildExamples(now))) used.push(...planWords(p));
+  for (const m of readFileSync("static/guide.js", "utf8").matchAll(/"([^"]{20,})"/g)) used.push(m[1]);
   for (const m of page.matchAll(/>([^<>]+)</g)) used.push(m[1].trim());
   for (const m of page.matchAll(/(?:placeholder|aria-label)="([^"]+)"/g)) used.push(m[1]);
   for (const file of ["app.js", "lib.js", "guide.js"]) {

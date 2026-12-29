@@ -7,7 +7,7 @@ Plus d'espace entre les lignes et les mots
 Langue
 Photographiez la lettre.
 Sachez quoi faire.
-Ajoutez une facture, un formulaire ou un courrier officiel. Vous saurez ce qu'il veut dire, pour quand et quoi faire, en mots simples.
+Ajoutez une facture et voyez ce que vous devez, quand elle est due et quoi faire ensuite, en mots simples. Elle lit aussi d'autres lettres officielles.
 Prendre une photo
 Choisir dans vos photos
 Utiliser la caméra
@@ -16,11 +16,11 @@ Choisir un dossier
 ou déposez-les ici
 Écrire ou coller du texte
 Texte de la lettre
-Lire ma lettre
+Lire ma facture ou ma lettre
 Annuler
 Votre lettre est envoyée à Google Gemini pour être lue. Unletter ne la conserve pas.
 Comment votre vie privée est protégée
-Pas de lettre sous la main ? Ouvrez l'une des nôtres
+Factures et lettres pour s'entraîner
 Une facture d'eau impayée
 Trouvez l'aide cachée dans les petites lignes
 Une sortie scolaire
@@ -30,7 +30,7 @@ Quelque chose cloche dans cette lettre
 Première visite ?
 Entraînez-vous d'abord avec une fausse lettre
 À quoi sert Unletter
-Les courriers importants sont souvent difficiles à lire, et manquer une ligne peut vous coûter de l'argent ou un délai. Unletter vous aide à repérer cette ligne et à savoir quoi faire ensuite.
+Les factures sont souvent difficiles à lire, et rater une ligne peut vous coûter de l'argent ou une date limite. Unletter vous aide à repérer cette ligne et à savoir quoi faire ensuite.
 Utilisez-le pour
 Les factures, rappels et lettres de dettes
 Les courriers de l'école, du logement ou de l'administration
@@ -49,7 +49,7 @@ Les lettres enregistrées apparaissent ici avec leurs prochaines dates. Elles re
 À venir
 Enregistrée
 Supprimer toutes les lettres enregistrées
-Cette lettre est inventée et son plan a été écrit à l'avance. Aucune IA n'a été utilisée.
+Pour s'entraîner uniquement. Cette lettre est inventée, il n'y a donc rien à payer ni à faire.
 La lettre
 Revenir au plan
 C'est peut-être une arnaque
@@ -77,7 +77,7 @@ Faites glisser sur ce que vous ne voulez pas envoyer, comme un numéro de compte
 Terminé
 Annuler le dernier
 Choisir dans ce dossier
-Cochez jusqu'à {n} fichiers. Rien n'est envoyé avant que vous choisissiez « Lire ma lettre ».
+Cochez jusqu'à {n} fichiers. Rien n'est envoyé avant que vous choisissiez « Lire ma facture ou ma lettre ».
 Ajouter à ma lettre
 Impossible de joindre Unletter. Vérifiez votre connexion et réessayez.
 Un problème est survenu. Réessayez.
@@ -110,7 +110,7 @@ Marquer comme non fait
 Fait, étape suivante
 Passer pour l'instant
 De {name}
-Expliquer cette lettre en {language}
+Afficher cette lettre en {language}
 Rédaction…
 Recherche dans votre lettre…
 Plan copié. Collez-le dans un message ou un e-mail.
@@ -128,13 +128,13 @@ Arrêté.
 Enregistrez cette lettre pour garder vos notes.
 Copié
 Sélectionnez le texte à copier
-La lecture de vos lettres est désactivée pour le moment. Les exemples fonctionnent toujours.
-Vous semblez hors ligne. Les lettres enregistrées et les exemples s'ouvrent toujours. Rechargez une fois connecté pour en lire une nouvelle.
+La lecture de vos propres lettres est désactivée pour l'instant. Les lettres d'entraînement fonctionnent toujours.
+Vous semblez hors ligne. Les lettres enregistrées et les lettres d'entraînement s'ouvrent toujours. Rechargez lorsque vous êtes connecté pour en lire une nouvelle.
 La lettre donne un délai : {limit}
 vérifiez cette date
 Créé avec Unletter. Vérifiez avec la lettre d'origine.
 Extrait de la lettre : {quote}
-Cette page n'existe qu'en anglais pour l'instant.
+Entraînement
 Unletter a épuisé pour l'instant son quota d'IA Google. Attendez une minute et réessayez.
 Le service de lecture est occupé. Réessayez dans une minute.
 Le service de lecture a renvoyé une erreur. Réessayez bientôt.
@@ -158,3 +158,215 @@ Une hausse de loyer
 Combien, à partir de quand et comment répondre
 Une amende de stationnement
 Payez moins en payant tôt, ou contestez-la
+Votre facture ou lettre
+Celles-ci sont inventées, pour que vous puissiez voir comment fonctionne Unletter. Aucune d'elles n'est à vous, et il n'y a rien à payer.
+Lire ma propre facture
+Traduction de cette lettre en {language}. Vous pouvez continuer à lire.
+Chaque facture répond à quatre questions
+Entraînez-vous à les trouver ci-dessous, puis laissez Unletter le faire pour vous.
+S'entraîner avec une facture fictive
+Prenez une photo qui fonctionne
+Comprendre vos résultats
+Repérer une arnaque
+Gardez vos détails privés
+Questions fréquentes
+Hillside Energy, Comptes clients
+Cher client,
+Nos dossiers montrent que votre solde de $62.40 reste impayé.
+Veuillez payer le ou avant le 30 June.
+Si le paiement n'est pas reçu d'ici cette date, des frais de retard de $10 seront ajoutés à votre compte.
+Si vous avez des difficultés à payer, veuillez nous contacter pour organiser des paiements plus petits.
+Retour
+Si vous pouvez lire chaque mot sur la photo, Unletter le peut généralement aussi.
+À faire : posez-la à plat et remplissez le cadre
+Incluez les quatre coins.
+À éviter : ombres sur la page
+Faites face à une fenêtre ou allumez une lumière à côté de vous.
+À éviter : incliné ou coupé
+Tenez le téléphone directement au-dessus de la lettre.
+Pour une lettre de plus d'une page, ajoutez chaque page dans l'ordre, jusqu'à six. N'oubliez pas le verso.
+Votre liste de contrôle, dans l'ordre. Si cela vous semble trop, choisissez « Une étape à la fois ».
+Les mots entre guillemets
+Ceux-ci proviennent de votre lettre. Choisissez « Voir dans la lettre » pour voir où.
+“Unletter a déduit cette date du texte”
+La lettre n'a pas imprimé de date claire. Elle a peut-être dit « dans les 14 jours », ou utilisé une date comme 03/04 qui peut se lire de deux manières. Vérifiez-la auprès de l'expéditeur.
+“Ces mots n'ont pas été trouvés dans la lettre”
+Unletter n'a pas pu faire correspondre ceci à votre lettre. Ne vous y fiez pas avant d'avoir vérifié.
+Mots officiels de votre lettre, en langage courant.
+Choses qui manquent ou sont difficiles à lire. Ce sont de bonnes questions à poser à l'expéditeur.
+Lesquels de ces éléments sont des signes d'alerte ?
+Si vous n'êtes pas sûr, n'utilisez pas le numéro de téléphone ou le lien dans la lettre. Trouvez vous-même les coordonnées de l'organisation, sur une ancienne facture ou son site officiel, et demandez.
+Voyez comment Unletter traite une lettre d'arnaque
+Votre lettre est envoyée à Google Gemini, qui la lit. Les règles de Google s'appliquent à ce qu'il reçoit.
+Unletter ne garde pas de copie de votre lettre.
+La lettre que vous avez ouverte est mémorisée dans cet onglet du navigateur jusqu'à ce que vous reveniez au début ou fermiez l'onglet.
+Les lettres que vous enregistrez restent dans ce navigateur. Quiconque utilise cet appareil pourrait les ouvrir, alors n'enregistrez pas sur un ordinateur partagé.
+Pour masquer quelque chose sur une photo, choisissez « Masquer des détails » et faites glisser dessus avant d'envoyer. Vous pouvez également le couvrir sur papier avant de prendre la photo.
+Cela peut-il être faux ?
+Oui. L'IA peut mal lire les lettres. C'est pourquoi les dates et les montants s'accompagnent des mots qui les précèdent. Vérifiez toujours ceux-ci par rapport à l'original.
+Ma lettre n'est pas en anglais. Est-ce important ?
+Non. Ajoutez-la telle quelle et choisissez votre langue en haut de la page. Tout y change immédiatement.
+Puis-je aider quelqu'un d'autre avec sa lettre ?
+Oui. Ouvrez leur lettre avec eux, puis utilisez Partager pour leur envoyer le plan, ou imprimez-le. Les lettres enregistrées conservent le texte et le plan, mais pas les photos.
+Comment l'ajouter sur l'écran d'accueil de mon téléphone ?
+Sur iPhone, ouvrez Unletter dans Safari, touchez le bouton de partage, puis “Ajouter à l’écran d’accueil”. Sur Android, ouvrez le menu du navigateur et cherchez “Installer l'application” ou “Ajouter à l'écran d'accueil”.
+Est-ce que ça fonctionne sans Internet ?
+Les lettres que vous avez enregistrées s'ouvrent toujours. La lecture d'une nouvelle lettre nécessite une connexion.
+S'agit-il de conseils juridiques ou médicaux ?
+Non. Cela vous aide à comprendre une lettre. Pour des documents judiciaires, des dettes, de la santé ou de l'immigration, parlez à un conseiller qualifié. De nombreux endroits en ont des gratuits.
+De qui cela vient-il ?
+Regardez en haut et la signature. Celle-ci provient d'une entreprise d'énergie. Les connaissez-vous ? Sinon, faites très attention.
+Que veulent-ils ?
+Trouvez la phrase qui vous concerne. Ici, vous devez encore $62.40.
+Pour quand ?
+Cherchez une date, ou des mots comme “dans” et “au plus tard le”. Ici, c'est le 30 juin. Mettez-la dans votre calendrier.
+Et si vous ne faites rien ?
+Cherchez “si”, “faute de” ou “sera”. Ici, ils ajouteront des frais de retard de $10.
+Maintenant vous connaissez les quatre questions
+Avez-vous repéré la dernière ligne ? Vous pouvez demander à payer en plus petites sommes. L'aide est souvent cachée à la fin, et Unletter la cherche aussi.
+“Payez avec des cartes-cadeaux et lisez-nous les numéros.”
+Les vraies entreprises et les gouvernements ne demandent pas de cartes-cadeaux.
+“Si vous ne pouvez pas payer en totalité, contactez-nous pour convenir d'un plan de paiement.”
+Proposer de l'aide est courant dans les vraies lettres. Vérifiez quand même qui l'a envoyée.
+“Ne dites rien à votre banque à propos de ce paiement.”
+Quiconque vous demande de garder un paiement secret essaie de vous empêcher d'obtenir de l'aide.
+“Nos coordonnées bancaires ont changé. Payez sur ce nouveau compte.”
+C'est une ruse courante. Appelez l'entreprise à un numéro que vous avez déjà avant de payer.
+“Veuillez indiquer votre numéro de référence lorsque vous nous contactez.”
+Un numéro de référence les aide à trouver votre compte.
+Question {n} sur {total}
+Terminé
+Recommencer
+Terminer
+Question suivante
+C'est exact.
+Pas tout à fait, celui-ci est un signe d'alerte.
+Pas tout à fait, celui-ci est normal.
+Signe d'alerte
+Normal
+Vous avez une facture d'eau impayée et vous pouvez demander de l'aide pour payer
+La compagnie des eaux dit que vous devez £186.40. Vous pouvez tout payer, demander à payer en plus petites sommes, ou demander un tarif réduit.
+Quelqu'un peut venir chez vous et ajouter des frais de £25.
+Payez le montant total, si vous le pouvez
+Demandez un plan de paiement ou le tarif réduit
+Quelqu'un peut venir si vous n'avez pas payé ou n'avez pas pris contact
+La facture impayée
+Frais supplémentaires possibles s'ils doivent se déplacer
+Vérifiez que vous devez cela
+Comparez le montant avec votre dernière facture et tous les paiements que vous avez effectués.
+Décidez si vous pouvez tout payer
+Si vous le pouvez, payez en utilisant les coordonnées figurant sur une facture précédente ou sur le site Web officiel de l'entreprise.
+Si vous ne le pouvez pas, demandez un plan de paiement
+Cela vous permet de payer en plus petites sommes. Contactez-les avant la date limite.
+Rassemblez une preuve de vos revenus
+Par exemple des bulletins de salaire ou des lettres de prestations sociales. Vous en avez besoin pour le tarif réduit.
+Notez à qui vous avez parlé et quand
+Vous pouvez utiliser la zone de notes sur cette page.
+Pas encore payé.
+Argent que vous devez.
+Un tarif réduit pour les personnes à faible revenu.
+Quelqu'un de l'entreprise qui visite les domiciles.
+La lettre ne donne ni numéro de téléphone ni adresse. Regardez sur une facture précédente.
+Cela ne dit pas qui peut obtenir le tarif réduit.
+La classe de votre enfant va au Musée des sciences
+L'école a besoin d'un formulaire signé et de 18,50 $ de votre part avant le voyage. Si le coût pose problème, vous pouvez demander de l'aide au bureau.
+Votre enfant ne pourra pas aller au voyage.
+Demandez au bureau si vous avez besoin d'aide pour le coût.
+Renvoyez le formulaire signé et l'argent.
+Le jour du voyage.
+Coût pour un enfant, incluant le transport et l'entrée.
+Trouvez le formulaire de consentement qui était joint à la lettre.
+S'il manque, demandez-en un autre au bureau de l'école.
+Si le coût pose problème, contactez le bureau.
+La lettre indique qu'ils gardent cela confidentiel.
+Signez le formulaire.
+Vérifiez que le nom et la classe de votre enfant sont remplis.
+Envoyez le formulaire et 18,50 $ au bureau de l'école.
+Demandez un reçu si vous payez en espèces.
+Le jour même, préparez un repas et un manteau imperméable.
+Un document que vous signez pour dire que votre enfant peut y aller.
+Dûment signé par vous.
+Ils ne le diront pas aux autres personnes.
+Il n'est pas indiqué comment payer, par exemple en espèces ou par carte.
+Cet avis de colis présente des signes d'arnaque.
+Il indique qu'un colis attend et vous demande de payer des frais de 45 $ avec des cartes-cadeaux. Les vraies entreprises de livraison n'acceptent pas les cartes-cadeaux comme paiement.
+Il indique que le colis sera détruit et que vous serez poursuivi. Des menaces de ce genre sont utilisées pour vous presser.
+La date qu'ils utilisent pour vous faire pression. Vous n'avez pas besoin de payer d'ici là.
+Les frais qu'ils demandent. Ne les payez pas.
+Ne payez pas, n'appelez pas et ne partagez aucun numéro de carte.
+Les paiements par carte-cadeau sont très difficiles à récupérer.
+Vous attendez un colis ? Vérifiez par vous-même.
+Utilisez le propre site Web ou l'application du magasin ou de l'entreprise de livraison, et non les coordonnées figurant dans cette lettre.
+Parlez-en à quelqu'un en qui vous avez confiance.
+En parler permet de repérer plus facilement les pièges.
+Signalez-le.
+Votre service postal ou votre bureau de protection des consommateurs peut vous dire comment faire.
+Déjà payé ? Contactez votre banque et la société de cartes-cadeaux maintenant.
+Agir rapidement vous donne le meilleur chance d'arrêter le paiement.
+Être conduit en justice.
+Il vous demande de payer avec des cartes-cadeaux.
+Il vous dit de garder cela secret vis-à-vis de votre banque.
+Il vous menace et vous donne très peu de temps.
+Il n'utilise pas votre nom et ne donne pas de numéro de suivi.
+Qui l'a envoyé. La lettre ne comporte aucune adresse, aucun site Web ni aucun numéro d'entreprise.
+Vous avez un rendez-vous à l'hôpital pour vos yeux.
+L'hôpital souhaite vous voir pour un contrôle des yeux. Prévenez-les si vous ne pouvez pas venir, et ne conduisez pas pour rentrer ensuite.
+Si vous le manquez sans les prévenir, ils risquent d'arrêter votre orientation et de vous renvoyer chez votre médecin.
+Demandez un interprète, si vous en avez besoin.
+Prévenez-les si vous ne pouvez pas venir.
+Votre rendez-vous, à 10h20. Arrivez avant 10h05.
+Vérifiez que vous pouvez y aller ce jour-là.
+Sinon, prévenez la clinique tôt afin qu'ils puissent proposer un autre moment.
+Demandez un interprète si cela pouvait aider.
+La lettre indique que vous pouvez en demander un.
+Prévoyez comment rentrer.
+Les gouttes pour les yeux peuvent brouiller votre vue, alors ne conduisez pas ce jour-là.
+Écrivez une liste de vos médicaments.
+Apportez-la avec vous, ainsi que toutes les lunettes que vous utilisez.
+Votre médecin a demandé à l'hôpital de vous voir.
+Donné à quelqu'un d'autre.
+La clinique arrête de s'occuper de vous.
+Des gouttes pour les yeux qui dilatent vos pupilles, afin de pouvoir examiner le fond de l'œil.
+La lettre ne donne aucun numéro de téléphone. Consultez le site Web officiel de l'hôpital.
+Votre loyer augmente.
+L'agent de votre propriétaire veut augmenter votre loyer de 1 150 $ à 1 240 $ par mois. Vous pouvez répondre avant que cela ne commence.
+La lettre indique que si vous ne répondez pas, ils considéreront cela comme un oui.
+Répondez par écrit si vous n'êtes pas d'accord ou si vous avez des questions.
+Le nouveau loyer commence.
+Nouveau loyer chaque mois.
+Loyer que vous payez actuellement.
+Trouvez votre contrat de location.
+Voyez ce qu'il dit sur le moment et la manière dont le loyer peut augmenter.
+Demandez à un conseiller en logement gratuit les règles là où vous habitez.
+De nombreux endroits limitent l'augmentation du loyer et le délai de préavis requis.
+Décidez de ce que vous voulez dire.
+Vous pourriez accepter, demander une augmentation moindre ou leur demander de l'expliquer.
+Répondez par écrit avant la date limite.
+Conservez une copie et notez la date à laquelle vous l'avez envoyée.
+À partir du.
+Dites-leur ce que vous pensez.
+Considéré comme si vous aviez dit oui.
+Il ne donne pas de raison pour l'augmentation.
+Il ne dit pas où envoyer votre réponse.
+Vous avez une amende de stationnement, et payer tôt la réduit de moitié.
+La ville indique que votre voiture est restée trop longtemps dans une place de stationnement. Vous pouvez payer un montant inférieur tôt, ou contester si vous pensez que c'est injuste.
+L'amende passe à 90 $, et elle peut être transmise à une agence de recouvrement.
+Payez le montant inférieur.
+Ou envoyez votre appel.
+Dernier jour pour payer l'amende complète.
+Si vous payez tôt.
+L'amende complète.
+Si vous payez en retard.
+Vérifiez les détails.
+Était-ce votre voiture, et y étiez-vous à cette date ?
+Choisissez : payer ou faire appel.
+Le prix inférieur est maintenu pendant qu'ils examinent votre appel.
+Si vous payez, utilisez le site officiel de la ville.
+Les fausses amendes de stationnement sont courantes, n'utilisez donc pas les liens envoyés par SMS.
+Si vous faites appel, rassemblez des preuves.
+Par exemple, votre ticket de stationnement, des photos ou un reçu.
+La personne à qui la voiture est immatriculée.
+Payer ceci règle l'affaire.
+Des frais supplémentaires.
+Dites que vous pensez que c'est faux.
+Il ne précise pas quelle rue ni quelle heure.

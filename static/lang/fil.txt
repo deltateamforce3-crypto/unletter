@@ -7,7 +7,7 @@ Mas maluwag na pagitan ng mga linya at salita
 Wika
 Kunan ang sulat.
 Alamin ang susunod.
-Magdagdag ng bayarin, form o opisyal na sulat. Malalaman mo sa simpleng salita ang ibig sabihin, hanggang kailan at kung ano ang gagawin.
+Magdagdag ng bill at tingnan kung magkano ang utang mo, kailan ang takdang petsa, at ano ang susunod na gagawin, sa simpleng salita. Binabasa rin nito ang iba pang opisyal na sulat.
 Kumuha ng litrato
 Pumili sa mga litrato mo
 Gamitin ang camera
@@ -16,11 +16,11 @@ Pumili ng folder
 o i-drop dito
 Mag-type o mag-paste ng teksto
 Teksto ng sulat
-Basahin ang sulat ko
+Basahin ang aking bill o sulat
 Kanselahin
 Ipinapadala ang sulat mo sa Google Gemini para basahin. Hindi ito itinatago ng Unletter.
 Paano pinoprotektahan ang privacy mo
-Walang sulat ngayon? Buksan ang isa sa amin
+Mga bayarin at sulat para sa pagsasanay
 Hindi pa bayad na bayarin sa tubig
 Hanapin ang tulong na nakatago sa maliliit na letra
 Lakbay-aral ng paaralan
@@ -30,7 +30,7 @@ May mali sa sulat na ito
 Bago ka rito?
 Magsanay muna sa gawa-gawang sulat
 Para saan ang Unletter
-Madalas mahirap basahin ang mahahalagang sulat, at ang isang linyang nalaktawan ay maaaring magdulot ng gastos o paglampas sa takdang petsa. Tinutulungan ka ng Unletter na makita ang linyang iyon at malaman ang susunod na gagawin.
+Mahirap basahin ang mga bill, at ang pagkukulang ng isang linya ay maaaring magastos o makalampas sa deadline. Tinutulungan ka ng Unletter na makita ang linyang iyon at malaman ang gagawin.
 Gamitin para sa
 Mga bayarin, abiso ng pagkahuli at sulat tungkol sa utang
 Mga sulat mula sa paaralan, pabahay o gobyerno
@@ -49,7 +49,7 @@ Dito lalabas ang mga sulat na ise-save mo at ang susunod na mga petsa. Nananatil
 Mga paparating
 Na-save
 Burahin ang lahat ng na-save na sulat
-Gawa-gawa ang sulat na ito at isinulat nang maaga ang plano. Walang AI na ginamit dito.
+Practice lamang. Ang sulat na ito ay gawa-gawa, kaya walang dapat bayaran o gawin.
 Ang sulat
 Bumalik sa plano
 Maaaring panloloko ito
@@ -77,7 +77,7 @@ I-drag sa ibabaw ng ayaw mong ipadala, tulad ng account number.
 Tapos na
 I-undo ang huli
 Pumili mula sa folder na ito
-Lagyan ng tsek ang hanggang {n}. Walang ipapadala hangga't hindi mo pinipili ang “Basahin ang sulat ko”.
+Lagyan ng tsek ang hanggang {n}. Walang ipapadala hangga't hindi mo pinipili ang “Basahin ang aking bill o sulat”.
 Idagdag sa sulat ko
 Hindi makakonekta sa Unletter. Tingnan ang koneksyon at subukan muli.
 May naging problema. Subukan muli.
@@ -110,7 +110,7 @@ Markahang hindi pa tapos
 Tapos na, susunod na hakbang
 Laktawan muna
 Mula kay {name}
-Ipaliwanag ang sulat na ito sa {language}
+Ipakita ang sulat na ito sa {language}
 Isinusulat…
 Hinahanap sa sulat mo…
 Nakopya ang plano. I-paste ito sa mensahe o email.
@@ -128,13 +128,13 @@ Itinigil.
 I-save ang sulat na ito para manatili ang mga tala mo.
 Nakopya
 Piliin ang teksto para kopyahin
-Hindi muna mababasa ang sarili mong mga sulat. Gumagana pa rin ang mga halimbawa.
-Mukhang offline ka. Bumubukas pa rin ang mga na-save na sulat at halimbawa. I-reload kapag may koneksyon para magbasa ng bago.
+Hindi gumagana ang pagbabasa ng sarili mong mga sulat ngayon. Gumagana pa rin ang mga practice letter.
+Mukhang offline ka. Nabubuksan pa rin ang mga naka-save na sulat at practice letter. Mag-reload kapag konektado ka na para magbasa ng bago.
 May takdang panahon sa sulat: {limit}
 suriin ang petsang ito
 Ginawa gamit ang Unletter. Ihambing sa orihinal na sulat.
 Mula sa sulat: {quote}
-Ingles lang muna ang pahinang ito.
+Pagsasanay
 Naubos muna ng Unletter ang laan nitong Google AI. Maghintay ng isang minuto at subukan muli.
 Abala ang serbisyo sa pagbasa. Subukan muli makalipas ang isang minuto.
 Nagka-error ang serbisyo sa pagbasa. Subukan muli maya-maya.
@@ -158,3 +158,215 @@ Pagtaas ng upa
 Magkano, kailan magsisimula at paano sumagot
 Multa sa paradahan
 Mas mababa kung maagang magbayad, o umapela
+Ang iyong bill o sulat
+Gawa-gawa ang mga ito, para makita mo kung paano gumagana ang Unletter. Walang isa man sa kanila ang sa iyo, at walang dapat bayaran.
+Basahin ang sarili kong bill
+Binabago ang sulat na ito sa {language}. Maaari kang magpatuloy sa pagbabasa.
+Bawat bill ay sumasagot sa apat na tanong
+Magsanay hanapin ang mga ito sa ibaba, pagkatapos ay hayaang ang Unletter ang gumawa nito para sa iyo.
+Magsanay gamit ang isang pekeng bill
+Kumuha ng litratong maayos
+Intindihin ang iyong resulta
+Tukuyin ang panloloko
+Panatilihing pribado ang iyong mga detalye
+Mga karaniwang tanong
+Hillside Energy, Customer Accounts
+Mahal na Customer,
+Ipinapakita ng aming mga rekord na ang iyong balanse na $62.40 ay hindi pa nababayaran.
+Mangyaring magbayad sa o bago ang 30 June.
+Kung hindi matatanggap ang bayad sa petsang ito, dagdag na late charge na $10 ang ipapataw sa iyong account.
+Kung nahihirapan kang magbayad, mangyaring makipag-ugnayan sa amin para mag-ayos ng mas maliliit na pagbabayad.
+Bumalik
+Kung nababasa mo ang bawat salita sa litrato, karaniwang nababasa rin ito ng Unletter.
+Gawin: ilapag nang patag at punan ang frame
+Isama ang lahat ng apat na kanto.
+Iwasan: mga anino sa pahina
+Humarap sa bintana, o buksan ang ilaw sa tabi mo.
+Iwasan: nakatagilid o putol
+Hawakan ang telepono nang direkta sa itaas ng sulat.
+Para sa sulat na may higit sa isang pahina, idagdag ang bawat pahina nang sunod-sunod, hanggang anim. Huwag kalimutan ang likod.
+Ang iyong checklist, ayon sa pagkakasunod-sunod. Kung sa tingin mo ay masyadong marami, piliin ang “Isang hakbang sa bawat pagkakataon”.
+Ang mga salita sa loob ng mga panipi
+Ang mga ito ay mula sa iyong sulat. Piliin ang “Ipakita sa sulat” para makita kung saan.
+“Kinuha ng Unletter ang petsang ito mula sa teksto”
+Hindi malinaw ang pagkakaprinta ng petsa sa sulat. Maaaring nakasaad na “sa loob ng 14 na araw”, o gumamit ng petsang tulad ng 03/04 na pwedeng basahin sa dalawang paraan. I-check ito sa nagpadala.
+“Hindi nakita ang mga salitang ito sa sulat”
+Hindi maitugma ng Unletter ito sa iyong sulat. Huwag umasa rito hangga't hindi mo pa nache-check.
+Mga opisyal na salita mula sa iyong sulat, sa pang-araw-araw na wika.
+Mga bagay na kulang o mahirap basahin. Magandang tanong ang mga ito para itanong sa nagpadala.
+Alin sa mga ito ang mga senyales ng babala?
+Kung hindi ka sigurado, huwag gamitin ang numero ng telepono o link sa sulat. Hanapin ang mga detalye ng organisasyon nang mag-isa, sa lumang bill o sa opisyal na website nito, at magtanong.
+Tingnan kung paano hinahawakan ng Unletter ang isang scam na sulat
+Ang iyong sulat ay ipinapadala sa Google Gemini, na siyang nagbabasa nito. Ang mga tuntunin ng Google ang nalalapat sa mga natatanggap nito.
+Hindi nagtatago ng kopya ng iyong sulat ang Unletter.
+Ang sulat na bukas mo ay naaalala sa tab ng browser na iyon hangga't hindi ka bumabalik sa simula o isinasara ang tab.
+Ang mga sulat na sini-save mo ay nananatili sa browser na ito. Sinumang gumamit ng device na ito ay maaaring magbukas ng mga ito, kaya huwag mag-save sa shared computer.
+Para magtago ng impormasyon sa litrato, piliin ang “Takpan ang detalye” at i-drag ito bago mo ipadala. Maaari mo rin itong takpan sa papel bago kunan ng litrato.
+Maaari ba itong magkamali?
+Oo. Maaaring maling mabasa ng AI ang mga sulat. Kaya naman may kasamang mga salitang pinagbasehan ang mga petsa at halaga. Laging i-check ang mga ito laban sa orihinal.
+Hindi English ang aking sulat. Mahalaga ba iyon?
+Hindi. Idagdag ito gaya ng pagkakasulat nito at piliin ang iyong wika sa itaas ng pahina. Lahat ay agad magbabago sa wikang iyon.
+Maaari ba akong tumulong sa ibang tao sa kanilang sulat?
+Oo. Buksan ang kanilang sulat kasama sila, pagkatapos ay gamitin ang Ibahagi para ipadala sa kanila ang plano, o i-print ito. Ang mga naka-save na sulat ay naglalaman ng teksto at plano, pero walang mga litrato.
+Paano ko ito ilalagay sa home screen ng aking telepono?
+Sa iPhone, buksan ang Unletter sa Safari, i-tap ang pindutan ng pagbabahagi, pagkatapos ay "Idagdag sa Home Screen". Sa Android, buksan ang menu ng browser at hanapin ang "I-install ang app" o "Idagdag sa Home screen".
+Gumagana ba ito nang walang internet?
+Nabubuksan pa rin ang mga sulat na na-save mo. Kailangan ng koneksyon para magbasa ng bagong sulat.
+Payo ba ito sa batas o medisina?
+Hindi. Tumutulong ito sa iyong intindihin ang isang sulat. Para sa mga papeles sa korte, utang, kalusugan o imigrasyon, makipag-usap sa isang kwalipikadong tagapayo. Maraming lugar ang may libreng tagapayo.
+Kanino ito galing?
+Tingnan ang itaas at ang pirma. Ang isang ito ay mula sa isang kumpanya ng enerhiya. Kilala mo ba sila? Kung hindi, mag-ingat nang lubos.
+Ano ang gusto nila?
+Hanapin ang pangungusap na nakakaapekto sa iyo. Dito, may utang ka pa ring $62.40.
+Hanggang kailan?
+Maghanap ng petsa, o mga salitang tulad ng "sa loob ng" at "hindi lalampas sa". Dito ay 30 Hunyo. Ilagay ito sa iyong kalendaryo.
+Paano kung wala kang gawin?
+Maghanap ng "kung", "kabiguang gawin ang" o "magiging". Dito, dadagdagan nila ito ng $10 na bayad sa huli.
+Alam mo na ngayon ang apat na tanong
+Napansin mo ba ang huling linya? Maaari kang humiling na magbayad sa mas maliit na halaga. Ang tulong ay kadalasang nakatago sa dulo, at hinahanap din ito ng Unletter.
+"Magbayad gamit ang mga gift card at basahin sa amin ang mga numero."
+Ang mga totoong kumpanya at gobyerno ay hindi humihingi ng mga gift card.
+"Kung hindi mo kayang bayaran ang kabuuang halaga, makipag-ugnayan sa amin para sumang-ayon sa plano ng pagbabayad."
+Karaniwan ang pag-aalok ng tulong sa mga totoong sulat. Suriin pa rin kung sino ang nagpadala nito.
+"Huwag sabihin sa iyong bangko ang tungkol sa pagbabayad na ito."
+Sinumang humiling sa iyo na panatilihing lihim ang isang pagbabayad ay sinusubukang pigilan kang makakuha ng tulong.
+"Nagbago ang mga detalye ng aming bangko. Magbayad sa bagong account na ito."
+Karaniwan itong lalang. Tawagan ang kumpanya sa numerong mayroon ka na bago ka magbayad.
+"Mangyaring ilagay ang iyong reference number kapag nakipag-ugnayan ka sa amin."
+Nakatutulong ang reference number para mahanap nila ang iyong account.
+Tanong {n} ng {total}
+Tapos na
+Magsimula ulit
+Tapusin
+Susunod na tanong
+Tama iyon.
+Hindi masyado, ang isang ito ay babala.
+Hindi masyado, normal ang isang ito.
+Babala
+Normal
+Mayroon kang hindi nabayarang singil sa tubig, at maaari kang humingi ng tulong sa pagbabayad
+Sinasabi ng kumpanya ng tubig na may utang kang £186.40. Maaari mong bayaran ang lahat, humiling na magbayad sa mas maliit na halaga, o mag-apply para sa mas murang singil.
+Maaaring bisitahin ng isang tao ang iyong tahanan at magdagdag ng £25 na singil.
+Bayaran ang buong halaga, kung kaya mo
+Mag-apply para sa isang plano sa pagbabayad o sa mas murang singil
+Maaaring bumisita ang isang tao kung hindi ka nagbayad o nakipag-ugnayan
+Ang hindi nabayarang singil
+Posibleng karagdagang singil kung kailangan nilang bisitahin ka
+Suriin na may utang ka nga nito
+Ihambing ang halaga sa iyong huling singil at sa anumang pagbabayad na ginawa mo.
+Magpasya kung kaya mong bayaran ang lahat
+Kung kaya mo, magbayad gamit ang mga detalye sa nakaraang singil o sa opisyal na website ng kumpanya.
+Kung hindi mo kaya, humingi ng plano sa pagbabayad
+Binibigyang-daan ka nitong magbayad sa mas maliit na halaga. Makipag-ugnayan sa kanila bago ang takdang petsa.
+Mangolekta ng patunay ng iyong kita
+Halimbawa, mga payslip o sulat ng benepisyo. Kailangan mo ang mga ito para sa mas murang singil.
+Isulat kung kanino ka nagsalita at kailan
+Magagamit mo ang kahon ng mga tala sa pahinang ito.
+Hindi pa nababayaran.
+Pera na utang mo.
+Mas murang singil para sa mga taong mababa ang kita.
+Isang tao mula sa kumpanya na bumibisita sa mga tahanan.
+Walang ibinigay na numero ng telepono o address ang sulat. Tumingin sa nakaraang singil.
+Hindi nito sinasabi kung sino ang makakakuha ng mas murang singil.
+Pupunta ang klase ng iyong anak sa Science Museum
+Kailangan ng paaralan ang nilagdaang form at $18.50 mula sa iyo bago ang biyahe. Kung problema ang gastos, maaari kang humingi ng tulong sa opisina.
+Hindi makakasama ang iyong anak sa biyahe.
+Tanungin ang opisina kung kailangan mo ng tulong sa gastos
+Ibalik ang nilagdaang form at ang pera
+Ang araw ng biyahe
+Gastos para sa isang bata, kasama ang biyahe at pasok
+Hanapin ang consent form na kasama ng sulat
+Kung nawawala ito, humingi ng isa pa sa opisina ng paaralan.
+Kung problema ang gastos, kontakin ang opisina
+Sinasabi ng sulat na pinananatili nila itong kumpidensyal.
+Lagdaan ang form
+Suriin na nakasaad ang pangalan at klase ng iyong anak.
+Ipadala ang form at $18.50 sa opisina ng paaralan
+Humingi ng resibo kung magbabayad ka ng cash.
+Sa mismong araw, magdala ng tanghalian at waterproof na coat
+Isang papel na nilalagdaan mo para sabihin na maaaring sumama ang iyong anak.
+Wastong nilagdaan mo.
+Hindi nila sasabihin sa ibang tao.
+Hindi nito sinasabi kung paano magbayad, tulad ng cash o card.
+Ang abisong ito para sa parsela ay nagpapakita ng mga senyales ng panloloko
+Sinasabi nitong naghihintay ang isang parsela at pinagbabayad ka ng $45 na bayarin gamit ang mga gift card. Ang mga tunay na kumpanya ng paghahatid ay dumededma sa mga gift card bilang kabayaran.
+Sinasabi nitong sisirain ang parsela at uusigin ka sa batas. Ang mga banta na tulad nito ay ginagamit para madaliin ka.
+Ang petsa na ginagamit nila para ipitin ka. Hindi mo kailangang magbayad sa petsang iyon.
+Ang bayaring gusto nila. Huwag itong bayaran.
+Huwag magbayad, tumawag o magbahagi ng anumang numero ng card
+Napakahirap mawiwi ang mga bayad gamit ang gift card.
+May inaasahang parsela? Suriin ito nang mag-isa
+Gamitin ang sariling website o app ng tindahan o kumpanya ng paghahatid, hindi ang mga detalye sa sulat na ito.
+Sabihin sa isang taong pinagkakatiwalaan mo
+Mas madaling makita ang mga panlilinlang kapag pinag-usapan ito.
+Iulat ito
+Masasabi sa iyo ng iyong postal service o consumer protection office kung paano.
+Nakabayad na? Kontakin ang iyong bangko at ang kumpanya ng gift card ngayon na
+Ang mabilis na pagkilos ay nagbibigay sa iyo ng pinakamagandang pagkakataon na mapigilan ang bayad.
+Dinadala sa korte.
+Pinagbabayad ka nito gamit ang mga gift card.
+Sinasabi nitong itago mo ito sa iyong bangko.
+Pinagbantaan ka nito at binigyan ng napakaikling oras.
+Hindi nito ginagamit ang iyong pangalan o nagbibigay ng tracking number.
+Kung sino ang nagpadala. Walang address, website o numero ng kumpanya ang sulat.
+May appointment ka sa ospital para sa iyong mga mata
+Gusto kang makita ng ospital para sa pagsusuri sa mata. Sabihin sa kanila kung hindi ka makakapunta, at huwag magmaneho pauwi pagkatapos.
+Kung hindi ka sisipot nang hindi sinasabi sa kanila, maaaring itigil nila ang iyong referral at ibalik ka sa iyong doktor.
+Humingi ng interpreter, kung kailangan mo nito
+Sabihin sa kanila kung hindi ka makakapunta
+Ang iyong appointment, sa 10:20 am. Dumating nang 10:05
+Suriin kung makakapunta ka sa araw na iyon
+Kung hindi, sabihin agad sa klinika para makapag-alok sila ng ibang oras.
+Humingi ng interpreter kung makatutulong ito
+Sinasabi ng sulat na maaari kang humingi nito.
+Magplano kung paano uuwi
+Maaaring lumabo ang iyong paningin dahil sa eye drops, kaya huwag magmaneho sa araw na iyon.
+Gumawa ng listahan ng iyong mga gamot
+Dalhin ito sa iyo, pati na rin ang anumang salamin sa mata na ginagamit mo.
+Hiningi ng iyong doktor na makita ka ng ospital.
+Ibinigay sa ibang tao.
+Itinigil ng klinika ang pag-aalaga sa iyo.
+Eye drops na nagpapalaki sa iyong mga pupil, para masuri ang likod ng mata.
+Walang ibinigay na numero ng telepono ang sulat. Tingnan sa opisyal na website ng ospital.
+Tumaas ang iyong upa
+Gusto ng ahente ng iyong landlord na itaas ang iyong upa mula $1,150 hanggang $1,240 bawat buwan. Maaari kang sumagot bago ito magsimula.
+Sinasabi ng sulat na kung hindi ka sasagot, ituturing nila itong oo.
+Sumagot nang nakasulat kung hindi ka sumasang-ayon o may mga tanong ka
+Magsisimula ang bagong upa
+Bagong upa bawat buwan
+Upa na binabayaran mo ngayon
+Hanapin ang iyong kasunduan sa pag-upa
+Tingnan ang sinasabi nito tungkol sa kung kailan at paano maaaring tumaas ang upa.
+Magtanong sa isang libreng tagapayo sa pabahay tungkol sa mga patakaran kung saan ka nakatira
+Maraming lugar ang naglilimita kung magkano ang maaaring itaas ng upa at kung gaano katagal na paunawa ang dapat mong matanggap.
+Magdesisyon kung ano ang gusto mong sabihin
+Maaari mong tanggapin, humiling ng mas maliit na pagtaas o hilingin sa kanila na ipaliwanag ito.
+Sumagot nang nakasulat bago ang huling araw
+Magtabi ng kopya at isulat ang petsa kung kailan mo ito ipinadala.
+Magsisimula sa.
+Sabihin sa kanila ang iyong palagay.
+Ituturing na para bang sinabi mong oo.
+Hindi ito nagbibigay ng dahilan para sa pagtaas.
+Hindi nito sinasabi kung saan ipapadala ang iyong sagot.
+Mayroon kang multa sa pag-park, at ang maagang pagbabayad ay nagpapababa nito nang kalahati
+Sinasabi ng lungsod na ang iyong kotse ay masyadong matagal na lumagi sa isang paradahan. Maaari kang magbayad ng mas mababang halaga nang maaga, o hamunin ito kung sa tingin mo ay mali ito.
+Ang multa ay tataas sa $90, at maaari itong ipasa sa isang collection agency.
+Bayaran ang mas mababang halaga
+O ipadala ang iyong apela
+Huling araw para bayaran ang buong multa
+Kung magbabayad ka nang maaga
+Ang buong multa
+Kung magbabayad ka nang huli
+Suriin ang mga detalye
+Kotse mo ba iyon, at naroon ka ba sa petsang iyon?
+Pumili: magbayad o umapela
+Ang mas mababang presyo ay nananatili habang tinitingnan nila ang iyong apela.
+Kung magbabayad ka, gamitin ang opisyal na website ng lungsod
+Karaniwan ang mga pekeng multa sa pag-park, kaya huwag gumamit ng mga link na ipinadala sa pamamagitan ng text message.
+Kung aapela ka, mangolekta ng ebidensya
+Halimbawa ang iyong tiket sa pag-park, mga litrato o resibo.
+Ang taong pinagparehistruhan ng kotse.
+Ang pagbabayad nito ay nagtatapos sa usapin.
+Isang karagdagang singil.
+Sabihing sa tingin mo ay mali ito.
+Hindi nito sinasabi kung aling kalye o kung anong oras.

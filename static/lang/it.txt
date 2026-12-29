@@ -7,7 +7,7 @@ Più spazio tra righe e parole
 Lingua
 Fotografa la lettera.
 Scopri cosa fare.
-Aggiungi una bolletta, un modulo o una lettera ufficiale. Saprai cosa significa, entro quando e cosa fare, in parole semplici.
+Aggiungi una bolletta e vedi cosa devi, quando scade e cosa fare dopo, in parole semplici. Legge anche altre lettere ufficiali.
 Scatta una foto
 Scegli dalle tue foto
 Usa la fotocamera
@@ -16,11 +16,11 @@ Scegli una cartella
 o trascinali qui
 Scrivi o incolla il testo
 Testo della lettera
-Leggi la mia lettera
+Leggi la mia bolletta o lettera
 Annulla
 La tua lettera viene inviata a Google Gemini per essere letta. Unletter non la conserva.
 Come proteggiamo la tua privacy
-Non hai una lettera? Apri una delle nostre
+Bollette e lettere per esercitarsi
 Una bolletta dell'acqua non pagata
 Trova l'aiuto nascosto tra le righe piccole
 Una gita scolastica
@@ -30,7 +30,7 @@ In questa lettera qualcosa non va
 È la prima volta?
 Fai pratica con una lettera inventata
 A cosa serve Unletter
-Le lettere importanti sono spesso difficili da leggere, e saltare una riga può costarti denaro o una scadenza. Unletter ti aiuta a vedere quella riga e a sapere cosa fare dopo.
+Le bollette sono spesso difficili da leggere e saltare una riga può costarti soldi o una scadenza. Unletter ti aiuta a individuare quella riga e a sapere cosa fare dopo.
 Usalo per
 Bollette, solleciti e lettere sui debiti
 Lettere di scuola, casa o uffici pubblici
@@ -49,7 +49,7 @@ Le lettere salvate appaiono qui con le prossime date. Restano su questo disposit
 In arrivo
 Salvata
 Elimina tutte le lettere salvate
-Questa lettera è inventata e il piano è stato scritto prima. Non è stata usata l'IA.
+Solo per pratica. Questa lettera è inventata, quindi non c'è nulla da pagare o da fare.
 La lettera
 Torna al piano
 Potrebbe essere una truffa
@@ -77,7 +77,7 @@ Trascina su ciò che non vuoi inviare, come un numero di conto.
 Fatto
 Annulla l'ultimo
 Scegli da questa cartella
-Seleziona fino a {n} file. Non viene inviato nulla finché non scegli «Leggi la mia lettera».
+Seleziona fino a {n} file. Non viene inviato nulla finché non scegli «Leggi la mia bolletta o lettera».
 Aggiungi alla mia lettera
 Impossibile raggiungere Unletter. Controlla la connessione e riprova.
 Qualcosa è andato storto. Riprova.
@@ -110,7 +110,7 @@ Segna come non fatto
 Fatto, passo successivo
 Salta per ora
 Da {name}
-Spiega questa lettera in {language}
+Mostra questa lettera in {language}
 Sto scrivendo…
 Cerco nella lettera…
 Piano copiato. Incollalo in un messaggio o un'e-mail.
@@ -128,13 +128,13 @@ Interrotto.
 Salva questa lettera per conservare le note.
 Copiato
 Seleziona il testo da copiare
-Al momento non si possono leggere le tue lettere. Gli esempi funzionano ancora.
-Sembra che tu sia offline. Le lettere salvate e gli esempi si aprono ancora. Ricarica quando sei connesso per leggerne una nuova.
+La lettura delle tue lettere è disattivata al momento. Le lettere di prova funzionano ancora.
+Sembra che tu sia offline. Le lettere salvate e di prova si aprono ancora. Ricarica quando sei connesso per leggerne una nuova.
 La lettera indica un termine: {limit}
 controlla questa data
 Creato con Unletter. Confrontalo con la lettera originale.
 Dalla lettera: {quote}
-Per ora questa pagina è solo in inglese.
+Esercizio
 Unletter ha esaurito per ora la sua quota di IA di Google. Aspetta un minuto e riprova.
 Il servizio di lettura è occupato. Riprova tra un minuto.
 Il servizio di lettura ha dato un errore. Riprova tra poco.
@@ -158,3 +158,215 @@ Un aumento dell'affitto
 Quanto, da quando e come rispondere
 Una multa per il parcheggio
 Paga meno se paghi presto, o contestala
+La tua bolletta o lettera
+Queste sono inventate, così puoi vedere come funziona Unletter. Nessuna di esse è tua e non c'è nulla da pagare.
+Leggi la mia bolletta
+Sto passando questa lettera in {language}. Puoi continuare a leggere.
+Ogni bolletta risponde a quattro domande
+Esercitati a trovarle qui sotto, poi lascia che lo faccia Unletter per te.
+Esercitati con una bolletta finta
+Scatta una foto che funzioni
+Comprendi i tuoi risultati
+Riconosci una truffa
+Mantieni privati i tuoi dati
+Domande frequenti
+Hillside Energy, Customer Accounts
+Gentile cliente,
+I nostri registri mostrano che il tuo saldo di $62.40 rimane non pagato.
+Si prega di pagare entro il 30 giugno.
+Se il pagamento non viene ricevuto entro questa data, verrà aggiunto un costo di ritardo di $10 al tuo account.
+In caso di difficoltà nel pagamento, contattaci per concordare pagamenti ridotti.
+Indietro
+Se riesci a leggere ogni parola nella foto, di solito ci riesce anche Unletter.
+Fai: posizionala in piano e riempi l'inquadratura
+Includi tutti e quattro gli angoli.
+Evita: ombre sulla pagina
+Mettiti di fronte a una finestra o accendi una luce accanto a te.
+Evita: inclinato o tagliato
+Tieni il telefono direttamente sopra la lettera.
+Per una lettera con più di una pagina, aggiungi ogni pagina in ordine, fino a sei. Non dimenticare il retro.
+La tua checklist, in ordine. Se ti sembra troppo, scegli “Un passo alla volta”.
+Le parole tra virgolette
+Queste provengono dalla tua lettera. Scegli “Mostra nella lettera” per vedere dove.
+“Unletter ha ricavato questa data dal testo”
+La lettera non ha stampato una data chiara. Potrebbe aver detto “entro 14 giorni” o usato una data come 03/04 che può essere letta in due modi. Verificala con il mittente.
+“Queste parole non sono state trovate nella lettera”
+Unletter non è riuscita ad abbinarla alla tua lettera. Non fare affidamento su di essa finché non hai controllato.
+Parole ufficiali dalla tua lettera, in linguaggio quotidiano.
+Cose che mancano o sono difficili da leggere. Queste sono buone domande da fare al mittente.
+Quali di questi sono segnali di pericolo?
+Se non sei sicuro, non usare il numero di telefono o il link nella lettera. Trova tu stesso i dettagli dell'organizzazione, su una vecchia bolletta o sul suo sito web ufficiale, e chiedi.
+Guarda come Unletter gestisce una lettera truffa
+La tua lettera viene inviata a Google Gemini, che la legge. Le regole di Google si applicano a ciò che riceve.
+Unletter non conserva una copia della tua lettera.
+La lettera che hai aperto viene memorizzata in quella scheda del browser finché non torni all'inizio o chiudi la scheda.
+Le lettere che salvi rimangono in questo browser. Chiunque utilizzi questo dispositivo potrebbe aprirle, quindi non salvarle su un computer condiviso.
+Per nascondere qualcosa in una foto, scegli “Copri i dati” e trascina sopra di esso prima di inviare. Puoi anche coprirlo sulla carta prima di scattare la foto.
+Può essere sbagliato?
+Sì. L'IA può leggere male le lettere. Ecco perché le date e gli importi sono accompagnati dalle parole dietro di essi. Controlla sempre quelli rispetto all'originale.
+La mia lettera non è in inglese. Importa?
+No. Aggiungila così com'è e scegli la tua lingua in cima alla pagina. Tutto cambia immediatamente.
+Posso aiutare qualcun altro con la sua lettera?
+Sì. Apri la loro lettera con loro, poi usa Condividi per inviare loro il piano o stampalo. Le lettere salvate mantengono il testo e il piano, ma non le foto.
+Come faccio a metterla sulla schermata iniziale del mio telefono?
+Su iPhone, apri Unletter su Safari, tocca il pulsante di condivisione, poi “Aggiungi alla schermata Home”. Su Android, apri il menu del browser e cerca “Installa app” o “Aggiungi a schermata Home”.
+Funziona senza internet?
+Le lettere che hai salvato si aprono ancora. Per leggere una nuova lettera serve una connessione.
+Si tratta di una consulenza legale o medica?
+No. Ti aiuta a capire una lettera. Per atti giudiziari, debiti, salute o immigrazione, parla con un consulente qualificato. Molti luoghi ne hanno di gratuiti.
+Da chi proviene?
+Guarda in alto e la firma. Questa proviene da una compagnia energetica. La conosci? In caso contrario, presta particolare attenzione.
+Cosa vogliono?
+Trova la frase che ti riguarda. Qui, devi ancora $62.40.
+Entro quando?
+Cerca una data, o parole come “entro” e “non oltre il”. Qui è il 30 giugno. Segnalo sul tuo calendario.
+E se non fai nulla?
+Cerca “se”, “mancato” o “sarà”. Qui, aggiungeranno una commissione di ritardo di $10.
+Ora conosci le quattro domande
+Hai notato l'ultima riga? Puoi chiedere di pagare in importi più piccoli. L'aiuto è spesso nascosto alla fine, e anche Unletter lo cerca.
+“Paga con carte regalo e leggici i numeri.”
+Le aziende reali e i governi non chiedono carte regalo.
+“Se non puoi pagare per intero, contattaci per concordare un piano di pagamento.”
+Offrire aiuto è comune nelle lettere reali. Verifica comunque chi l'ha inviata.
+“Non parlare alla tua banca di questo pagamento.”
+Chiunque ti chieda di tenere segreto un pagamento sta cercando di impedirti di ricevere aiuto.
+“I nostri dati bancari sono cambiati. Paga su questo nuovo conto.”
+Questo è un trucco comune. Chiama l'azienda a un numero che già possiedi prima di pagare.
+“Si prega di citare il numero di riferimento quando ci contattate.”
+Un numero di riferimento li aiuta a trovare il tuo conto.
+Domanda {n} di {total}
+Completato
+Ricomincia
+Termina
+Prossima domanda
+Esatto.
+Non proprio, questo è un segnale di avvertimento.
+Non proprio, questo è normale.
+Segnale di avvertimento
+Normale
+Hai una bolletta dell'acqua non pagata e puoi chiedere aiuto per pagare
+La compagnia dell'acqua dice che devi £186.40. Puoi pagare tutto, chiedere di pagare in importi più piccoli o richiedere una tariffa più economica.
+Qualcuno potrebbe visitare la tua casa e aggiungere un addebito di £25.
+Paga l'importo totale, se puoi
+Richiedi un piano di pagamento o la tariffa più economica
+Qualcuno potrebbe farti visita se non hai pagato o non ti sei fatto sentire
+La bolletta non pagata
+Possibile addebito extra se devono farti visita
+Verifica che questo importo sia dovuto
+Confronta l'importo con la tua ultima bolletta e con eventuali pagamenti effettuati.
+Decidi se puoi pagare tutto
+Se puoi, paga utilizzando i dati presenti su una bolletta precedente o sul sito web ufficiale dell'azienda.
+Se non puoi, chiedi un piano di pagamento
+Questo ti permette di pagare in importi più piccoli. Contattali prima della scadenza.
+Raccogli la prova del tuo reddito
+Ad esempio buste paga o lettere di sussidio. Ne hai bisogno per la tariffa più economica.
+Annota con chi hai parlato e quando
+Puoi usare la casella delle note su questa pagina.
+Non ancora pagato.
+Denaro che devi.
+Una tariffa più economica per le persone a basso reddito.
+Qualcuno dell'azienda che visita le case.
+La lettera non fornisce alcun numero di telefono o indirizzo. Guarda su una bolletta precedente.
+Non dice chi può ottenere la tariffa più economica.
+La classe di tuo figlio sta andando al Science Museum
+La scuola ha bisogno di un modulo firmato e di $18.50 da parte tua prima della gita. Se il costo è un problema, puoi chiedere aiuto all'ufficio.
+Tuo figlio non potrà partecipare alla gita.
+Chiedi all'ufficio se hai bisogno di aiuto con il costo.
+Restituisci il modulo firmato e il denaro.
+Il giorno della gita.
+Costo per un bambino, inclusi viaggio e ingresso.
+Trova il modulo di consenso allegato alla lettera.
+Se manca, chiedine un altro alla segreteria della scuola.
+Se il costo è un problema, contatta l'ufficio.
+La lettera dice che mantengono la cosa privata.
+Firma il modulo.
+Controlla che il nome e la classe di tuo figlio siano inseriti.
+Invia il modulo e $18.50 alla segreteria della scuola.
+Chiedi una ricevuta se paghi in contanti.
+Il giorno stesso, prepara il pranzo al sacco e un cappotto impermeabile.
+Un documento che firmi per dire che tuo figlio può andare.
+Firmato regolarmente da te.
+Non lo diranno ad altre persone.
+Non dice come pagare, ad esempio in contanti o con carta.
+Questo avviso di pacco mostra segni di truffa.
+Dice che c'è un pacco in attesa e chiede di pagare una tariffa di $45 con carte regalo. Le vere società di consegna non accettano carte regalo come pagamento.
+Dice che il pacco verrà distrutto e sarai perseguito. Minacce come questa servono per metterti fretta.
+La data che usano per metterti pressione. Non è necessario pagare entro quella data.
+La tariffa che vogliono. Non pagarla.
+Non pagare, chiamare o condividere numeri di carte.
+I pagamenti con carte regalo sono molto difficili da recuperare.
+Ti aspetti un pacco? Verificalo tu stesso.
+Usa il sito web o l'app del negozio o del corriere, non i dettagli in questa lettera.
+Raccontalo a qualcuno di cui ti fidi.
+Parlarne rende più facile individuare i trucchi.
+Segnalalo.
+Il tuo servizio postale o ufficio tutela consumatori può dirti come fare.
+Hai già pagato? Contatta subito la tua banca e la società della carta regalo.
+Agire rapidamente ti offre le migliori possibilità di bloccare il pagamento.
+Essere portato in tribunale.
+Ti chiede di pagare con carte regalo.
+Ti dice di mantenere il segreto con la tua banca.
+Ti minaccia e ti dà pochissimo tempo.
+Non usa il tuo nome né fornisce un numero di tracciamento.
+Chi lo ha inviato. La lettera non ha indirizzo, sito web o numero di azienda.
+Hai un appuntamento in ospedale per gli occhi.
+L'ospedale vuole visitarti per un controllo oculistico. Comunica se non puoi venire e non guidare per tornare a casa dopo.
+Se lo perdi senza avvisarli, potrebbero interrompere la tua richiesta e rimandarti dal medico.
+Chiedi un interprete, se ne hai bisogno.
+Avvisali se non puoi venire.
+Il tuo appuntamento, alle 10:20. Arriva entro le 10:05.
+Verifica di poter andare quel giorno.
+In caso contrario, avvisa presto la clinica in modo che possano offrire un altro orario.
+Chiedi un interprete se potrebbe essere utile.
+La lettera dice che puoi chiederne uno.
+Organizzati su come tornare a casa.
+Le gocce per gli occhi possono appannare la vista, quindi non guidare quel giorno.
+Scrivi un elenco dei tuoi medicinali.
+Portalo con te, insieme agli eventuali occhiali che usi.
+Il tuo medico ha chiesto all'ospedale di visitarti.
+Dato a qualcun altro.
+La clinica smette di prendersi cura di te.
+Gocce per gli occhi che ingrandiscono le pupille, in modo da poter controllare la parte posteriore dell'occhio.
+La lettera non fornisce alcun numero di telefono. Controlla sul sito ufficiale dell'ospedale.
+L'affitto sta aumentando.
+L'agente del tuo proprietario vuole aumentare l'affitto da $1.150 a $1.240 al mese. Puoi rispondere prima che inizi.
+La lettera dice che se non rispondi, lo considereranno un sì.
+Rispondi per iscritto se non sei daccordo o hai domande
+Il nuovo affitto inizia
+Nuovo affitto ogni mese
+Affitto che paghi ora
+Trova il tuo contratto di locazione
+Scopri cosa dice su quando e come può aumentare l'affitto.
+Chiedi a un consulente immobiliare gratuito le regole del posto in cui vivi
+Molti luoghi limitano l'aumento dell'affitto e il preavviso necessario.
+Decidi cosa vuoi dire
+Potresti accettare, chiedere un aumento minore o chiedere di spiegare.
+Rispondi per iscritto prima della scadenza
+Conserva una copia e annota la data di invio.
+A partire dal.
+Digli cosa ne pensi.
+Trattato come se avessi detto di sì.
+Non fornisce un motivo per l'aumento.
+Non dice dove inviare la risposta.
+Hai una multa per parcheggio e pagando prima si dimezza
+La città dice che la tua macchina è rimasta troppo in un parcheggio. Puoi pagare meno prima o contestare.
+La multa sale a $90 e può essere affidata a un'agenzia di recupero crediti.
+Paga l'importo inferiore
+O invia il tuo ricorso
+Ultimo giorno per pagare l'intera multa
+Se paghi in anticipo
+L'intera multa
+Se paghi in ritardo
+Controlla i dettagli
+Era la tua auto ed eri lì in quella data?
+Scegli: paga o fai ricorso
+Il prezzo inferiore viene mantenuto mentre esaminano il ricorso.
+Se paghi, usa il sito ufficiale della città
+Le finte multe sono comuni, quindi non usare i link via SMS.
+Se fai ricorso, raccogli prove
+Ad esempio il biglietto del parcheggio, foto o una ricevuta.
+La persona a cui è intestata l'auto.
+Pagando questo la questione si chiude.
+Un costo extra.
+Di' che pensi sia sbagliato.
+Non dice quale strada o a che ora.

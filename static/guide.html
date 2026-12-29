@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>How Unletter works</title>
-  <meta name="description" content="Practise with a pretend letter, take a good photo, read your results and spot a scam.">
+  <meta name="description" content="Practise with a pretend bill, take a good photo, read your results and spot a scam.">
   <meta name="theme-color" content="#182a4d">
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="icon" href="/icon-180.png">
@@ -37,12 +37,10 @@
   </header>
 
   <main id="main" class="guide" tabindex="-1">
-    <p id="englishOnly" class="notice" hidden>This page is only in English for now.</p>
-    <div data-english lang="en" dir="ltr">
-    <h1>Every letter answers <mark>four questions</mark></h1>
+    <h1>Every bill answers four questions</h1>
     <p class="lead">Practise finding them below, then let Unletter do it for you.</p>
     <ul class="contents">
-      <li><a href="#practice">Practise with a pretend letter</a></li>
+      <li><a href="#practice">Practise with a pretend bill</a></li>
       <li><a href="#photo">Take a photo that works</a></li>
       <li><a href="#results">Understand your results</a></li>
       <li><a href="#scams">Spot a scam</a></li>
@@ -51,14 +49,14 @@
     </ul>
 
     <section id="practice" aria-labelledby="practiceHead">
-      <h2 id="practiceHead">Practise with a pretend letter</h2>
+      <h2 id="practiceHead">Practise with a pretend bill</h2>
       <div class="practice">
         <div class="paper" id="practiceLetter">
-          <p><span data-part="who">Hillside Library, Membership Team</span></p>
-          <p>Dear Member,</p>
-          <p>Our records show that <span data-part="what">two items on your account have not been returned</span>. Kindly return these <span data-part="when">on or before 30 June</span>.</p>
-          <p>Items not returned by this date will be deemed lost, and <span data-part="else">a replacement charge will be added to your account</span>.</p>
-          <p>Should you require additional time, please contact any member of staff.</p>
+          <p><span data-part="who">Hillside Energy, Customer Accounts</span></p>
+          <p>Dear Customer,</p>
+          <p><span data-part="what">Our records show that your balance of $62.40 remains unpaid.</span> <span data-part="when">Kindly pay on or before 30 June.</span></p>
+          <p><span data-part="else">If payment is not received by this date, a late charge of $10 will be added to your account.</span></p>
+          <p>Should you have difficulty paying, please contact us to arrange smaller payments.</p>
         </div>
         <div>
           <p id="practiceCount" class="small"></p>
@@ -91,7 +89,7 @@
       <dl class="terms">
         <div><dt>What to do</dt><dd>Your checklist, in order. If it feels like too much, choose “One step at a time”.</dd></div>
         <div><dt>The words in quotes</dt><dd>These come from your letter. Choose “Show in letter” to see where.</dd></div>
-        <div><dt>“Unletter worked this date out”</dt><dd>The letter didn't print a clear date. It may have said “within 14 days”, or used a date like 03/04 that can be read two ways. Check it with the sender.</dd></div>
+        <div><dt>“Unletter worked this date out from the wording”</dt><dd>The letter didn't print a clear date. It may have said “within 14 days”, or used a date like 03/04 that can be read two ways. Check it with the sender.</dd></div>
         <div><dt>“This wording wasn't found in the letter”</dt><dd>Unletter couldn't match this to your letter. Don't rely on it until you've checked.</dd></div>
         <div><dt>Words explained</dt><dd>Official words from your letter, in everyday language.</dd></div>
         <div><dt>Couldn't tell from the letter</dt><dd>Things that are missing or hard to read. These are good questions to ask the sender.</dd></div>
@@ -120,15 +118,14 @@
     <section id="questions" aria-labelledby="faqHead">
       <h2 id="faqHead">Common questions</h2>
       <details class="faq"><summary>Can it be wrong?</summary><p>Yes. AI can misread letters. That's why dates and amounts come with the words behind them. Always check those against the original.</p></details>
-      <details class="faq"><summary>My letter isn't in English. Does that matter?</summary><p>No. Add it as it is and pick your language at the top of the page. The app and its explanations will use it. Only this guide stays in English.</p></details>
+      <details class="faq"><summary>My letter isn't in English. Does that matter?</summary><p>No. Add it as it is and pick your language at the top of the page. Everything changes to it straight away.</p></details>
       <details class="faq"><summary>Can I help someone else with their letter?</summary><p>Yes. Open their letter with them, then use Share to send them the plan, or print it. Saved letters keep the text and the plan, but not the photos.</p></details>
       <details class="faq"><summary>How do I put it on my phone's home screen?</summary><p>On iPhone, open Unletter in Safari, tap the share button, then “Add to Home Screen”. On Android, open the browser menu and look for “Install app” or “Add to Home screen”.</p></details>
       <details class="faq"><summary>Does it work without internet?</summary><p>Letters you've saved still open. Reading a new letter needs a connection.</p></details>
       <details class="faq"><summary>Is this legal or medical advice?</summary><p>No. It helps you understand a letter. For court papers, debt, health or immigration, speak to a qualified adviser. Many places have free ones.</p></details>
     </section>
 
-    <section aria-label="Start"><a class="button" href="/">Read a letter</a></section>
-    </div>
+    <section aria-label="Start"><a class="button" href="/">Read my own bill</a></section>
   </main>
 </body>
 </html>

@@ -7,7 +7,7 @@ Satırlar ve kelimeler arasında daha fazla boşluk
 Dil
 Mektubu çekin.
 Ne yapacağınızı öğrenin.
-Bir fatura, form veya resmî mektup ekleyin. Ne anlama geldiğini, son tarihini ve ne yapmanız gerektiğini basit sözlerle öğrenin.
+Bir fatura ekleyin ve ne kadar borcunuz olduğunu, son ödeme tarihini ve bundan sonra ne yapacağınızı basit sözcüklerle görün. Diğer resmi mektupları da okur.
 Fotoğraf çek
 Fotoğraflarınızdan seçin
 Kamerayı kullan
@@ -16,11 +16,11 @@ Klasör seç
 veya buraya bırakın
 Metin yaz veya yapıştır
 Mektubun metni
-Mektubumu oku
+Faturamı veya mektubumu oku
 İptal
 Mektubunuz okunmak üzere Google Gemini'ye gönderilir. Unletter onu saklamaz.
 Gizliliğiniz nasıl korunuyor
-Elinizde mektup yok mu? Bizimkilerden birini açın
+Alıştırma için faturalar ve mektuplar
 Ödenmemiş bir su faturası
 Küçük yazılarda gizli yardımı bulun
 Bir okul gezisi
@@ -30,7 +30,7 @@ Bu mektupta bir tuhaflık var
 İlk kez mi geldiniz?
 Önce uydurma bir mektupla alıştırma yapın
 Unletter ne işe yarar
-Önemli mektuplar çoğu zaman zor okunur ve tek bir satırı kaçırmak size para veya süre kaybettirebilir. Unletter o satırı görmenize ve sonra ne yapacağınızı bilmenize yardım eder.
+Faturaları okumak genellikle zordur ve tek bir satırı kaçırmak size paraya veya bir son tarihe mal olabilir. Unletter bu satırı fark etmenize ve bundan sonra ne yapacağınızı bilmenize yardımcı olur.
 Şunlar için kullanın
 Faturalar, gecikme bildirimleri ve borç mektupları
 Okul, konut veya devlet mektupları
@@ -49,7 +49,7 @@ Kaydettiğiniz mektuplar sonraki tarihleriyle burada görünür. Bu cihazda kal�
 Yaklaşanlar
 Kaydedildi
 Kayıtlı tüm mektupları sil
-Bu uydurma bir mektup ve planı önceden yazıldı. Bunun için yapay zekâ kullanılmadı.
+Sadece alıştırma. Bu mektup uydurmadır, bu nedenle ödemeniz veya yapmanız gereken bir şey yoktur.
 Mektup
 Plana dön
 Bu bir dolandırıcılık olabilir
@@ -77,7 +77,7 @@ Göndermek istemediğiniz yerlerin üzerinden sürükleyin, örneğin hesap numa
 Tamam
 Sonuncuyu geri al
 Bu klasörden seçin
-En fazla {n} dosya işaretleyin. Siz “Mektubumu oku”yu seçene kadar hiçbir şey gönderilmez.
+En fazla {n} dosya işaretleyin. Siz “Faturamı veya mektubumu oku”yu seçene kadar hiçbir şey gönderilmez.
 Mektubuma ekle
 Unletter'a ulaşılamıyor. Bağlantınızı kontrol edip yeniden deneyin.
 Bir sorun oldu. Yeniden deneyin.
@@ -110,7 +110,7 @@ Yapılmadı olarak işaretle
 Tamam, sonraki adım
 Şimdilik atla
 Gönderen: {name}
-Bu mektubu şu dilde açıkla: {language}
+Bu mektubu {language} dilinde göster
 Yazılıyor…
 Mektubunuza bakılıyor…
 Plan kopyalandı. Bir mesaja veya e-postaya yapıştırın.
@@ -128,13 +128,13 @@ Durduruldu.
 Notlarınızı saklamak için bu mektubu kaydedin.
 Kopyalandı
 Kopyalamak için metni seçin
-Kendi mektuplarınızı okuma şu anda kapalı. Örnek mektuplar çalışmaya devam ediyor.
-Çevrimdışı görünüyorsunuz. Kayıtlı mektuplar ve örnekler yine açılır. Yeni bir mektup okumak için bağlanınca sayfayı yenileyin.
+Kendi mektuplarınızı okuma özelliği şu anda kapalı. Alıştırma mektupları hâlâ çalışıyor.
+Çevrimdışı görünüyorsunuz. Kaydedilen mektuplar ve alıştırma mektupları hâlâ açılır. Yeni bir mektup okumak için bağlandığınızda sayfayı yeniden yükleyin.
 Mektup bir süre veriyor: {limit}
 bu tarihi kontrol edin
 Unletter ile hazırlandı. Asıl mektupla karşılaştırın.
 Mektuptan: {quote}
-Bu sayfa şimdilik yalnızca İngilizce.
+Alıştırma
 Unletter şimdilik Google yapay zekâ kotasını doldurdu. Bir dakika bekleyip yeniden deneyin.
 Okuma hizmeti meşgul. Bir dakika sonra yeniden deneyin.
 Okuma hizmeti hata verdi. Birazdan yeniden deneyin.
@@ -158,3 +158,215 @@ Kira artışı
 Ne kadar, ne zamandan ve nasıl yanıt verilir
 Park cezası
 Erken ödeyin, az ödeyin veya itiraz edin
+Faturanız veya mektubunuz
+Bunlar Unletter'ın nasıl çalıştığını görebilmeniz için uydurulmuştur. Hiçbiri sizin değildir ve ödenecek bir şey yoktur.
+Kendi faturamı oku
+Bu mektup {language} diline dönüştürülüyor. Okumaya devam edebilirsiniz.
+Her fatura dört soruyu yanıtlar
+Aşağıda bunları bulma alıştırması yapın, ardından Unletter'ın bunu sizin için yapmasına izin verin.
+Sahte bir fatura ile alıştırma yapın
+İşe yarayan bir fotoğraf çekin
+Sonuçlarınızı anlayın
+Bir dolandırıcılığı fark edin
+Bilgilerinizi gizli tutun
+Sıkça sorulan sorular
+Hillside Energy, Müşteri Hesapları
+Sayın Müşterimiz,
+Kayıtlarımız $62.40 tutarındaki bakiyenizin ödenmediğini göstermektedir.
+Lütfen 30 June tarihinde veya daha öncesinde ödeyin.
+Ödeme bu tarihe kadar alınmazsa, hesabınıza $10 tutarında bir gecikme ücreti eklenecektir.
+Ödeme yapmakta zorlanıyorsanız, daha küçük ödemeler ayarlamak için lütfen bizimle iletişime geçin.
+Geri
+Fotoğraftaki her kelimeyi okuyabiliyorsanız, Unletter da genellikle okuyabilir.
+Yapın: düz bir yere koyun ve çerçeveyi doldurun
+Dört köşeyi de dahil edin.
+Kaçının: sayfa üzerindeki gölgeler
+Bir pencereye dönün veya yanınızdaki bir ışığı açın.
+Kaçının: eğik veya kesilmiş
+Telefonu doğrudan mektubun üzerinde tutun.
+Birden fazla sayfası olan bir mektup için, her sayfayı sırayla, en fazla altı sayfaya kadar ekleyin. Arka yüzünü unutmayın.
+Sırasıyla kontrol listeniz. Çok fazla gelirse “Adım adım” seçeneğini belirleyin.
+Tırnak içindeki kelimeler
+Bunlar mektubunuzdan alınmıştır. Nerede olduğunu görmek için “Mektupta göster” seçeneğini belirleyin.
+“Unletter bu tarihi metinden hesapladı”
+Mektupta net bir tarih basılmamıştı. “14 gün içinde” demiş olabilir veya 03/04 gibi iki şekilde de okunabilen bir tarih kullanmış olabilir. Gönderenle kontrol edin.
+“Bu sözler mektupta bulunamadı”
+Unletter bunu mektubunuzla eşleştiremedi. Kontrol edene kadar buna güvenmeyin.
+Mektubunuzdaki resmi kelimeler, günlük dilde.
+Eksik veya okunması zor olan şeyler. Bunlar gönderene sormak için iyi sorulardır.
+Bunlardan hangileri uyarı işaretidir?
+Emin değilseniz, mektuptaki telefon numarasını veya bağlantıyı kullanmayın. Kuruluşun bilgilerini eski bir faturada veya resmi web sitesinde kendiniz bulun ve sorun.
+Unletter'ın bir dolandırıcılık mektubunu nasıl ele aldığını görün
+Mektubunuz, onu okuyan Google Gemini'a gönderilir. Aldığı şeyler için Google'ın kendi kuralları geçerlidir.
+Unletter mektubunuzun bir kopyasını saklamaz.
+Açık olan mektup, siz başa dönene veya sekmeyi kapatana kadar o tarayıcı sekmesinde hatırlanır.
+Kaydettiğiniz mektuplar bu tarayıcıda kalır. Bu cihazı kullanan herkes bunları açabilir, bu nedenle ortak bir bilgisayarda kaydetmeyin.
+Fotoğraftaki bir şeyi gizlemek için “Bilgileri kapat” seçeneğini belirleyin ve göndermeden önce üzerine sürükleyin. Fotoğrafı çekmeden önce kağıt üzerinde de kapatabilirsiniz.
+Yanlış olabilir mi?
+Evet. Yapay zeka mektupları yanlış okuyabilir. Bu nedenle tarihler ve tutarlar arkalarındaki kelimelerle birlikte gelir. Bunları her zaman orijinaline bakarak kontrol edin.
+Mektubum İngilizce değil. Bu fark eder mi?
+Hayır. Olduğu gibi ekleyin ve sayfanın üst kısmından dilinizi seçin. Her şey hemen o dile dönüşür.
+Başka birine mektubu konusunda yardımcı olabilir miyim?
+Evet. Mektuplarını onlarla birlikte açın, ardından planı onlara göndermek için Paylaş'ı kullanın veya yazdırın. Kaydedilen mektuplar metni ve planı saklar, ancak fotoğrafları saklamaz.
+Telefonumun ana ekranına nasıl eklerim?
+iPhone'da Safari'de Unletter'ı açın, paylaş düğmesine dokunun, ardından “Ana Ekrana Ekle”yi seçin. Android'de tarayıcı menüsünü açın ve “Uygulamayı yükle” veya “Ana ekrana ekle” seçeneğini arayın.
+İnternet olmadan çalışır mı?
+Kaydettiğiniz mektuplar açılmaya devam eder. Yeni bir mektup okumak bağlantı gerektirir.
+Bu yasal veya tıbbi tavsiye mi?
+Hayır. Bir mektubu anlamanıza yardımcı olur. Mahkeme evrakları, borç, sağlık veya göçmenlik konuları için nitelikli bir danışmanla görüşün. Birçok yerde ücretsiz danışmanlar vardır.
+Kimden geliyor?
+Üst kısma ve imzaya bakın. Bu mektup bir enerji şirketinden gelmiştir. Onları tanıyor musunuz? Tanımıyorsanız ekstra özen gösterin.
+Ne istiyorlar?
+Sizi etkileyen cümleyi bulun. Burada hala $62.40 borcunuz var.
+Ne zamana kadar?
+Bir tarih veya “içinde” ve “en geç” gibi kelimeler arayın. Burada tarih 30 June. Bunu takviminize ekleyin.
+Hiçbir şey yapmazsanız ne olur?
+“Eğer”, “yapılmaması durumunda” veya “olacak” ifadelerini arayın. Burada $10 geç ödeme ücreti ekleyecekler.
+Artık dört soruyu biliyorsunuz
+Son satırı fark ettiniz mi? Daha küçük miktarlarda ödeme yapmayı isteyebilirsiniz. Yardım genellikle sonunda gizlidir ve Unletter da bunu arar.
+“Hediye kartlarıyla ödeme yapın ve bize numaraları okuyun.”
+Gerçek şirketler ve hükümetler hediye kartı istemez.
+“Tamamen ödeyemiyorsanız, bir ödeme planı üzerinde anlaşmak için bizimle iletişime geçin.”
+Yardım teklif etmek gerçek mektuplarda yaygındır. Yine de kimin gönderdiğini kontrol edin.
+“Bu ödemeyi bankanıza söylemeyin.”
+Sizden bir ödemeyi gizli tutmanızı isteyen herkes yardım almanızı engellemeye çalışıyordur.
+“Banka bilgilerimiz değişti. Bu yeni hesaba ödeme yapın.”
+Bu yaygın bir hiledir. Ödeme yapmadan önce şirketi zaten bildiğiniz bir numaradan arayın.
+“Bizimle iletişime geçerken lütfen referans numaranızı belirtin.”
+Bir referans numarası hesabınızı bulmalarına yardımcı olur.
+Soru {n} / {total}
+Tamamlandı
+Yeniden başla
+Bitir
+Sonraki soru
+Bu doğru.
+Tam olarak değil, bu bir uyarı işareti.
+Tam olarak değil, bu normal.
+Uyarı işareti
+Normal
+Ödenmemiş bir su faturanız var ve ödeme için yardım isteyebilirsiniz
+Su şirketi £186.40 borcunuz olduğunu söylüyor. Hepsini ödeyebilir, daha küçük miktarlarda ödeme isteyebilir veya daha ucuz bir tarife için başvurabilirsiniz.
+Evinizi biri ziyaret edebilir ve £25 ücret ekleyebilir.
+Mümkünse tutarın tamamını ödeyin
+Bir ödeme planı veya daha ucuz bir tarife için başvurun
+Ödeme yapmadıysanız veya iletişim kurmadıysanız biri ziyaret edebilir
+Ödenmemiş fatura
+Ziyaret etmeleri gerekirse olası ek ücret
+Bunu borçlu olduğunuzu kontrol edin
+Tutarı son faturanız ve yaptığınız ödemelerle karşılaştırın.
+Hepsini ödeyip ödeyemeyeceğinize karar verin
+Yapabiliyorsanız, önceki bir faturadaki veya şirketin resmi web sitesindeki bilgileri kullanarak ödeyin.
+Yapamıyorsanız, bir ödeme planı isteyin
+Bu, daha küçük miktarlarda ödeme yapmanızı sağlar. Son tarihten önce onlarla iletişime geçin.
+Gelirinizin kanıtını toplayın
+Örneğin maaş bordroları veya sosyal yardım mektupları. Daha ucuz tarife için bunlara ihtiyacınız var.
+Kiminle ve ne zaman konuştuğunuzu yazın
+Bu sayfadaki notlar kutusunu kullanabilirsiniz.
+Henüz ödenmedi.
+Borçlu olduğunuz para.
+Düşük gelirli insanlar için daha ucuz bir tarife.
+Şirketten evleri ziyaret eden biri.
+Mektup telefon numarası veya adres vermiyor. Önceki bir faturaya bakın.
+Daha ucuz tarifeyi kimin alabileceğini söylemiyor.
+Çocuğunuzun sınıfı Bilim Müzesi'ne gidiyor
+Gezi için okulun sizden imzalı bir forma ve 18,50 dolara ihtiyacı var. Maliyet sorun olmasa, bürodan yardım isteyebilirsiniz.
+Çocuğunuz geziye gidemeyecek.
+Maliyetle ilgili yardıma ihtiyacınız olursa büroya sorun
+İmzalı formu ve parayı iade edin
+Gezi günü
+Yolculuk ve giriş dahil bir çocuk için maliyet
+Mektupla birlikte gelen onay formunu bulun
+Eksikse okul bürosundan başka bir tane isteyin.
+Maliyet sorunsa, büro ile iletişime geçin
+Mektup bunu gizli tuttuklarını söylüyor.
+Formu imzalayın
+Çocuğunuzun adının ve sınıfının doldurulduğunu kontrol edin.
+Formu ve 18,50 doları okul bürosuna gönderin
+Nakit ödeme yaparsanız makbuz isteyin.
+Gününta, öğle yemeği ve su geçirmez bir mont paketleyin
+Çocuğunuzun gidebileceğini söylemek için imzaladığınız bir kağıt.
+Sizin tarafınızdan uygun şekilde imzalanmış.
+Diğer insanlara söylemeyecekler.
+Nakit veya kart gibi nasıl ödeneceği söylenmiyor.
+Bu kargo bildirimi dolandırıcılık belirtileri gösteriyor
+Bir kargonun beklediğini söylüyor ve hediye kartlarıyla 45 dolarlık bir ücret ödemenizi istiyor. Gerçek teslimat şirketleri ödeme olarak hediye kartı kabul etmez.
+Kargonun imha edileceğini ve kovuşturmaya uğrayacağınızı söylüyor. Bunun gibi tehditler sizi acele ettirmek için kullanılır.
+Sizi baskı altına almak için kullandıkları tarih. O zamana kadar ödeme yapmanıza gerek yok.
+İstedikleri ücret. Ödemeyin.
+Ödemeyin, aramayın veya herhangi bir kart numarasını paylaşmayın
+Hediye kartı ödemelerinin geri alınması çok zordur.
+Kargo mu bekliyorsunuz? Kendiniz kontrol edin
+Bu mektuptaki ayrıntıları değil, mağazanın veya teslimat şirketinin kendi web sitesini veya uygulamasını kullanın.
+Güvendiğiniz birine söyleyin
+Konuşarak çözmek hileleri fark etmeyi kolaylaştırır.
+Bildirin
+Posta hizmetiniz veya tüketici hakları koruma ofisiniz nasıl yapacağınızı söyleyebilir.
+Zaten ödediniz mi? Bankanızla ve hediye kartı şirketiyle hemen iletişime geçin
+Hızlı hareket etmek, ödemeyi durdurma konusunda size en iyi şansı verir.
+Mahkemeye çıkarılmak.
+Hediye kartlarıyla ödeme yapmanızı ister.
+Bunu bankanızdan gizli tutmanızı söyler.
+Sizi tehdit eder ve çok az zaman verir.
+Adınızı kullanmaz veya takip numarası vermez.
+Gönderen. Mektupta adres, web sitesi veya şirket numarası yok.
+Gözleriniz için hastane randevunuz var
+Hastane göz muayenesi için sizi görmek istiyor. Gelemeyecekseniz onlara söyleyin ve sonrasında eve arabayla gitmeyin.
+Onlara söylemeden kaçırırsanız, sevk irsaliyenizi durdurup doktorunuza geri gönderebilirler.
+İhtiyacınız varsa tercüman isteyin
+Gelemeyecekseniz onlara söyleyin
+Randevunuz, saat 10:20'de. 10:05'te varın
+O gün gidebileceğinizi kontrol edin
+Değilse, kliniğe erken haber verin ki başka bir zaman önerebilsinler.
+Yardımcı olacaksa tercüman isteyin
+Mektup bir tane isteyebileceğinizi söylüyor.
+Eve nasıl gideceğinizi planlayın
+Göz damlaları görmenizi bulanıklaştırabilir, bu yüzden o gün araba kullanmayın.
+İlaçlarınızın bir listesini yazın
+Kullandığınız gözlüklerle birlikte yanınıza alın.
+Doktorunuz hastaneden sizi görmesini istedi.
+Başkasına verilmiş.
+Klinik sizinle ilgilenmeyi bırakır.
+Göz bebeklerinizi büyüten göz damlaları, böylece gözün arkası kontrol edilebilir.
+Mektup telefon numarası vermiyor. Hastanenin resmi web sitesine bakın.
+Kiranız artıyor
+Ev sahibinizin temsilcisi kiranızı ayda $1,150'dan $1,240'a çıkarmak istiyor. Başlamadan önce yanıt verebilirsiniz.
+Mektup, yanıt vermezseniz bunu kabul etmiş sayacaklarını belirtiyor.
+Kabul etmiyorsanız veya sorularınız varsa yazılı olarak yanıt verin.
+Yeni kira başlar
+Her ay yeni kira
+Şu anda ödediğiniz kira
+Kira sözleşmenizi bulun
+Kiranın ne zaman ve nasıl artabileceği hakkında ne söylediğine bakın.
+Yaşadığınız yerdeki kurallar hakkında ücretsiz bir konut danışmanına danışın
+Birçok yer, kiranın ne kadar artabileceğini ve ne kadar bildirim almanız gerektiğini sınırlandırır.
+Ne söylemek istediğinize karar verin
+Kabul edebilir, daha küçük bir artış isteyebilir veya açıklamalarını isteyebilirsiniz.
+Son tarihten önce yazılı olarak yanıt verin
+Bir kopyasını saklayın ve gönderdiğiniz tarihi not edin.
+Başlangıç tarihi.
+Onlara ne düşündüğünüzü söyleyin.
+Kabul etmişsiniz gibi değerlendirilir.
+Artış için bir neden belirtmiyor.
+Yanıtınızı nereye göndereceğinizi söylemiyor.
+Park cezanız var ve erken ödemek bunu yarı yarıya düşürür
+Şehir, aracınızın bir park alanında çok uzun süre kaldığını belirtiyor. Erken ödeme yaparak daha düşük bir tutar ödeyebilir veya yanlış olduğunu düşünüyorsanız itiraz edebilirsiniz.
+Cezası $90'a çıkıyor ve bir tahsilat ajansına devredilebilir.
+Daha düşük tutarı ödeyin
+Veya itirazınızı gönderin
+Tam cezanın ödeneceği son gün
+Erken öderseniz
+Tam ceza
+Geç öderseniz
+Ayrıntıları kontrol edin
+Sizin aracınız mıydı ve o tarihte orada mıydınız?
+Seçin: ödeyin veya itiraz edin
+İtirazınız incelenirken daha düşük fiyat tutulur.
+Ödeme yapacaksanız, şehrin resmi web sitesini kullanın
+Sahte park cezaları yaygındır, bu nedenle kısa mesajla gönderilen bağlantıları kullanmayın.
+İtiraz edecekseniz kanıt toplayın
+Örneğin park biletiniz, fotoğraflar veya bir makbuz.
+Aracın kayıtlı olduğu kişi.
+Bunu ödemek konuyu kapatır.
+Ekstra bir ücret.
+Yanlış olduğunu düşündüğünüzü söyleyin.
+Hangi caddeyi veya saat kaçta olduğunu söylemiyor.

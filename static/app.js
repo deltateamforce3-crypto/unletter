@@ -1,5 +1,5 @@
-import { LANGUAGES, MAX_FILE, MAX_PAGES, MAX_TEXT, calendarFile, countdown, daysLeft, findQuotes, isoDay, longDate,
-  nextStep, normalize, planText, upcoming } from "./lib.js";
+import { LANGUAGES, MAX_FILE, MAX_PAGES, MAX_TEXT, calendarFile, SERVER_LIMIT, countdown, daysLeft, findQuotes, isoDay, longDate,
+  mapWords, nextStep, normalize, planText, planWords, upcoming } from "./lib.js";
 import { TEXT_FILE, fileText } from "./files.js";
 import { buildExamples } from "./examples.js";
 import { NATIVE, language, startLanguage, t } from "./i18n.js";
@@ -255,22 +255,24 @@ function coverBox(e) {
 }
 
 // ---- reading ----
-async function requestPlan(body, onDone, statusId) {
+let readingNote = "";
+async function requestPlan(body, onDone) {
   if (reading) return;
   const control = reading = new AbortController();
-  $("submit").disabled = $("language").disabled = $("relangGo").disabled = true;
+  $("submit").disabled = true;
   $("cancel").hidden = $("working").hidden = false;
-  say(statusId, t("Reading your letter. This can take a minute or two."));
-  const slow = setTimeout(() => say(statusId, t("Still reading. Longer letters take more time.")), 20000);
+  readingNote = "Reading your letter. This can take a minute or two.";
+  say("status", t(readingNote));
+  const slow = setTimeout(() => { readingNote = "Still reading. Longer letters take more time."; say("status", t(readingNote)); }, 20000);
   try {
     const { files, blobs } = body.files ? await encodePages() : {};
     if (files) body.files = files;
     const result = await post("/api/read", { ...body, today: isoDay(new Date()) }, control.signal);
     if (reading !== control) return;
-    say(statusId, "");
+    say("status", "");
     onDone(result, blobs || []);
   } catch (e) {
-    if (reading === control && e.name !== "AbortError") say(statusId, e.message, true);
+    if (reading === control && e.name !== "AbortError") say("status", e.message, true);
   } finally {
     clearTimeout(slow);
     if (reading === control) stopReading();
@@ -280,7 +282,6 @@ function stopReading() {
   reading?.abort();
   reading = null;
   $("submit").disabled = !ai;
-  $("language").disabled = $("relangGo").disabled = false;
   $("cancel").hidden = $("working").hidden = true;
 }
 function readLetter(event) {
@@ -293,25 +294,51 @@ function readLetter(event) {
     renderPages();
     $("text").value = "";
     show(newPlan(result, into), blobs.map((b) => URL.createObjectURL(b)));
-  }, "status");
+    translatePlan();      // in case the language was changed while it was being read
+  });
 }
 function newPlan(result, into) {
   return normalize({ ...result, id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`, language: into });
 }
-const inOtherWords = new Map();      // examples already explained in another language
-function translatePlan() {
-  const into = language, old = plan, key = old.example && `${old.id} ${into}`;
-  if (into === old.language || !old.letter || !ai) return;
-  if (inOtherWords.has(key)) return show(inOtherWords.get(key), images, true);
-  requestPlan({ language: into, text: old.letter }, (result) => {
-    if (plan !== old) return;
-    const saved = isSaved();
-    const next = { ...newPlan(result, into), notes: old.notes, fromText: old.fromText };
-    if (saved) next.id = old.id;
-    if (key) inOtherWords.set(key, next);
-    show(next, images, true);
-    if (saved) persist();
-  }, "planStatus");
+function practice(p) {      // practice letters are translated ahead of time, so they never need the AI
+  const example = buildExamples()[p.id.replace("example-", "")];
+  if (!example) return p;
+  const next = mapWords(example, t), keep = (list, old) => list.map((x, i) => ({ ...x, ...old[i], what: x.what }));
+  return { ...p, ...next, language, letter: p.letter, done: p.done, notes: p.notes,
+    deadlines: keep(next.deadlines, p.deadlines), amounts: keep(next.amounts, p.amounts) };
+}
+const versions = new Map();      // a letter's words in each language seen so far, so switching back is instant
+let changing = null;             // AbortController while a letter is being put into another language
+function stopChanging() { changing?.abort(); changing = null; }
+async function translatePlan() {      // same letter, ticks, notes and dates: only the words change
+  stopChanging();
+  const into = language, id = plan.id;
+  if (into === plan.language) return;
+  if (plan.example) { show(practice(plan), images, true); return persist(); }
+  // Always work from the first explanation, so mistakes don't build up from one language to the next.
+  const first = plan.first || { language: plan.language, lines: planWords(plan) };
+  const swap = (lines) => {
+    let i = 0;
+    show({ ...mapWords(plan, () => lines[i++]), language: into, first }, images, true);
+    persist();
+  };
+  if (into === first.language) return swap(first.lines);
+  if (versions.has(`${id} ${into}`)) return swap(versions.get(`${id} ${into}`));
+  if (!ai) return;
+  const control = changing = new AbortController();
+  $("relang").hidden = true;
+  say("planStatus", t("Changing this letter to {language}. You can keep reading.", { language: NATIVE[into] }));
+  try {
+    const { lines } = await post("/api/help", { action: "translate", language: into, lines: first.lines }, control.signal);
+    if (changing !== control) return;
+    versions.set(`${id} ${into}`, lines);
+    swap(lines);
+  } catch (e) {
+    if (changing !== control) return;
+    changing = null;
+    say("planStatus", e.message, true);
+    offerLanguage();
+  }
 }
 
 // ---- showing the plan ----
@@ -354,7 +381,7 @@ function evidence(item, i) {
   return out;
 }
 function deadlineItem(d, i) {
-  const limit = /^The letter gives a time limit: (.+)$/.exec(d.what);     // written by the server, not the AI
+  const limit = SERVER_LIMIT.exec(d.what);     // written by the server, not the AI
   const li = el("li", {}, el("strong", { textContent: d.date ? longDate(d.date, plan.language) : t("Date not clear") }));
   if (d.date) li.append(el("span", { className: "left" + (daysLeft(d.date) <= 3 ? " late" : ""), textContent: countdown(d.date, plan.language) }));
   li.append(el("p", { textContent: limit ? t("The letter gives a time limit: {limit}", { limit: limit[1] }) : d.what, dir: "auto" }));
@@ -409,11 +436,12 @@ function renderSteps(moveFocus = false) {
   if (moveFocus) $("stepsHead").focus({ preventScroll: true });
 }
 function show(next, urls = [], keepPlace = false) {
+  stopChanging();
   stopSpeaking();
   if (urls !== images) images.forEach((u) => URL.revokeObjectURL(u));
   plan = normalize(next);
   images = urls;
-  focusMode = false;
+  if (!keepPlace) focusMode = false;
   $("intake").hidden = true;
   $("result").hidden = false;
   $("exampleNote").hidden = !plan.example;
@@ -436,8 +464,7 @@ function show(next, urls = [], keepPlace = false) {
   fill("unclearBox", $("unclear"), plan.unclear.map(line));
   renderSteps();
   $("askBox").hidden = !ai;
-  $("answers").replaceChildren();
-  $("question").value = "";
+  if (!keepPlace) { $("answers").replaceChildren(); $("question").value = ""; }
   $("notes").value = plan.notes;
   offerLanguage();
   $("noteHint").textContent = t("Who you spoke to, when, and any reference number.");
@@ -450,17 +477,18 @@ function show(next, urls = [], keepPlace = false) {
   if (!history.state?.letter) history.pushState({ letter: true }, "", "#letter");
   if (!keepPlace) { scrollTo(0, 0); $("title").focus({ preventScroll: true }); }
 }
-function offerLanguage() {            // a saved letter may be explained in another language
-  $("relang").hidden = !ai || !plan.letter || plan.language === language;
-  $("relangGo").textContent = t("Explain this letter in {language}", { language: NATIVE[language] });
+function offerLanguage() {            // only seen if the letter couldn't be changed by itself
+  $("relang").hidden = !ai || plan.example || plan.language === language;
+  $("relangGo").textContent = t("Show this letter in {language}", { language: NATIVE[language] });
 }
 function showHome() {
   stopReading();
+  stopChanging();
   stopSpeaking();
   try { sessionStorage.removeItem(OPEN); } catch { /* storage is off */ }
   $("result").hidden = true;
   $("intake").hidden = false;
-  document.title = "Unletter: snap the letter, get the next step";
+  document.title = "Unletter: understand your bills and letters";
   say("status", "");
   renderMine();
 }
@@ -499,12 +527,12 @@ async function ask(event) {
   } catch (e) { answer.textContent = e.message; } finally { button.disabled = false; }
 }
 function downloadCalendar(dates) {
-  const url = URL.createObjectURL(new Blob([calendarFile(dates, plan.title, new Date(), t)], { type: "text/calendar" }));
+  const url = URL.createObjectURL(new Blob([calendarFile(plan.example ? dates.map((d) => ({ ...d, what: `${t("Practice")}: ${d.what}` })) : dates, plan.title, new Date(), t)], { type: "text/calendar" }));
   el("a", { href: url, download: "unletter-dates.ics" }).click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 async function sharePlan() {
-  const text = planText(plan, t);
+  const text = (plan.example ? `${t("Practice")}: ` : "") + planText(plan, t);
   if (navigator.share) {
     try { await navigator.share({ title: plan.title, text }); return; } catch (e) { if (e.name === "AbortError") return; }
   }
@@ -552,7 +580,7 @@ function savePlan() {
 
 // ---- my letters ----
 function renderMine() {
-  const list = savedPlans(), soon = upcoming(list).slice(0, 5);
+  const list = savedPlans().map((p) => (p.example ? practice(p) : p)), soon = upcoming(list).slice(0, 5);
   $("empty").hidden = !!list.length;
   $("mineFull").hidden = !list.length;
   $("soonBox").hidden = !soon.length;
@@ -562,7 +590,7 @@ function renderMine() {
     el("p", { textContent: d.what, dir: "auto" }), link(d.plan.title, () => openPlan(d.plan)))));
   $("saved").replaceChildren(...list.map((p) => {
     const n = nextStep(p);
-    return el("li", {}, link(p.title, () => openPlan(p)),
+    return el("li", {}, link(p.title, () => openPlan(p)), p.example && el("em", { className: "tag", textContent: t("Practice") }),
       el("p", { className: "small", dir: "auto", textContent: n < 0 ? t("All done") : `${t("{n} of {total} done", { n: p.done.length, total: p.steps.length })}. ${t("Next: {step}", { step: p.steps[n].title })}` }),
       link(t("Delete"), () => { remember(STORE, JSON.stringify(savedPlans().filter((x) => x.id !== p.id))); renderMine(); $("mineHead").focus(); }, `${t("Delete")}: ${p.title}`));
   }));
@@ -579,26 +607,27 @@ function deleteAll() {
 function openPlan(p) {       // a letter still being read must not replace the one just opened
   stopReading();
   show(p);
+  translatePlan();
 }
 function openExample(name) {
   const example = buildExamples()[name];
   if (!example) return;
   openPlan(savedPlans().find((p) => p.id === example.id) || example);
-  translatePlan();
 }
 
 // ---- start ----
 await startLanguage((ok) => {
   if (!ok) return say($("result").hidden ? "status" : "planStatus", t("Can't reach Unletter. Check your connection and try again."), true);
-  say("status", "");
+  say("status", reading ? t(readingNote) : "");
   renderPages();
   renderMine();
   explainOffline();
   if ($("result").hidden) return;
-  show(plan, images, true);
+  show(plan, images, true);      // the buttons and labels change at once
   translatePlan();
 });
 $("relangGo").onclick = translatePlan;
+$("ownBill").onclick = () => leaveLetter(() => { scrollTo(0, 0); $("hero").focus({ preventScroll: true }); });
 if ("speechSynthesis" in window) speechSynthesis.getVoices();     // some browsers only load the list once asked
 $("folderWrap").hidden = !("webkitdirectory" in $("folder"));
 $("pasteGo").onclick = pasteAnything;
@@ -659,7 +688,7 @@ $("copy").onclick = async () => {
 };
 $("deleteAll").onclick = deleteAll;
 addEventListener("popstate", () => {
-  if (history.state?.letter && plan) return show(plan, images);
+  if (history.state?.letter && plan) { show(plan, images); return translatePlan(); }
   showHome();
   const then = afterHome;
   afterHome = null;
@@ -677,7 +706,7 @@ function followHash() {      // links such as /#example-scam and /#mine
   if (!hash) return;
   if (hash === "#letter") {
     const last = openLetter();
-    if (last?.steps) return show(last);
+    if (last?.steps) { show(last); return translatePlan(); }
   }
   history.replaceState(null, "", location.pathname);
   if (hash.startsWith("#example-")) openExample(hash.slice(9));
@@ -693,13 +722,12 @@ renderMine();
 followHash();
 fetch("/api/config").then((r) => r.json()).then((c) => {
   ai = !!c.ai;
-  if (!ai) notice = "Reading your own letters is off right now. The example letters still work.";
+  if (!ai) notice = "Reading your own letters is off right now. The practice letters still work.";
   if (!reading) $("submit").disabled = !ai;
   if (!plan || $("result").hidden) return;
   renderSteps();
   $("askBox").hidden = !ai;
-  offerLanguage();
-  if (plan.example) translatePlan();      // opened from a link before we knew the AI was on
+  translatePlan();      // it may have opened before we knew the AI was on
 }).catch(() => {
-  notice = "You seem to be offline. Saved letters and examples still open. Reload when you're connected to read a new one.";
+  notice = "You seem to be offline. Saved letters and practice letters still open. Reload when you're connected to read a new one.";
 }).finally(explainOffline);

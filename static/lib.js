@@ -37,10 +37,23 @@ export function findQuotes(text, quotes) {
   });
 }
 
+// Applies fn to every phrase of a plan that is written for the reader. Quotes, names, dates
+// and amounts are left alone, and so is wording the server adds, which the app translates itself.
+export const SERVER_LIMIT = /^The letter gives a time limit: (.+)$/;
+export function mapWords(plan, fn) {
+  const f = (s) => (s ? fn(s) : s), what = (x) => (SERVER_LIMIT.test(x.what) ? x : { ...x, what: f(x.what) });
+  return { ...plan, title: f(plan.title), summary: f(plan.summary), ifIgnored: f(plan.ifIgnored),
+    deadlines: plan.deadlines.map(what), amounts: plan.amounts.map(what),
+    steps: plan.steps.map((s) => ({ ...s, title: f(s.title), detail: f(s.detail) })),
+    terms: plan.terms.map((x) => ({ ...x, meaning: f(x.meaning) })),
+    warnings: plan.warnings.map(f), unclear: plan.unclear.map(f) };
+}
+export function planWords(plan) { const out = []; mapWords(plan, (s) => { out.push(s); return s; }); return out; }
+
 export function nextStep(plan) { return plan.steps.findIndex((_, i) => !plan.done.includes(i)); }
 
 export function upcoming(plans, now = new Date()) {
-  return plans.filter((p) => nextStep(p) >= 0)
+  return plans.filter((p) => !p.example && nextStep(p) >= 0)      // practice dates aren't real
     .flatMap((p) => p.deadlines.filter((d) => d.date && daysLeft(d.date, now) >= 0).map((d) => ({ ...d, plan: p })))
     .sort((a, b) => a.date.localeCompare(b.date));
 }

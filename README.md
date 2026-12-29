@@ -2,7 +2,7 @@
 
 **Snap the letter. Get the next step.**
 
-Unletter turns a confusing bill, form or official letter into a plain-language summary, the dates and amounts that matter, and a list of what to do.
+Unletter makes bills easier to read. It turns a confusing bill into a plain-language summary, the dates and amounts that matter, and a list of what to do. It reads other official letters too.
 
 ## What it does
 
@@ -24,14 +24,15 @@ Unletter turns a confusing bill, form or official letter into a plain-language s
 - My letters: saved letters with their next dates and your notes
 
 **Use it your way**
-- A tutorial with a practice letter, photo tips and a scam quiz
-- The whole app in 15 languages, except the tutorial page
+- Six made-up bills and letters to practise on, clearly marked as practice
+- A tutorial with a practice bill, photo tips and a scam quiz
+- The whole app in 15 languages. Changing the language changes everything at once, including the letter that's open, and keeps your ticks and notes
 - Photos, PDFs, Word, OpenDocument, web and text files, whole folders, the camera, pasted or typed text, and any mix of them in one letter
 - A text size slider, wider spacing, dark mode and full keyboard use (except drawing over a photo)
 - Can be installed on a phone, and saved letters open offline
 - Private details in a photo can be covered before anything is sent
 
-Three invented letters work without an API key: `/#example-bill`, `/#example-school` and `/#example-scam`.
+The practice letters work in every language without an API key: `/#example-bill`, `-parking`, `-rent`, `-school`, `-clinic` and `-scam`.
 
 ## Run it
 
@@ -41,7 +42,7 @@ You need Python 3.9 or newer. There is nothing to install.
 GEMINI_API_KEY=your-key python3 server.py
 ```
 
-Then open http://localhost:8010. Without a key, the example letter still works.
+Then open http://localhost:8010. Without a key, the practice letters still work.
 
 Run the tests with `python3 -m unittest` and `node --test`. They use a stand-in for Gemini, so they need no key.
 
@@ -69,4 +70,4 @@ Letters are sent to Google Gemini to be read, and Google's terms for your API ke
 
 ## Limits
 
-AI can misread letters. For photos and PDFs, quotes are checked against the AI's own transcript, so compare them with the original. The tutorial page is in English only, and the translations haven't been checked by native speakers. Unletter doesn't give legal, medical or financial advice.
+AI can misread letters. For photos and PDFs, quotes are checked against the AI's own transcript, so compare them with the original. The translations were made with AI and haven't been checked by native speakers. Unletter doesn't give legal, medical or financial advice.

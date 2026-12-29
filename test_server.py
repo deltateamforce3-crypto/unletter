@@ -116,6 +116,19 @@ class ApiTest(unittest.TestCase):
         body = {"action": "reply", "step": "Pay", "letter": LETTER, "summary": "x"}
         self.assertEqual(self.post("/api/help", body), (200, {"text": "Dear Acme, [your name]"}))
 
+    def test_translate(self):
+        lines = ["You owe $80.", "Pay by 14 January"]
+        ask = {"action": "translate", "language": "Spanish", "lines": lines}
+        FakeGemini.models = []
+        FakeGemini.reply = json.dumps(["Debes $80.", "Paga antes del 14 de enero"])
+        self.assertEqual(self.post("/api/help", ask), (200, {"lines": json.loads(FakeGemini.reply)}))
+        self.assertEqual(FakeGemini.models, server.BACKUP_MODELS[:1])       # the quick model first
+        for reply in ('["Only one"]', '["One", ""]', "{broken", '{"a": 1}'):
+            FakeGemini.reply = reply
+            self.assertEqual(self.post("/api/help", ask)[0], 502)
+        for bad in (None, [], [""], [1], ["x"] * 81, ["x" * 1501]):
+            self.assertEqual(self.post("/api/help", {**ask, "lines": bad})[0], 400)
+
     def test_bad_requests(self):
         cases = [
             ("/api/read", {"text": "short"}, 400),

@@ -7,7 +7,7 @@
 اللغة
 صوّر الرسالة.
 واعرف ما عليك فعله.
-أضف فاتورة أو نموذجًا أو رسالة رسمية. ستعرف معناها وموعدها وما يجب فعله بكلمات بسيطة.
+Add a bill and see what you owe, when it's due and what to do next, in plain words. It reads other official letters too.
 التقط صورة
 اختر من صورك
 استخدم الكاميرا
@@ -16,11 +16,11 @@
 أو أفلتها هنا
 اكتب النص أو الصقه
 نص الرسالة
-اقرأ رسالتي
+Read my bill or letter
 إلغاء
 تُرسل رسالتك إلى Google Gemini لقراءتها. لا يحتفظ Unletter بها.
 كيف نحمي خصوصيتك
-لا توجد رسالة لديك الآن؟ افتح واحدة من رسائلنا
+فواتير ورسائل للتدريب
 فاتورة مياه غير مدفوعة
 اعثر على المساعدة المخفية في النص الصغير
 رحلة مدرسية
@@ -30,7 +30,7 @@
 أول مرة هنا؟
 تدرّب أولًا على رسالة غير حقيقية
 ما فائدة Unletter
-غالبًا ما تكون الرسائل المهمة صعبة القراءة، وقد يكلفك سطر واحد يفوتك مالًا أو موعدًا. يساعدك Unletter على ملاحظة هذا السطر ومعرفة الخطوة التالية.
+Bills are often hard to read, and missing one line can cost you money or a deadline. Unletter helps you spot that line and know what to do next.
 استخدمه من أجل
 الفواتير وإشعارات التأخير ورسائل الديون
 رسائل المدرسة والسكن والجهات الحكومية
@@ -49,7 +49,7 @@
 المواعيد القادمة
 محفوظة
 احذف كل الرسائل المحفوظة
-هذه رسالة غير حقيقية وخطتها مكتوبة مسبقًا. لم يُستخدم الذكاء الاصطناعي فيها.
+Practice only. This letter is made up, so there's nothing for you to pay or do.
 الرسالة
 العودة إلى الخطة
 قد يكون هذا احتيالًا
@@ -77,7 +77,7 @@
 تم
 تراجع عن الأخير
 اختر من هذا المجلد
-حدد حتى {n}. لن يُرسل شيء حتى تختار "اقرأ رسالتي".
+حدد حتى {n}. لن يُرسل شيء حتى تختار "Read my bill or letter".
 أضف إلى رسالتي
 تعذر الوصول إلى Unletter. تحقق من اتصالك وحاول مرة أخرى.
 حدث خطأ. حاول مرة أخرى.
@@ -110,7 +110,7 @@
 تم، الخطوة التالية
 تخطَّ الآن
 من {name}
-اشرح هذه الرسالة باللغة: {language}
+Show this letter in {language}
 جارٍ الكتابة…
 نبحث في رسالتك…
 نُسخت الخطة. الصقها في رسالة أو بريد إلكتروني.
@@ -128,13 +128,13 @@
 احفظ هذه الرسالة للاحتفاظ بملاحظاتك.
 تم النسخ
 حدد النص لنسخه
-قراءة رسائلك متوقفة الآن. ما زالت الأمثلة تعمل.
-يبدو أنك غير متصل. ما زالت الرسائل المحفوظة والأمثلة تُفتح. أعد تحميل الصفحة عند الاتصال لقراءة رسالة جديدة.
+Reading your own letters is off right now. The practice letters still work.
+You seem to be offline. Saved letters and practice letters still open. Reload when you're connected to read a new one.
 تحدد الرسالة مهلة: {limit}
 تحقق من هذا التاريخ
 أُنشئت باستخدام Unletter. قارنها بالرسالة الأصلية.
 من الرسالة: {quote}
-هذه الصفحة متوفرة بالإنجليزية فقط حاليًا.
+للتدريب
 استنفد Unletter حصته من ذكاء Google الاصطناعي حاليًا. انتظر دقيقة وحاول مرة أخرى.
 خدمة القراءة مشغولة. حاول بعد دقيقة.
 أعادت خدمة القراءة خطأً. حاول بعد قليل.
@@ -158,3 +158,215 @@
 كم المبلغ ومتى يبدأ وكيف ترد
 غرامة وقوف سيارة
 ادفع أقل إذا دفعت مبكرًا، أو اعترض عليها
+Your bill or letter
+These are made up, so you can see how Unletter works. None of them are yours, and there's nothing to pay.
+Read my own bill
+Changing this letter to {language}. You can keep reading.
+Every bill answers four questions
+Practise finding them below, then let Unletter do it for you.
+Practise with a pretend bill
+Take a photo that works
+Understand your results
+Spot a scam
+Keep your details private
+Common questions
+Hillside Energy, Customer Accounts
+Dear Customer,
+Our records show that your balance of $62.40 remains unpaid.
+Kindly pay on or before 30 June.
+If payment is not received by this date, a late charge of $10 will be added to your account.
+Should you have difficulty paying, please contact us to arrange smaller payments.
+Back
+If you can read every word in the photo, Unletter usually can too.
+Do: lay it flat and fill the frame
+Include all four corners.
+Avoid: shadows across the page
+Face a window, or turn on a light beside you.
+Avoid: tilted or cut off
+Hold the phone directly above the letter.
+For a letter with more than one page, add each page in order, up to six. Don't forget the back.
+Your checklist, in order. If it feels like too much, choose “One step at a time”.
+The words in quotes
+These come from your letter. Choose “Show in letter” to see where.
+“استنتج Unletter هذا التاريخ من النص”
+The letter didn't print a clear date. It may have said “within 14 days”, or used a date like 03/04 that can be read two ways. Check it with the sender.
+“لم نجد هذه الكلمات في الرسالة”
+Unletter couldn't match this to your letter. Don't rely on it until you've checked.
+Official words from your letter, in everyday language.
+Things that are missing or hard to read. These are good questions to ask the sender.
+Which of these are warning signs?
+If you're unsure, don't use the phone number or link in the letter. Find the organisation's details yourself, on an old bill or its official website, and ask.
+See how Unletter handles a scam letter
+Your letter is sent to Google Gemini, which reads it. Google's own rules apply to what it receives.
+Unletter doesn't keep a copy of your letter.
+The letter you have open is remembered in that browser tab until you go back to the start or close the tab.
+Letters you save stay in this browser. Anyone who uses this device could open them, so don't save on a shared computer.
+To hide something in a photo, choose “Cover details” and drag across it before you send. You can also cover it on paper before taking the photo.
+Can it be wrong?
+Yes. AI can misread letters. That's why dates and amounts come with the words behind them. Always check those against the original.
+My letter isn't in English. Does that matter?
+No. Add it as it is and pick your language at the top of the page. Everything changes to it straight away.
+Can I help someone else with their letter?
+Yes. Open their letter with them, then use Share to send them the plan, or print it. Saved letters keep the text and the plan, but not the photos.
+How do I put it on my phone's home screen?
+On iPhone, open Unletter in Safari, tap the share button, then “Add to Home Screen”. On Android, open the browser menu and look for “Install app” or “Add to Home screen”.
+Does it work without internet?
+Letters you've saved still open. Reading a new letter needs a connection.
+Is this legal or medical advice?
+No. It helps you understand a letter. For court papers, debt, health or immigration, speak to a qualified adviser. Many places have free ones.
+Who is it from?
+Look at the top and the signature. This one is from an energy company. Do you know them? If not, take extra care.
+What do they want?
+Find the sentence that affects you. Here, you still owe $62.40.
+By when?
+Look for a date, or words like “within” and “no later than”. Here it's 30 June. Put it in your calendar.
+What if you do nothing?
+Look for “if”, “failure to” or “will be”. Here, they'll add a $10 late charge.
+Now you know the four questions
+Did you spot the last line? You can ask to pay in smaller amounts. Help is often tucked away at the end, and Unletter looks for it too.
+“Pay with gift cards and read us the numbers.”
+Real companies and governments don't ask for gift cards.
+“If you can't pay in full, contact us to agree a payment plan.”
+Offering help is common in real letters. Still check who sent it.
+“Do not tell your bank about this payment.”
+Anyone who asks you to keep a payment secret is trying to stop you getting help.
+“Our bank details have changed. Pay into this new account.”
+This is a common trick. Call the company on a number you already have before you pay.
+“Please quote your reference number when you contact us.”
+A reference number helps them find your account.
+Question {n} of {total}
+Finished
+Start again
+Finish
+Next question
+That's right.
+Not quite, this one is a warning sign.
+Not quite, this one is normal.
+Warning sign
+Normal
+You have an unpaid water bill, and you can ask for help paying
+The water company says you owe £186.40. You can pay it all, ask to pay in smaller amounts, or apply for a cheaper rate.
+Someone may visit your home and add a £25 charge.
+Pay the full amount, if you can
+Apply for a payment plan or the cheaper rate
+Someone may visit if you haven't paid or been in touch
+The unpaid bill
+Possible extra charge if they have to visit
+Check that you owe this
+Compare the amount with your last bill and any payments you've made.
+Decide whether you can pay it all
+If you can, pay using the details on a previous bill or the company's official website.
+If you can't, ask for a payment plan
+This lets you pay in smaller amounts. Contact them before the deadline.
+Collect proof of your income
+For example payslips or benefit letters. You need these for the cheaper rate.
+Write down who you spoke to and when
+You can use the notes box on this page.
+Not paid yet.
+Money you owe.
+A cheaper rate for people on a low income.
+Someone from the company who visits homes.
+The letter gives no phone number or address. Look on a previous bill.
+It doesn't say who can get the cheaper rate.
+Your child's class is going to the Science Museum
+The school needs a signed form and $18.50 from you before the trip. If the cost is a problem, you can ask the office for help.
+Your child won't be able to go on the trip.
+Ask the office if you need help with the cost
+Return the signed form and the money
+The day of the trip
+Cost for one child, including travel and entry
+Find the consent form that came with the letter
+If it's missing, ask the school office for another.
+If the cost is a problem, contact the office
+The letter says they keep this private.
+Sign the form
+Check your child's name and class are filled in.
+Send the form and $18.50 to the school office
+Ask for a receipt if you pay in cash.
+On the day, pack lunch and a waterproof coat
+A paper you sign to say your child may go.
+Signed properly by you.
+They won't tell other people.
+It doesn't say how to pay, such as cash or card.
+This parcel notice shows signs of a scam
+It says a parcel is waiting and asks you to pay a $45 fee with gift cards. Real delivery companies don't take gift cards as payment.
+It says the parcel will be destroyed and you'll be prosecuted. Threats like this are used to rush you.
+The date they use to pressure you. You don't need to pay by then.
+The fee they want. Don't pay it.
+Don't pay, call or share any card numbers
+Gift card payments are very hard to get back.
+Expecting a parcel? Check it yourself
+Use the shop's or delivery company's own website or app, not the details in this letter.
+Tell someone you trust
+Talking it through makes it easier to spot tricks.
+Report it
+Your postal service or consumer protection office can tell you how.
+Already paid? Contact your bank and the gift card company now
+Acting quickly gives you the best chance of stopping the payment.
+Being taken to court.
+It asks you to pay with gift cards.
+It tells you to keep this secret from your bank.
+It threatens you and gives you very little time.
+It doesn't use your name or give a tracking number.
+Who sent it. The letter has no address, website or company number.
+You have a hospital appointment for your eyes
+The hospital wants to see you for an eye check. Tell them if you can't come, and don't drive home afterwards.
+If you miss it without telling them, they may stop your referral and send you back to your doctor.
+Ask for an interpreter, if you need one
+Tell them if you can't come
+Your appointment, at 10:20 am. Arrive by 10:05
+Check you can go on that day
+If not, tell the clinic early so they can offer another time.
+Ask for an interpreter if it would help
+The letter says you can ask for one.
+Plan how to get home
+The eye drops can blur your sight, so don't drive that day.
+Write a list of your medicines
+Take it with you, along with any glasses you use.
+Your doctor asked the hospital to see you.
+Given to someone else.
+The clinic stops looking after you.
+Eye drops that make your pupils bigger, so the back of the eye can be checked.
+The letter gives no phone number. Look on the hospital's official website.
+Your rent is going up
+Your landlord's agent wants to raise your rent from $1,150 to $1,240 a month. You can reply before it starts.
+The letter says that if you don't reply, they'll treat it as a yes.
+Reply in writing if you don't agree or have questions
+The new rent starts
+New rent each month
+Rent you pay now
+Find your rental agreement
+See what it says about when and how the rent can go up.
+Ask a free housing adviser about the rules where you live
+Many places limit how much rent can rise and how much notice you must get.
+Decide what you want to say
+You could accept, ask for a smaller increase or ask them to explain it.
+Reply in writing before the deadline
+Keep a copy and note the date you sent it.
+Starting on.
+Tell them what you think.
+Treated as if you said yes.
+It doesn't give a reason for the increase.
+It doesn't say where to send your reply.
+You have a parking fine, and paying early halves it
+The city says your car stayed too long in a parking bay. You can pay a lower amount early, or challenge it if you think it's wrong.
+The fine goes up to $90, and it may be passed to a collection agency.
+Pay the lower amount
+Or send your appeal
+Last day to pay the full fine
+If you pay early
+The full fine
+If you pay late
+Check the details
+Was it your car, and were you there on that date?
+Choose: pay or appeal
+The lower price is held while they look at your appeal.
+If you pay, use the city's official website
+Fake parking fines are common, so don't use links sent by text message.
+If you appeal, gather evidence
+For example your parking ticket, photos or a receipt.
+The person the car is registered to.
+Paying this finishes the matter.
+An extra charge.
+Say you think it's wrong.
+It doesn't say which street or what time.

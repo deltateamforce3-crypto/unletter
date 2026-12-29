@@ -7,7 +7,7 @@ Większe odstępy między wierszami i słowami
 Język
 Zrób zdjęcie listu.
 Dowiedz się, co dalej.
-Dodaj rachunek, formularz lub pismo urzędowe. Dowiesz się prostymi słowami, co oznacza, do kiedy i co trzeba zrobić.
+Dodaj rachunek i zobacz, co jesteś winien, jaki jest termin płatności i co zrobić dalej, prostymi słowami. Odczytuje również inne oficjalne listy.
 Zrób zdjęcie
 Wybierz ze swoich zdjęć
 Użyj kamery
@@ -16,11 +16,11 @@ Wybierz folder
 lub upuść je tutaj
 Wpisz lub wklej tekst
 Tekst listu
-Przeczytaj mój list
+Przeczytaj mój rachunek lub list
 Anuluj
 List jest wysyłany do Google Gemini, aby go odczytać. Unletter go nie przechowuje.
 Jak chronimy prywatność
-Nie masz listu pod ręką? Otwórz jeden z naszych
+Rachunki i listy do ćwiczenia
 Niezapłacony rachunek za wodę
 Znajdź pomoc ukrytą w drobnym druku
 Wycieczka szkolna
@@ -30,7 +30,7 @@ Z tym listem jest coś nie tak
 Pierwszy raz tutaj?
 Najpierw poćwicz na wymyślonym liście
 Do czego służy Unletter
-Ważne listy bywają trudne do przeczytania, a pominięcie jednej linijki może kosztować pieniądze lub termin. Unletter pomaga zauważyć tę linijkę i wiedzieć, co zrobić dalej.
+Rachunki bywają trudne do odczytania, a pominięcie jednej linijki może kosztować cię pieniądze lub przegapienie terminu. Unletter pomaga zauważyć tę linijkę i dowiedzieć się, co zrobić dalej.
 Używaj do
 Rachunków, wezwań do zapłaty i listów o długach
 Listów ze szkoły, w sprawie mieszkania lub z urzędu
@@ -49,7 +49,7 @@ Zapisane listy pojawią się tutaj z najbliższymi terminami. Zostają na tym ur
 Najbliższe terminy
 Zapisano
 Usuń wszystkie zapisane listy
-Ten list jest wymyślony, a plan napisano wcześniej. Nie użyto do niego AI.
+Tylko do ćwiczeń. Ten list jest zmyślony, więc nie musisz nic płacić ani robić.
 List
 Wróć do planu
 To może być oszustwo
@@ -77,7 +77,7 @@ Przeciągnij po tym, czego nie chcesz wysyłać, na przykład po numerze konta.
 Gotowe
 Cofnij ostatnie
 Wybierz z tego folderu
-Zaznacz najwyżej {n}. Nic nie zostanie wysłane, dopóki nie wybierzesz „Przeczytaj mój list”.
+Zaznacz najwyżej {n}. Nic nie zostanie wysłane, dopóki nie wybierzesz „Przeczytaj mój rachunek lub list”.
 Dodaj do mojego listu
 Nie można połączyć się z Unletter. Sprawdź połączenie i spróbuj ponownie.
 Coś poszło nie tak. Spróbuj ponownie.
@@ -110,7 +110,7 @@ Oznacz jako niezrobione
 Zrobione, następny krok
 Pomiń na razie
 Od: {name}
-Wyjaśnij ten list w języku: {language}
+Pokaż ten list w {language}
 Piszę…
 Szukam w liście…
 Plan skopiowany. Wklej go do wiadomości lub e-maila.
@@ -128,13 +128,13 @@ Zatrzymano.
 Zapisz ten list, aby zachować notatki.
 Skopiowano
 Zaznacz tekst, aby go skopiować
-Czytanie własnych listów jest teraz wyłączone. Przykłady nadal działają.
-Wygląda na to, że nie masz połączenia. Zapisane listy i przykłady nadal się otwierają. Odśwież stronę po połączeniu, aby przeczytać nowy list.
+Czytanie własnych listów jest obecnie wyłączone. Listy do ćwiczeń nadal działają.
+Wygląda na to, że jesteś offline. Zapisane listy i listy do ćwiczeń nadal się otwierają. Załaduj ponownie, gdy będziesz mieć połączenie, aby przeczytać nowy.
 List podaje termin: {limit}
 sprawdź tę datę
 Utworzono w Unletter. Porównaj z oryginalnym listem.
 Z listu: {quote}
-Ta strona jest na razie tylko po angielsku.
+Ćwiczenie
 Unletter wykorzystał na razie swój limit AI Google. Poczekaj minutę i spróbuj ponownie.
 Usługa czytania jest zajęta. Spróbuj ponownie za minutę.
 Usługa czytania zwróciła błąd. Spróbuj ponownie za chwilę.
@@ -158,3 +158,215 @@ Podwyżka czynszu
 Ile, od kiedy i jak odpowiedzieć
 Mandat za parkowanie
 Zapłać mniej wcześniej albo się odwołaj
+Twój rachunek lub list
+Są one zmyślone, dzięki czemu możesz zobaczyć, jak działa Unletter. Żaden z nich nie jest twój i nie ma nic do zapłacenia.
+Przeczytaj mój własny rachunek
+Zmieniam ten list na {language}. Możesz czytać dalej.
+Każdy rachunek odpowiada na cztery pytania
+Poćwicz odnajdywanie ich poniżej, a następnie pozwól, by Unletter zrobił to za ciebie.
+Poćwicz z przykładowym rachunkiem
+Zrób zdjęcie, które zadziała
+Zrozum swoje wyniki
+Rozpoznaj oszustwo
+Zachowaj prywatność swoich danych
+Częste pytania
+Hillside Energy, Konta Klientów
+Szanowny Kliencie,
+Nasze dane wskazują, że twoje saldo w wysokości 62.40 $ pozostaje nieopłacone.
+Prosimy o dokonanie płatności w dniu lub przed 30 czerwca.
+Jeśli płatność nie zostanie otrzymana do tej daty, do twojego konta zostanie doliczona opłata za zwłokę w wysokości 10 $.
+Jeśli masz trudności z dokonaniem płatności, skontaktuj się z nami, aby ustalić mniejsze raty.
+Wstecz
+Jeśli potrafisz odczytać każde słowo na zdjęciu, Unletter zazwyczaj też potrafi.
+Zrób: połóż płasko i wypełnij kadr
+Uwzględnij wszystkie cztery rogi.
+Unikaj: cieni padających na stronę
+Skieruj się w stronę okna lub włącz światło obok siebie.
+Unikaj: przechylenia lub ucięcia
+Trzymaj telefon bezpośrednio nad listem.
+W przypadku listu z więcej niż jedną stroną, dodawaj każdą stronę po kolei, do sześciu. Nie zapomnij o odwrocie.
+Twoja lista kontrolna, w kolejności. Jeśli wydaje się tego za dużo, wybierz „Krok po kroku”.
+Słowa w cudzysłowie
+Pochodzą one z twojego listu. Wybierz „Pokaż w liście”, aby zobaczyć gdzie.
+“Unletter obliczył tę datę na podstawie tekstu”
+List nie zawierał wyraźnej daty. Być może było napisane „w ciągu 14 dni” lub użyto daty typu 03/04, którą można odczytać na dwa sposoby. Sprawdź to u nadawcy.
+“Nie znaleziono tych słów w liście”
+Unletter nie mógł dopasować tego do twojego listu. Nie polegaj na tym, dopóki nie sprawdzisz.
+Oficjalne słowa z twojego listu, w codziennym języku.
+Rzeczy, których brakuje lub są trudne do odczytania. To dobre pytania do zadania nadawcy.
+Które z nich są sygnałami ostrzegawczymi?
+Jeśli nie masz pewności, nie używaj numeru telefonu ani linku w liście. Znajdź dane organizacji samodzielnie, na starym rachunku lub jej oficjalnej stronie internetowej, i zapytaj.
+Zobacz, jak Unletter radzi sobie z listem od oszusta
+Twój list jest wysyłany do Google Gemini, który go odczytuje. Do tego, co otrzymuje, mają zastosowanie zasady Google.
+Unletter nie przechowuje kopii twojego listu.
+List, który masz otwarty, jest pamiętany w tej karcie przeglądarki, dopóki nie wrócisz do początku lub nie zamkniesz karty.
+Zapisane listy pozostają w tej przeglądarce. Każdy, kto używa tego urządzenia, może je otworzyć, więc nie zapisuj na współdzielonym komputerze.
+Aby ukryć coś na zdjęciu, wybierz „Zakryj dane” i przeciągnij po tym przed wysłaniem. Możesz również zakryć to na papierze przed zrobieniem zdjęcia.
+Czy może się pomylić?
+Tak. AI może błędnie odczytać listy. Dlatego daty i kwoty zawierają słowa stojące za nimi. Zawsze sprawdzaj je z oryginałem.
+Mój list nie jest po angielsku. Czy to ważne?
+Nie. Dodaj go w takiej formie, w jakiej jest, i wybierz język na górze strony. Wszystko zmieni się na niego natychmiast.
+Czy mogę komuś pomóc z jego listem?
+Tak. Otwórz ich list razem z nimi, a następnie użyj opcji Udostępnij, aby wysłać im plan lub go wydrukować. Zapisane listy zachowują tekst i plan, ale nie zdjęcia.
+Jak umieścić to na ekranie głównym mojego telefonu?
+Na iPhone otwórz Unletter w Safari, dotknij przycisku udostępniania, a następnie „Dodaj do ekranu początkowego”. Na Androidzie otwórz menu przeglądarki i poszukaj „Zainstaluj aplikację” lub „Dodaj do ekranu głównego”.
+Czy to działa bez internetu?
+Zapisane listy nadal się otwierają. Przeczytanie nowego listu wymaga połączenia.
+Czy to jest porada prawna lub medyczna?
+Nie. Pomaga ci zrozumieć list. W sprawie pism sądowych, długów, zdrowia lub imigracji porozmawiaj z wykwalifikowanym doradcą. W wielu miejscach są bezpłatni doradcy.
+Od kogo to jest?
+Spójrz na górę i na podpis. Ten jest od firmy energetycznej. Znasz ich? Jeśli nie, zachowaj szczególną ostrożność.
+Czego oni chcą?
+Znajdź zdanie, które cię dotyczy. Tutaj nadal jesteś winny $62.40.
+Do kiedy?
+Poszukaj daty lub słów takich jak „w ciągu” i „nie później niż”. Tutaj jest to 30 June. Wpisz to do kalendarza.
+Co jeśli nic nie zrobisz?
+Poszukaj „jeśli”, „niezrobienie” lub „zostanie”. Tutaj doliczą $10 opłaty za opóźnienie.
+Teraz znasz cztery pytania
+Czy zauważyłeś ostatnią linijkę? Możesz poprosić o płatność w mniejszych kwotach. Pomoc jest często ukryta na końcu, a Unletter też jej szuka.
+„Zapłać kartami podarunkowymi i przeczytaj nam numery.”
+Prawdziwe firmy i urzędy nie proszą o karty podarunkowe.
+„Jeśli nie możesz zapłacić w całości, skontaktuj się z nami, aby uzgodnić plan spłaty.”
+Oferowanie pomocy jest powszechne w prawdziwych listach. Nadal sprawdzaj, kto go wysłał.
+„Nie mów swojemu bankowi o tej płatności.”
+Każdy, kto prosi cię o zachowanie płatności w tajemnicy, próbuje powstrzymać cię przed uzyskaniem pomocy.
+„Nasze dane bankowe uległy zmianie. Zapłać na to nowe konto.”
+To częsta sztuczka. Zanim zapłacisz, zadzwoń do firmy pod numer, który już masz.
+„Prosimy o podanie numeru referencyjnego przy kontakcie z nami.”
+Numer referencyjny pomaga im znaleźć twoje konto.
+Pytanie {n} z {total}
+Zakończono
+Zacznij od nowa
+Zakończ
+Następne pytanie
+Zgadza się.
+Nie całkiem, to jest sygnał ostrzegawczy.
+Nie całkiem, to jest normalne.
+Sygnał ostrzegawczy
+Normalne
+Masz niezapłacony rachunek za wodę i możesz poprosić o pomoc w spłacie
+Firma wodociągowa twierdzi, że jesteś winny £186.40. Możesz zapłacić całość, poprosić o płatność w mniejszych kwotach lub złożyć wniosek o niższą stawkę.
+Ktoś może odwiedzić twój dom i doliczyć opłatę £25.
+Zapłać pełną kwotę, jeśli możesz
+Złóż wniosek o plan spłaty lub niższą stawkę
+Ktoś może cię odwiedzić, jeśli nie zapłacisz ani nie skontaktujesz się
+Niezapłacony rachunek
+Możliwa dodatkowa opłata, jeśli będą musieli cię odwiedzić
+Sprawdź, czy jesteś to winny
+Porównaj kwotę z ostatnim rachunkiem i wszelkimi dokonanymi wpłatami.
+Zdecyduj, czy możesz zapłacić całość
+Jeśli możesz, zapłać, używając danych z poprzedniego rachunku lub oficjalnej strony internetowej firmy.
+Jeśli nie możesz, poproś o plan spłaty
+To pozwala na płatność w mniejszych kwotach. Skontaktuj się z nimi przed upływem terminu.
+Zbierz dowody swoich dochodów
+Na przykład paski wypłaty lub listy o zasiłkach. Potrzebujesz ich do niższej stawki.
+Zapisz, z kim rozmawiałeś i kiedy
+Możesz użyć pola notatek na tej stronie.
+Jeszcze nie zapłacono.
+Pieniądze, które jesteś winny.
+Niższa stawka dla osób o niskich dochodach.
+Ktoś z firmy, kto odwiedza domy.
+List nie podaje numeru telefonu ani adresu. Poszukaj na poprzednim rachunku.
+Nie napisano, kto może otrzymać niższą stawkę.
+Klasa twojego dziecka idzie do Science Museum
+The school needs a signed form and $18.50 from you before the trip. If the cost is a problem, you can ask the office for help.
+Your child won't be able to go on the trip.
+Ask the office if you need help with the cost
+Return the signed form and the money
+The day of the trip
+Cost for one child, including travel and entry
+Find the consent form that came with the letter
+If it's missing, ask the school office for another.
+If the cost is a problem, contact the office
+The letter says they keep this private.
+Sign the form
+Check your child's name and class are filled in.
+Send the form and $18.50 to the school office
+Ask for a receipt if you pay in cash.
+On the day, pack lunch and a waterproof coat
+A paper you sign to say your child may go.
+Signed properly by you.
+They won't tell other people.
+It doesn't say how to pay, such as cash or card.
+This parcel notice shows signs of a scam
+It says a parcel is waiting and asks you to pay a $45 fee with gift cards. Real delivery companies don't take gift cards as payment.
+It says the parcel will be destroyed and you'll be prosecuted. Threats like this are used to rush you.
+The date they use to pressure you. You don't need to pay by then.
+The fee they want. Don't pay it.
+Don't pay, call or share any card numbers
+Gift card payments are very hard to get back.
+Expecting a parcel? Check it yourself
+Use the shop's or delivery company's own website or app, not the details in this letter.
+Tell someone you trust
+Talking it through makes it easier to spot tricks.
+Report it
+Your postal service or consumer protection office can tell you how.
+Already paid? Contact your bank and the gift card company now
+Acting quickly gives you the best chance of stopping the payment.
+Being taken to court.
+It asks you to pay with gift cards.
+It tells you to keep this secret from your bank.
+It threatens you and gives you very little time.
+It doesn't use your name or give a tracking number.
+Who sent it. The letter has no address, website or company number.
+You have a hospital appointment for your eyes
+The hospital wants to see you for an eye check. Tell them if you can't come, and don't drive home afterwards.
+If you miss it without telling them, they may stop your referral and send you back to your doctor.
+Ask for an interpreter, if you need one
+Tell them if you can't come
+Your appointment, at 10:20 am. Arrive by 10:05
+Check you can go on that day
+If not, tell the clinic early so they can offer another time.
+Ask for an interpreter if it would help
+The letter says you can ask for one.
+Plan how to get home
+The eye drops can blur your sight, so don't drive that day.
+Write a list of your medicines
+Take it with you, along with any glasses you use.
+Your doctor asked the hospital to see you.
+Given to someone else.
+The clinic stops looking after you.
+Eye drops that make your pupils bigger, so the back of the eye can be checked.
+The letter gives no phone number. Look on the hospital's official website.
+Your rent is going up
+Your landlord's agent wants to raise your rent from $1,150 to $1,240 a month. You can reply before it starts.
+The letter says that if you don't reply, they'll treat it as a yes.
+Reply in writing if you don't agree or have questions
+The new rent starts
+New rent each month
+Rent you pay now
+Find your rental agreement
+See what it says about when and how the rent can go up.
+Ask a free housing adviser about the rules where you live
+Many places limit how much rent can rise and how much notice you must get.
+Decide what you want to say
+You could accept, ask for a smaller increase or ask them to explain it.
+Reply in writing before the deadline
+Keep a copy and note the date you sent it.
+Starting on.
+Tell them what you think.
+Treated as if you said yes.
+It doesn't give a reason for the increase.
+It doesn't say where to send your reply.
+You have a parking fine, and paying early halves it
+The city says your car stayed too long in a parking bay. You can pay a lower amount early, or challenge it if you think it's wrong.
+The fine goes up to $90, and it may be passed to a collection agency.
+Pay the lower amount
+Or send your appeal
+Last day to pay the full fine
+If you pay early
+The full fine
+If you pay late
+Check the details
+Was it your car, and were you there on that date?
+Choose: pay or appeal
+The lower price is held while they look at your appeal.
+If you pay, use the city's official website
+Fake parking fines are common, so don't use links sent by text message.
+If you appeal, gather evidence
+For example your parking ticket, photos or a receipt.
+The person the car is registered to.
+Paying this finishes the matter.
+An extra charge.
+Say you think it's wrong.
+It doesn't say which street or what time.

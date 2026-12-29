@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Unletter: snap the letter, get the next step</title>
-  <meta name="description" content="Turn a confusing bill, form or official letter into plain words, dates and a checklist.">
+  <title>Unletter: understand your bills and letters</title>
+  <meta name="description" content="Turn a confusing bill into plain words: what you owe, when it's due and what to do. Works for other official letters too.">
   <meta name="theme-color" content="#182a4d">
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="icon" href="/icon-180.png">
@@ -41,11 +41,12 @@
       <div class="start">
         <section aria-labelledby="hero">
           <h1 id="hero" tabindex="-1">Snap the letter.<br><mark>Get the next step.</mark></h1>
-          <p class="lead">Add a bill, form or official letter. You'll get what it means, when it's due and what to do, in plain words.</p>
+          <p class="lead">Add a bill and see what you owe, when it's due and what to do next, in plain words. It reads other official letters too.</p>
           <p id="offline" class="notice" hidden></p>
 
           <form id="form">
             <div id="drop" class="drop">
+              <h2>Your bill or letter</h2>
               <div class="pick">
                 <span class="on-phone"><input id="camera" class="sr" type="file" accept="image/*" capture="environment"><label for="camera" class="button">Take a photo</label></span>
                 <span class="on-phone"><input id="photos" class="sr" type="file" accept="image/*" multiple><label for="photos" class="button">Choose from your photos</label></span>
@@ -65,7 +66,7 @@
               <textarea id="text" rows="7" maxlength="30000"></textarea>
             </details>
             <div class="row end">
-              <button id="submit" type="submit" class="button">Read my letter</button>
+              <button id="submit" type="submit" class="button">Read my bill or letter</button>
               <button id="cancel" type="button" class="button quiet" hidden>Cancel</button>
             </div>
             <div id="working" class="working" hidden></div>
@@ -75,20 +76,21 @@
         </section>
 
         <section class="try" aria-labelledby="tryHead">
-          <h2 id="tryHead">No letter handy? Open one of ours</h2>
-          <button type="button" class="envelope" data-example="bill"><strong>An unpaid water bill</strong><span>Find the help hidden in the small print</span></button>
-          <button type="button" class="envelope" data-example="school"><strong>A school trip</strong><span>A form, a fee and three dates</span></button>
-          <button type="button" class="envelope" data-example="scam"><strong>A parcel notice</strong><span>Something isn't right with this one</span></button>
-          <button type="button" class="envelope" data-example="clinic"><strong>A hospital appointment</strong><span>What to bring and how to change it</span></button>
-          <button type="button" class="envelope" data-example="rent"><strong>A rent increase</strong><span>How much, from when, and how to reply</span></button>
-          <button type="button" class="envelope" data-example="parking"><strong>A parking fine</strong><span>Pay less if you pay early, or challenge it</span></button>
+          <h2 id="tryHead">Practice bills and letters</h2>
+          <p class="small">These are made up, so you can see how Unletter works. None of them are yours, and there's nothing to pay.</p>
+          <button type="button" class="envelope" data-example="bill"><em class="tag">Practice</em><strong>An unpaid water bill</strong><span>Find the help hidden in the small print</span></button>
+          <button type="button" class="envelope" data-example="parking"><em class="tag">Practice</em><strong>A parking fine</strong><span>Pay less if you pay early, or challenge it</span></button>
+          <button type="button" class="envelope" data-example="rent"><em class="tag">Practice</em><strong>A rent increase</strong><span>How much, from when, and how to reply</span></button>
+          <button type="button" class="envelope" data-example="school"><em class="tag">Practice</em><strong>A school trip</strong><span>A form, a fee and three dates</span></button>
+          <button type="button" class="envelope" data-example="clinic"><em class="tag">Practice</em><strong>A hospital appointment</strong><span>What to bring and how to change it</span></button>
+          <button type="button" class="envelope" data-example="scam"><em class="tag">Practice</em><strong>A parcel notice</strong><span>Something isn't right with this one</span></button>
           <p class="small">New here? <a href="/guide.html">Practise with a pretend letter first</a>.</p>
         </section>
       </div>
 
       <section class="about" aria-labelledby="aboutHead">
         <h2 id="aboutHead">What Unletter is for</h2>
-        <p class="lead">Important letters are often hard to read, and missing one line can cost you money or a deadline. Unletter helps you spot that line and know what to do next.</p>
+        <p class="lead">Bills are often hard to read, and missing one line can cost you money or a deadline. Unletter helps you spot that line and know what to do next.</p>
         <div class="uses">
           <div>
             <h3>Use it for</h3>
@@ -131,7 +133,7 @@
     </div>
 
     <div id="result" hidden>
-      <p id="exampleNote" class="notice" hidden>This is an invented letter with a plan written in advance. No AI was used for it.</p>
+      <div id="exampleNote" class="notice practising" hidden><p>Practice only. This letter is made up, so there's nothing for you to pay or do.</p><button id="ownBill" type="button" class="button">Read my own bill</button></div>
       <div class="columns">
         <aside aria-labelledby="letterHead">
           <h2 id="letterHead">The letter</h2>

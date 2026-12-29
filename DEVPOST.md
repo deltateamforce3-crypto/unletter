@@ -8,14 +8,14 @@ We wanted to go from **"what does this mean?"** to **"what do I do next?"**
 
 ## What it does
 
-Add photos, a PDF or pasted text. Unletter helps you:
+Unletter makes bills easier to read, and works for other official letters too. Add photos, files or pasted text, and it helps you:
 
 - **Understand it.** A plain-language summary in one of 15 languages, what happens if you do nothing, and official words explained. You can ask questions or have it read aloud.
 - **Trust it.** Every date and amount comes with the exact words from the letter. Anything Unletter had to work out or couldn't match is flagged.
 - **Act on it.** A checklist you can take one step at a time, with draft replies, phone scripts and calendar reminders.
 - **Stay safe.** It points out signs of a scam and won't help you reply to one. You can black out private details in a photo before sending it.
 
-**My letters** keeps your saved letters and their next dates on your own device, even offline. A **tutorial** lets you practise on a pretend letter and take a short scam quiz.
+**My letters** keeps your saved letters and their next dates on your own device, even offline. Six made-up **practice** bills and letters, and a short tutorial, let you try it without using your own mail.
 
 ## How we built it
 
@@ -47,5 +47,5 @@ where \\(\subseteq\\) means "appears inside". If the check fails, the app tells 
 ## What's next
 
 - Test with people who struggle with paperwork, and measure accuracy on real letters
-- Have native speakers check our translations, and translate the tutorial
+- Have native speakers check our translations
 - Suggest trusted local advice services

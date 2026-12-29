@@ -7,7 +7,7 @@ Mais espaço entre linhas e palavras
 Idioma
 Fotografe a carta.
 Saiba o que fazer.
-Adicione uma conta, um formulário ou uma carta oficial. Você saberá o que significa, até quando e o que fazer, em palavras simples.
+Adicione uma fatura e veja o que você deve, quando vence e o que fazer a seguir, em palavras simples. Ela também lê outras cartas oficiais.
 Tirar uma foto
 Escolher das suas fotos
 Usar a câmera
@@ -16,11 +16,11 @@ Escolher uma pasta
 ou solte-os aqui
 Digitar ou colar texto
 Texto da carta
-Ler minha carta
+Ler minha fatura ou carta
 Cancelar
 Sua carta é enviada ao Google Gemini para ser lida. O Unletter não a guarda.
 Como protegemos sua privacidade
-Sem uma carta à mão? Abra uma das nossas
+Contas e cartas para praticar
 Uma conta de água em atraso
 Encontre a ajuda escondida nas letras miúdas
 Um passeio da escola
@@ -30,7 +30,7 @@ Há algo errado nesta carta
 Primeira vez aqui?
 Pratique antes com uma carta inventada
 Para que serve o Unletter
-Cartas importantes costumam ser difíceis de ler, e perder uma linha pode custar dinheiro ou um prazo. O Unletter ajuda você a ver essa linha e a saber o que fazer depois.
+As faturas costumam ser difíceis de ler, e perder uma linha pode custar dinheiro ou um prazo. O Unletter ajuda você a encontrar essa linha e saber o que fazer a seguir.
 Use para
 Contas, avisos de atraso e cartas de dívida
 Cartas da escola, da moradia ou do governo
@@ -49,7 +49,7 @@ As cartas salvas aparecem aqui com as próximas datas. Elas ficam neste aparelho
 Próximas datas
 Salva
 Apagar todas as cartas salvas
-Esta carta é inventada e o plano foi escrito antes. Nenhuma IA foi usada.
+Apenas para prática. Esta carta é fictícia, portanto não há nada para você pagar ou fazer.
 A carta
 Voltar ao plano
 Isto pode ser um golpe
@@ -77,7 +77,7 @@ Arraste sobre o que não quiser enviar, como um número de conta.
 Pronto
 Desfazer o último
 Escolher desta pasta
-Marque até {n}. Nada é enviado até você escolher “Ler minha carta”.
+Marque até {n}. Nada é enviado até você escolher “Ler minha fatura ou carta”.
 Adicionar à minha carta
 Não foi possível acessar o Unletter. Verifique sua conexão e tente de novo.
 Algo deu errado. Tente de novo.
@@ -110,7 +110,7 @@ Marcar como não feito
 Feito, próximo passo
 Pular por enquanto
 De {name}
-Explicar esta carta em {language}
+Mostrar esta carta em {language}
 Escrevendo…
 Procurando na sua carta…
 Plano copiado. Cole em uma mensagem ou e-mail.
@@ -128,13 +128,13 @@ Parado.
 Salve esta carta para guardar suas anotações.
 Copiado
 Selecione o texto para copiar
-A leitura das suas cartas está desligada no momento. Os exemplos ainda funcionam.
-Parece que você está sem internet. Cartas salvas e exemplos ainda abrem. Recarregue quando estiver conectado para ler uma nova.
+A leitura de suas próprias cartas está desativada no momento. As cartas de prática ainda funcionam.
+Você parece estar offline. Cartas salvas e cartas de prática ainda abrem. Recarregue quando estiver conectado para ler uma nova.
 A carta dá um prazo: {limit}
 confira esta data
 Feito com o Unletter. Compare com a carta original.
 Da carta: {quote}
-Por enquanto esta página só está em inglês.
+Treino
 O Unletter esgotou por ora sua cota da IA do Google. Espere um minuto e tente de novo.
 O serviço de leitura está ocupado. Tente de novo em um minuto.
 O serviço de leitura deu um erro. Tente de novo em breve.
@@ -158,3 +158,215 @@ Um aumento do aluguel
 Quanto, a partir de quando e como responder
 Uma multa de estacionamento
 Pague menos se pagar cedo, ou conteste
+Sua fatura ou carta
+Estas são fictícias, para que você possa ver como o Unletter funciona. Nenhuma delas é sua, e não há nada para pagar.
+Ler minha própria fatura
+Mudando esta carta para {language}. Você pode continuar lendo.
+Cada fatura responde a quatro perguntas
+Pratique encontrá-las abaixo, depois deixe o Unletter fazer isso por você.
+Pratique com uma fatura de mentira
+Tire uma foto que funcione
+Entenda seus resultados
+Identifique um golpe
+Mantenha seus dados privados
+Perguntas comuns
+Hillside Energy, Customer Accounts
+Prezado Cliente,
+Nossos registros mostram que seu saldo de $62.40 permanece em aberto.
+Por favor, pague em ou antes de 30 de junho.
+Se o pagamento não for recebido até esta data, uma taxa de atraso de $10 será adicionada à sua conta.
+Se você tiver dificuldade para pagar, entre em contato conosco para combinar pagamentos menores.
+Voltar
+Se você puder ler cada palavra na foto, o Unletter geralmente também consegue.
+Faça: coloque-a plana e preencha o enquadramento
+Inclua todos os quatro cantos.
+Evite: sombras na página
+Fique de frente para uma janela ou acenda uma luz ao seu lado.
+Evite: inclinada ou cortada
+Segure o telefone diretamente acima da carta.
+Para uma carta com mais de uma página, adicione cada página em ordem, até seis. Não se esqueça do verso.
+Sua lista de verificação, em ordem. Se parecer demais, escolha “Um passo de cada vez”.
+As palavras entre aspas
+Elas vêm da sua carta. Escolha “Mostrar na carta” para ver onde.
+“O Unletter calculou esta data pelo texto”
+A carta não imprimiu uma data clara. Pode ter dito “dentro de 14 dias” ou usado uma data como 03/04 que pode ser lida de duas maneiras. Verifique com o remetente.
+“Estas palavras não foram encontradas na carta”
+O Unletter não pôde corresponder isso à sua carta. Não dependa disso até verificar.
+Palavras oficiais da sua carta, em linguagem cotidiana.
+Coisas que estão faltando ou são difíceis de ler. Estas são boas perguntas para fazer ao remetente.
+Quais destes são sinais de alerta?
+Se você não tiver certeza, não use o número de telefone ou link na carta. Encontre os detalhes da organização você mesmo, em uma fatura antiga ou no site oficial dela, e pergunte.
+Veja como o Unletter lida com uma carta de golpe
+Sua carta é enviada para o Google Gemini, que a lê. As regras do próprio Google se aplicam ao que ele recebe.
+O Unletter não mantém uma cópia da sua carta.
+A carta que você abriu é lembrada nessa aba do navegador até você voltar ao início ou fechar a aba.
+As cartas que você salva ficam neste navegador. Qualquer pessoa que usar este dispositivo pode abri-las, então não salve em um computador Compartilhado.
+Para ocultar algo em uma foto, escolha “Cobrir dados” e arraste sobre ele antes de enviar. Você também pode cobri-lo no papel antes de tirar a foto.
+Pode estar errado?
+Sim. A IA pode ler cartas incorretamente. É por isso que datas e valores vêm com as palavras atrás deles. Sempre verifique-os em relação ao original.
+Minha carta não está em inglês. Isso importa?
+Não. Adicione-a como está e escolha seu idioma na parte superior da página. Tudo muda para ele imediatamente.
+Posso ajudar outra pessoa com a carta dela?
+Sim. Abra a carta dela com ela, depois use Compartilhar para enviar o plano ou imprimi-lo. Cartas salvas mantêm o texto e o plano, mas não as fotos.
+Como faço para colocá-la na tela inicial do meu telefone?
+No iPhone, abra o Unletter no Safari, toque no botão de compartilhamento e depois em “Adicionar à Tela de Início”. No Android, abra o menu do navegador e procure por “Instalar aplicativo” ou “Adicionar à Tela de Início”.
+Funciona sem internet?
+Cartas que você salvou ainda abrem. Ler uma carta nova precisa de conexão.
+Isto é conselho jurídico ou médico?
+Não. Ele ajuda você a entender uma carta. Para papéis de tribunal, dívida, saúde ou imigração, fale com um consultor qualificado. Muitos lugares têm gratuitos.
+De quem é?
+Olhe no topo e na assinatura. Esta é de uma empresa de energia. Você os conhece? Se não, tome cuidado extra.
+O que eles querem?
+Encontre a frase que afeta você. Aqui, você ainda deve $62.40.
+Para quando?
+Procure uma data, ou palavras como “dentro de” e “o mais tardar”. Aqui é 30 de junho. Coloque no seu calendário.
+E se você não fizer nada?
+Procure por “se”, “falta de” ou “vai ser”. Aqui, eles vão adicionar uma taxa de atraso de $10.
+Agora você conhece as quatro perguntas
+Você viu a última linha? Você pode pedir para pagar em valores menores. A ajuda costuma ficar escondida no final, e o Unletter também a procura.
+“Pague com vales-presente e nos leia os números.”
+Empresas reais e governos não pedem vales-presente.
+“Se você não pode pagar integralmente, entre em contato conosco para combinar um plano de pagamento.”
+Oferecer ajuda é comum em cartas reais. Ainda assim, verifique quem a enviou.
+“Não diga ao seu banco sobre este pagamento.”
+Qualquer pessoa que peça para você manter um pagamento em segredo está tentando impedi-lo de obter ajuda.
+“Nossos dados bancários mudaram. Pague nesta nova conta.”
+Este é um truque comum. Ligue para a empresa em um número que você já tem antes de pagar.
+“Por favor, cite seu número de referência quando entrar em contato conosco.”
+Um número de referência os ajuda a encontrar sua conta.
+Pergunta {n} de {total}
+Concluído
+Recomeçar
+Concluir
+Próxima pergunta
+Está certo.
+Não exatamente, este é um sinal de alerta.
+Não exatamente, este é normal.
+Sinal de alerta
+Normal
+Você tem uma conta de água não paga, e você pode pedir ajuda para pagar
+A companhia de água diz que você deve £186.40. Você pode pagar tudo, pedir para pagar em valores menores ou solicitar uma tarifa mais barata.
+Alguém pode visitar sua casa e adicionar uma taxa de £25.
+Pague o valor total, se puder
+Solicite um plano de pagamento ou a tarifa mais barata
+Alguém pode visitar se você não pagou ou não entrou em contato
+A conta não paga
+Possível taxa extra se eles tiverem que visitar
+Verifique se você deve isso
+Compare o valor com sua última conta e quaisquer pagamentos que você fez.
+Decida se você pode pagar tudo
+Se puder, pague usando os dados de uma conta anterior ou do site oficial da empresa.
+Se não puder, peça um plano de pagamento
+Isso permite que você pague em valores menores. Entre em contato com eles antes do prazo.
+Reúna comprovante de sua renda
+Por exemplo, holerites ou cartas de benefícios. Você precisa destes para a tarifa mais barata.
+Anote com quem você falou e quando
+Você pode usar a caixa de notas nesta página.
+Ainda não pago.
+Dinheiro que você deve.
+Uma tarifa mais barata para pessoas de baixa renda.
+Alguém da empresa que visita residências.
+A carta não fornece número de telefone ou endereço. Olhe em uma conta anterior.
+Não diz quem pode obter a tarifa mais barata.
+A turma do seu filho vai ao Museu da Ciência
+A escola precisa de um formulário assinado e $18.50 de você antes da viagem. Se o custo for um problema, você pode pedir ajuda à secretaria.
+Seu filho não poderá ir na viagem.
+Peça à secretaria se precisar de ajuda com o custo
+Devolva o formulário assinado e o dinheiro
+O dia da viagem
+Custo para uma criança, incluindo viagem e entrada
+Encontre o formulário de consentimento que veio com a carta
+Se estiver faltando, peça outro à secretaria da escola.
+Se o custo for um problema, entre em contato com a secretaria
+A carta diz que eles mantêm isso em sigilo.
+Assine o formulário
+Verifique se o nome e a classe da criança estão preenchidos.
+Envie o formulário e $18.50 para a secretaria da escola
+Peça um recibo se pagar em dinheiro.
+No dia, leve lanche e um casaco impermeável
+Um papel que você assina para dizer que seu filho pode ir.
+Assinado corretamente por você.
+Eles não contarão a outras pessoas.
+Não diz como pagar, como dinheiro ou cartão.
+Este aviso de encomenda mostra sinais de golpe
+Diz que há uma encomenda esperando e pede para você pagar uma taxa de $45 com cartões-presente. Empresas de entrega reais não aceitam cartões-presente como pagamento.
+Diz que a encomenda será destruída e você será processado. Ameaças como esta são usadas para apressar você.
+A data que eles usam para pressionar você. Você não precisa pagar até lá.
+A taxa que eles querem. Não pague.
+Não pague, ligue ou compartilhe números de cartão
+Pagamentos com cartão-presente são muito difíceis de recuperar.
+Esperando uma encomenda? Verifique você mesmo
+Use o site ou aplicativo próprio da loja ou empresa de entrega, não os detalhes desta carta.
+Conte a alguém em quem você confia
+Conversar sobre isso torna mais fácil identificar truques.
+Denuncie
+Seu serviço postal ou órgão de defesa do consumidor pode dizer como.
+Já pagou? Entre em contato com seu banco e a empresa do cartão-presente agora
+Agir rapidamente dá a você a melhor chance de interromper o pagamento.
+Ser levado a tribunal.
+Pede para você pagar com cartões-presente.
+Diz para você manter isso em segredo do seu banco.
+Ameaça você e dá muito pouco tempo.
+Não usa seu nome nem fornece um número de rastreamento.
+Quem enviou. A carta não tem endereço, site ou número de empresa.
+Você tem uma consulta hospitalar para os olhos
+O hospital quer ver você para um exame de vista. Diga a eles se não puder vir, e não dirija para casa depois.
+Se você faltar sem avisar, eles podem encerrar seu encaminhamento e mandá-lo de volta ao seu médico.
+Peça um intérprete, se precisar de um
+Diga a eles se não puder vir
+Sua consulta, às 10:20 am. Chegue até as 10:05
+Verifique se você pode ir nesse dia
+Caso contrário, avise a clínica com antecedência para que eles possam oferecer outro horário.
+Peça um intérprete se isso ajudar
+A carta diz que você pode pedir um.
+Planeje como voltar para casa
+Os colírios podem embaçar sua visão, então não dirija nesse dia.
+Faça uma lista de seus remédios
+Leve-a com você, junto com quaisquer óculos que você use.
+Seu médico pediu ao hospital para ver você.
+Dado a outra pessoa.
+A clínica para de cuidar de você.
+Colírios que aumentam suas pupilas, para que o fundo do olho possa ser examinado.
+A carta não fornece número de telefone. Procure no site oficial do hospital.
+Seu aluguel vai subir
+O agente do seu senhorio quer aumentar o seu aluguel de $1,150 para $1,240 por mês. Você pode responder antes de começar.
+A carta diz que se você não responder, eles considerarão como um sim.
+Responda por escrito se não concordar ou tiver dúvidas
+O novo aluguel começa
+Novo aluguel a cada mês
+Aluguel que você paga agora
+Encontre o seu contrato de aluguel
+Veja o que ele diz sobre quando e como o aluguel pode subir.
+Pergunte a um orientador gratuito de habitação sobre as regras onde você mora
+Muitos lugares limitam o quanto o aluguel pode subir e quanto aviso prévio você deve receber.
+Decida o que você quer dizer
+Você pode aceitar, pedir um aumento menor ou pedir que expliquem.
+Responda por escrito antes do prazo
+Guarde uma cópia e anote a data em que enviou.
+Começando em.
+Diga a eles o que você acha.
+Tratado como se você tivesse dito sim.
+Não dá um motivo para o aumento.
+Não diz para onde enviar sua resposta.
+Você tem uma multa de estacionamento, e pagar antecipadamente reduz pela metade
+A cidade diz que seu carro ficou tempo demais em uma vaga. Você pode pagar um valor menor antecipadamente ou contestar se achar que está errado.
+A multa sobe para $90 e pode ser enviada para uma agência de cobrança.
+Pague o valor menor
+Ou envie seu recurso
+Último dia para pagar a multa integral
+Se você pagar antecipadamente
+A multa integral
+Se você pagar com atraso
+Verifique os detalhes
+Era o seu carro e você estava lá nessa data?
+Escolha: pagar ou recorrer
+O preço menor é mantido enquanto analisam seu recurso.
+Se você pagar, use o site oficial da cidade
+Multas de estacionamento falsas são comuns, por isso não use links enviados por mensagem de texto.
+Se você recorrer, reúna provas
+Por exemplo, seu tíquete de estacionamento, fotos ou um recibo.
+A pessoa em cujo nome o carro está registrado.
+Pagar isto encerra o assunto.
+Uma taxa extra.
+Diga que você acha que está errado.
+Não diz em qual rua ou a que horas.

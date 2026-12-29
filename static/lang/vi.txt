@@ -7,7 +7,7 @@ Tăng khoảng cách giữa các dòng và từ
 Ngôn ngữ
 Chụp lá thư.
 Biết việc cần làm.
-Thêm hóa đơn, biểu mẫu hoặc thư chính thức. Bạn sẽ biết thư nói gì, hạn khi nào và cần làm gì, bằng lời dễ hiểu.
+Thêm hóa đơn và xem số tiền bạn nợ, hạn chót và việc cần làm tiếp theo, bằng ngôn ngữ thông thường. Ứng dụng này cũng đọc các thư chính thức khác.
 Chụp ảnh
 Chọn từ ảnh của bạn
 Dùng máy ảnh
@@ -16,11 +16,11 @@ Chọn thư mục
 hoặc thả vào đây
 Nhập hoặc dán văn bản
 Nội dung thư
-Đọc thư của tôi
+Đọc hóa đơn hoặc thư của tôi
 Hủy
 Thư của bạn được gửi đến Google Gemini để đọc. Unletter không lưu thư.
 Cách chúng tôi bảo vệ sự riêng tư của bạn
-Không có thư sẵn? Mở một lá thư mẫu
+Hóa đơn và thư để luyện tập
 Hóa đơn nước chưa trả
 Tìm sự hỗ trợ ẩn trong phần chữ nhỏ
 Chuyến đi của trường
@@ -30,7 +30,7 @@ Lá thư này có gì đó không ổn
 Lần đầu đến đây?
 Hãy luyện tập với một lá thư giả định trước
 Unletter dùng để làm gì
-Thư quan trọng thường khó đọc, và bỏ sót một dòng có thể khiến bạn mất tiền hoặc lỡ hạn. Unletter giúp bạn thấy dòng đó và biết việc cần làm tiếp theo.
+Hóa đơn thường khó đọc, và bỏ sót một dòng có thể khiến bạn mất tiền hoặc lỡ hạn chót. Unletter giúp bạn phát hiện dòng đó và biết phải làm gì tiếp theo.
 Dùng cho
 Hóa đơn, thông báo trễ hạn và thư đòi nợ
 Thư từ trường học, nhà ở hoặc cơ quan nhà nước
@@ -49,7 +49,7 @@ Thư bạn lưu sẽ hiện ở đây cùng các ngày sắp tới. Chúng chỉ
 Sắp tới
 Đã lưu
 Xóa tất cả thư đã lưu
-Đây là lá thư giả định, kế hoạch được viết sẵn. Không dùng AI.
+Chỉ để luyện tập. Lá thư này là giả, vì vậy bạn không có gì phải thanh toán hay làm.
 Lá thư
 Quay lại kế hoạch
 Đây có thể là lừa đảo
@@ -77,7 +77,7 @@ Kéo qua phần bạn không muốn gửi, chẳng hạn số tài khoản.
 Xong
 Hoàn tác lần cuối
 Chọn từ thư mục này
-Đánh dấu tối đa {n} mục. Không có gì được gửi cho đến khi bạn chọn “Đọc thư của tôi”.
+Đánh dấu tối đa {n} mục. Không có gì được gửi cho đến khi bạn chọn “Đọc hóa đơn hoặc thư của tôi”.
 Thêm vào thư của tôi
 Không kết nối được với Unletter. Kiểm tra mạng và thử lại.
 Đã xảy ra lỗi. Hãy thử lại.
@@ -110,7 +110,7 @@ Bước {n}/{total}
 Xong, bước tiếp theo
 Bỏ qua lúc này
 Từ {name}
-Giải thích lá thư này bằng {language}
+Hiển thị lá thư này bằng {language}
 Đang viết…
 Đang tìm trong thư của bạn…
 Đã sao chép kế hoạch. Hãy dán vào tin nhắn hoặc email.
@@ -128,13 +128,13 @@ Chạm lần nữa để xóa tất cả
 Lưu lá thư này để giữ ghi chú.
 Đã sao chép
 Chọn văn bản để sao chép
-Hiện chưa thể đọc thư của riêng bạn. Các thư mẫu vẫn dùng được.
-Có vẻ bạn đang ngoại tuyến. Thư đã lưu và thư mẫu vẫn mở được. Tải lại khi có mạng để đọc thư mới.
+Chức năng đọc thư của riêng bạn hiện đang tắt. Các thư luyện tập vẫn hoạt động.
+Có vẻ như bạn đang ngoại tuyến. Các thư đã lưu và thư luyện tập vẫn mở. Tải lại khi bạn đã kết nối để đọc thư mới.
 Lá thư đưa ra thời hạn: {limit}
 hãy kiểm tra ngày này
 Tạo bằng Unletter. Hãy đối chiếu với thư gốc.
 Trích từ thư: {quote}
-Trang này hiện chỉ có tiếng Anh.
+Luyện tập
 Unletter tạm hết hạn mức AI của Google. Đợi một phút rồi thử lại.
 Dịch vụ đọc đang bận. Hãy thử lại sau một phút.
 Dịch vụ đọc báo lỗi. Hãy thử lại sau ít phút.
@@ -158,3 +158,215 @@ Tăng tiền thuê nhà
 Bao nhiêu, từ khi nào và cách trả lời
 Phạt đỗ xe
 Trả sớm thì ít hơn, hoặc khiếu nại
+Hóa đơn hoặc thư của bạn
+Những nội dung này là giả, để bạn có thể xem Unletter hoạt động như thế nào. Không có nội dung nào là của bạn và không có gì phải thanh toán.
+Đọc hóa đơn của riêng tôi
+Đang đổi thư này sang {language}. Bạn có thể tiếp tục đọc.
+Mỗi hóa đơn trả lời bốn câu hỏi
+Luyện tập tìm chúng bên dưới, sau đó để Unletter làm việc đó thay bạn.
+Luyện tập với hóa đơn giả
+Chụp một bức ảnh rõ nét
+Hiểu kết quả của bạn
+Phát hiện lừa đảo
+Giữ bí mật thông tin chi tiết của bạn
+Các câu hỏi thường gặp
+Hillside Energy, Tài khoản Khách hàng
+Kính gửi Khách hàng,
+Hồ sơ của chúng tôi cho thấy số dư $62.40 của bạn vẫn chưa được thanh toán.
+Vui lòng thanh toán vào hoặc trước ngày 30 June.
+Nếu không nhận được thanh toán trước ngày này, phí trễ hạn $10 sẽ được cộng vào tài khoản của bạn.
+Nếu bạn gặp khó khăn trong việc thanh toán, vui lòng liên hệ với chúng tôi để sắp xếp thanh toán theo các khoản nhỏ hơn.
+Quay lại
+Nếu bạn có thể đọc mọi từ trong ảnh, Unletter thường cũng có thể.
+Nên: đặt phẳng và lấp đầy khung hình
+Bao gồm cả bốn góc.
+Tránh: bóng râm trên trang giấy
+Quay mặt về phía cửa sổ, hoặc bật đèn bên cạnh bạn.
+Tránh: bị nghiêng hoặc bị cắt xén
+Giữ điện thoại ngay phía trên bức thư.
+Đối với thư có nhiều hơn một trang, hãy thêm từng trang theo thứ tự, tối đa sáu trang. Đừng quên mặt sau.
+Danh sách kiểm tra của bạn, theo thứ tự. Nếu bạn thấy quá nhiều, hãy chọn “Từng bước một”.
+Các từ trong ngoặc kép
+Những từ này đến từ lá thư của bạn. Chọn “Hiện trong thư” để xem ở đâu.
+“Unletter tính ra ngày này từ nội dung thư”
+Lá thư không in ngày rõ ràng. Lá thư có thể ghi “trong vòng 14 ngày”, hoặc dùng ngày như 03/04 có thể đọc theo hai cách. Hãy kiểm tra lại với người gửi.
+“Không tìm thấy những từ này trong thư”
+Unletter không thể khớp nội dung này với lá thư của bạn. Đừng dựa vào đó cho đến khi bạn đã kiểm tra.
+Từ ngữ chính thức từ lá thư của bạn, bằng ngôn ngữ hàng ngày.
+Những điều bị thiếu hoặc khó đọc. Đây là những câu hỏi hay để hỏi người gửi.
+Dấu hiệu cảnh báo nào trong số này?
+Nếu bạn không chắc chắn, đừng sử dụng số điện thoại hoặc liên kết trong thư. Tự tìm chi tiết của tổ chức trên hóa đơn cũ hoặc trang web chính thức của tổ chức đó và hỏi.
+Xem cách Unletter xử lý một lá thư lừa đảo
+Thư của bạn được gửi đến Google Gemini để đọc. Các quy định của Google áp dụng cho nội dung nhận được.
+Unletter không giữ bản sao thư của bạn.
+Lá thư bạn đang mở được ghi nhớ trong tab trình duyệt đó cho đến khi bạn quay lại phần đầu hoặc đóng tab.
+Thư bạn lưu sẽ nằm trong trình duyệt này. Bất kỳ ai sử dụng thiết bị này đều có thể mở thư, vì vậy đừng lưu trên máy tính dùng chung.
+Để ẩn nội dung trong ảnh, hãy chọn “Che thông tin” và kéo qua nội dung đó trước khi gửi. Bạn cũng có thể che nội dung đó trên giấy trước khi chụp ảnh.
+Nó có thể sai không?
+Có. AI có thể đọc nhầm thư. Đó là lý do tại sao ngày tháng và số tiền đi kèm với các từ phía sau. Luôn kiểm tra lại các thông tin đó với bản gốc.
+Thư của tôi không bằng tiếng Anh. Điều đó có quan trọng không?
+Không. Thêm nguyên trạng và chọn ngôn ngữ của bạn ở đầu trang. Mọi thứ sẽ chuyển sang ngôn ngữ đó ngay lập tức.
+Tôi có thể giúp người khác xem thư của họ không?
+Có. Mở thư của họ cùng họ, sau đó sử dụng Chia sẻ để gửi cho họ kế hoạch hoặc in ra. Các thư được lưu giữ văn bản và kế hoạch, nhưng không giữ ảnh.
+Làm cách nào để đưa ứng dụng lên màn hình chính của điện thoại?
+Trên iPhone, hãy mở Unletter trong Safari, nhấn nút chia sẻ, sau đó chọn “Thêm vào màn hình chính”. Trên Android, hãy mở menu trình duyệt và tìm “Cài đặt ứng dụng” hoặc “Thêm vào màn hình chính”.
+Ứng dụng có hoạt động nếu không có internet không?
+Các lá thư bạn đã lưu vẫn mở được. Đọc thư mới cần có kết nối mạng.
+Đây có phải là tư vấn pháp lý hoặc y tế không?
+Không. Nó giúp bạn hiểu một lá thư. Đối với giấy tờ tòa án, nợ nần, sức khỏe hoặc nhập cư, hãy nói chuyện với một cố vấn có chuyên môn. Nhiều nơi cung cấp dịch vụ này miễn phí.
+Thư từ ai gửi?
+Hãy nhìn vào phần đầu và chữ ký. Lá thư này từ một công ty năng lượng. Bạn có biết họ không? Nếu không, hãy cẩn thận hơn.
+Họ muốn gì?
+Tìm câu liên quan đến bạn. Ở đây, bạn vẫn còn nợ $62.40.
+Đến khi nào?
+Tìm ngày tháng, hoặc các từ như “trong vòng” và “không muộn hơn”. Ở đây là ngày 30 tháng 6. Hãy ghi chú vào lịch của bạn.
+Nếu không làm gì thì sao?
+Tìm các từ “nếu”, “không” hoặc “sẽ”. Ở đây, họ sẽ cộng thêm khoản phí trả chậm $10.
+Bây giờ bạn đã biết bốn câu hỏi
+Bạn có để ý dòng cuối không? Bạn có thể yêu cầu trả góp. Sự trợ giúp thường nằm ở cuối, và Unletter cũng tìm thấy nó.
+“Thanh toán bằng thẻ quà tặng và đọc cho chúng tôi các con số.”
+Các công ty và chính phủ thực sự không yêu cầu thẻ quà tặng.
+“Nếu bạn không thể thanh toán toàn bộ, hãy liên hệ với chúng tôi để thỏa thuận kế hoạch trả nợ.”
+Cung cấp sự trợ giúp là điều phổ biến trong các lá thư thực tế. Vẫn nên kiểm tra xem ai đã gửi nó.
+“Đừng nói với ngân hàng của bạn về khoản thanh toán này.”
+Bất cứ ai yêu cầu bạn giữ bí mật khoản thanh toán đều đang cố ngăn cản bạn nhận trợ giúp.
+“Chi tiết ngân hàng của chúng tôi đã thay đổi. Hãy thanh toán vào tài khoản mới này.”
+Đây là một thủ đoạn phổ biến. Hãy gọi cho công ty theo số bạn đã có trước khi thanh toán.
+“Vui lòng trích dẫn số tham chiếu của bạn khi liên hệ với chúng tôi.”
+Số tham chiếu giúp họ tìm ra tài khoản của bạn.
+Câu hỏi {n} trên {total}
+Đã xong
+Bắt đầu lại
+Hoàn thành
+Câu hỏi tiếp theo
+Đúng rồi.
+Không hẳn, đây là một dấu hiệu cảnh báo.
+Không hẳn, đây là điều bình thường.
+Dấu hiệu cảnh báo
+Bình thường
+Bạn có hóa đơn tiền nước chưa thanh toán, và bạn có thể yêu cầu giúp đỡ thanh toán
+Công ty cấp nước cho biết bạn nợ £186.40. Bạn có thể thanh toán tất cả, yêu cầu trả dần hoặc đăng ký mức giá rẻ hơn.
+Một người nào đó có thể đến thăm nhà bạn và tính thêm khoản phí £25.
+Thanh toán toàn bộ số tiền nếu bạn có thể
+Đăng ký kế hoạch trả nợ hoặc mức giá rẻ hơn
+Ai đó có thể đến nếu bạn chưa thanh toán hoặc chưa liên hệ
+Hóa đơn chưa thanh toán
+Phí bổ sung có thể xảy ra nếu họ phải đến thăm
+Kiểm tra xem bạn có nợ khoản này không
+So sánh số tiền với hóa đơn lần trước và bất kỳ khoản thanh toán nào bạn đã thực hiện.
+Quyết định xem bạn có thể thanh toán tất cả không
+Nếu có thể, hãy thanh toán bằng các chi tiết trên hóa đơn trước đó hoặc trang web chính thức của công ty.
+Nếu không thể, hãy yêu cầu kế hoạch trả nợ
+Điều này cho phép bạn thanh toán dần. Hãy liên hệ với họ trước thời hạn.
+Thu thập bằng chứng về thu nhập của bạn
+Ví dụ như phiếu lương hoặc thư hưởng trợ cấp. Bạn cần những thứ này để được hưởng mức giá rẻ hơn.
+Ghi lại người bạn đã nói chuyện cùng và khi nào
+Bạn có thể sử dụng hộp ghi chú trên trang này.
+Chưa thanh toán.
+Số tiền bạn nợ.
+Một mức giá rẻ hơn cho những người có thu nhập thấp.
+Người từ công ty đến thăm nhà.
+Lá thư không đưa ra số điện thoại hoặc địa chỉ nào. Hãy xem trên hóa đơn trước đó.
+Nó không nói ai có thể nhận được mức giá rẻ hơn.
+Lớp học của con bạn đang đi đến Bảo tàng Khoa học
+Nhà trường cần bạn nộp một mẫu đơn đã ký và $18.50 trước chuyến đi. Nếu chi phí là một vấn đề, bạn có thể yêu cầu văn phòng giúp đỡ.
+Con của bạn sẽ không thể tham gia chuyến đi.
+Hãy hỏi văn phòng nếu bạn cần giúp đỡ về chi phí
+Gửi lại mẫu đơn đã ký và tiền
+Ngày diễn ra chuyến đi
+Chi phí cho một trẻ, bao gồm đi lại và vé vào cửa
+Tìm mẫu đơn chấp thuận đi kèm với lá thư
+Nếu bị thiếu, hãy xin văn phòng nhà trường một bản khác.
+Nếu chi phí là một vấn đề, hãy liên hệ với văn phòng
+Lá thư cho biết họ giữ kín điều này.
+Ký vào mẫu đơn
+Kiểm tra xem tên và lớp của con bạn đã được điền chưa.
+Gửi mẫu đơn và $18.50 cho văn phòng nhà trường
+Yêu cầu biên lai nếu bạn trả bằng tiền mặt.
+Vào ngày đó, chuẩn bị bữa trưa và áo khoác chống nước
+Một giấy tờ bạn ký để cho phép con bạn đi.
+Được bạn ký đúng quy cách.
+Họ sẽ không nói cho người khác biết.
+Thư không nêu cách thanh toán, chẳng hạn như tiền mặt hay thẻ.
+Thông báo bưu phẩm này cho thấy dấu hiệu lừa đảo
+Thông báo này cho biết có bưu phẩm đang đợi và yêu cầu bạn trả phí $45 bằng thẻ quà tặng. Các công ty giao hàng thực tế không nhận thẻ quà tặng để thanh toán.
+Thông báo này cho biết bưu phẩm sẽ bị tiêu hủy và bạn sẽ bị truy tố. Những lời đe dọa như thế này được dùng để hối thúc bạn.
+Ngày họ dùng để gây áp lực cho bạn. Bạn không cần phải trả tiền trước ngày đó.
+Khoản phí họ muốn. Đừng trả.
+Đừng thanh toán, gọi điện hay chia sẻ bất kỳ số thẻ nào
+Thanh toán bằng thẻ quà tặng rất khó lấy lại tiền.
+Đang mong đợi bưu phẩm? Hãy tự kiểm tra
+Sử dụng trang web hoặc ứng dụng của cửa hàng hoặc công ty giao hàng, chứ không dùng thông tin chi tiết trong lá thư này.
+Nói cho người bạn tin tưởng biết
+Trao đổi về việc này giúp dễ nhận ra các chiêu trò hơn.
+Báo cáo việc này
+Dịch vụ bưu chính hoặc văn phòng bảo vệ người tiêu dùng của bạn có thể cho biết cách thực hiện.
+Đã thanh toán? Hãy liên hệ ngay với ngân hàng của bạn và công ty phát hành thẻ quà tặng
+Hành động nhanh chóng sẽ mang lại cho bạn cơ hội tốt nhất để chặn giao dịch thanh toán.
+Bị đưa ra tòa.
+Yêu cầu bạn thanh toán bằng thẻ quà tặng.
+Yêu cầu bạn giữ bí mật việc này với ngân hàng của bạn.
+Đe dọa bạn và cho bạn rất ít thời gian.
+Không dùng tên của bạn hoặc cung cấp số theo dõi bưu phẩm.
+Người gửi. Lá thư không có địa chỉ, trang web hoặc mã số công ty.
+Bạn có lịch hẹn khám mắt tại bệnh viện
+Bệnh viện muốn gặp bạn để kiểm tra mắt. Hãy báo cho họ biết nếu bạn không thể đến, và đừng lái xe về nhà sau đó.
+Nếu bạn bỏ lỡ mà không báo cho họ, họ có thể chấm dứt giấy chuyển tuyến của bạn và gửi bạn về bác sĩ của bạn.
+Yêu cầu thông dịch viên, nếu bạn cần
+Báo cho họ biết nếu bạn không thể đến
+Lịch hẹn của bạn vào lúc 10:20 sáng. Có mặt trước 10:05
+Kiểm tra xem bạn có thể đi vào ngày đó không
+Nếu không, hãy báo cho phòng khám sớm để họ có thể sắp xếp thời gian khác.
+Yêu cầu thông dịch viên nếu việc đó có ích
+Lá thư cho biết bạn có thể yêu cầu thông dịch viên.
+Lên kế hoạch cách về nhà
+Thuốc nhỏ mắt có thể làm mờ tầm nhìn của bạn, vì vậy đừng lái xe vào ngày hôm đó.
+Viết ra danh sách các loại thuốc của bạn
+Mang theo bên mình, cùng với bất kỳ loại kính nào bạn dùng.
+Bác sĩ của bạn đã yêu cầu bệnh viện tiếp nhận bạn.
+Được đưa cho người khác.
+Phòng khám ngừng chăm sóc cho bạn.
+Thuốc nhỏ mắt làm giãn đồng tử để có thể kiểm tra phần sau của mắt.
+Lá thư không cung cấp số điện thoại. Hãy tìm trên trang web chính thức của bệnh viện.
+Tiền thuê nhà của bạn sắp tăng
+Đại diện của chủ nhà muốn tăng tiền thuê nhà của bạn từ $1,150 lên $1,240 một tháng. Bạn có thể trả lời trước khi việc đó bắt đầu.
+Lá thư nói rằng nếu bạn không trả lời, họ sẽ coi đó là đồng ý.
+Trả lời bằng văn bản nếu bạn không đồng ý hoặc có thắc mắc
+Tiền thuê nhà mới bắt đầu
+Tiền thuê mới mỗi tháng
+Tiền thuê bạn trả hiện tại
+Tìm hợp đồng thuê nhà của bạn
+Xem hợp đồng nói gì về thời điểm và cách thức tăng tiền thuê nhà.
+Hỏi cố vấn nhà ở miễn phí về các quy định nơi bạn sống
+Nhiều nơi giới hạn mức tăng tiền thuê nhà và thời gian thông báo bạn phải nhận.
+Quyết định những gì bạn muốn nói
+Bạn có thể chấp nhận, yêu cầu tăng ít hơn hoặc yêu cầu họ giải thích.
+Trả lời bằng văn bản trước thời hạn
+Giữ một bản sao và ghi lại ngày bạn gửi.
+Bắt đầu vào.
+Nói cho họ biết suy nghĩ của bạn.
+Được coi như bạn đã nói đồng ý.
+Thư không đưa ra lý do tăng giá.
+Thư không nêu rõ nơi gửi câu trả lời của bạn.
+Bạn bị phạt đậu xe, và trả sớm sẽ được giảm một nửa
+Thành phố cho biết xe của bạn đậu quá lâu trong bãi đậu xe. Bạn có thể trả số tiền ít hơn nếu trả sớm, hoặc khiếu nại nếu bạn cho là sai.
+Tiền phạt tăng lên $90 và có thể được chuyển cho công ty thu hồi nợ.
+Trả số tiền thấp hơn
+Hoặc gửi kháng cáo của bạn
+Ngày cuối cùng để trả toàn bộ tiền phạt
+Nếu bạn trả sớm
+Toàn bộ tiền phạt
+Nếu bạn trả muộn
+Kiểm tra chi tiết
+Có phải xe của bạn không, và bạn có ở đó vào ngày hôm đó không?
+Chọn: trả tiền hoặc kháng cáo
+Giá thấp hơn được giữ nguyên trong khi họ xem xét kháng cáo của bạn.
+Nếu bạn thanh toán, hãy sử dụng trang web chính thức của thành phố
+Giấy phạt đậu xe giả rất phổ biến, vì vậy đừng sử dụng các liên kết được gửi bằng tin nhắn văn bản.
+Nếu bạn kháng cáo, hãy thu thập bằng chứng
+Ví dụ như vé đậu xe, hình ảnh hoặc biên nhận của bạn.
+Người đứng tên đăng ký xe.
+Thanh toán việc này là xong chuyện.
+Phụ phí.
+Nói rằng bạn cho là nó sai.
+Thư không nói rõ đường nào hoặc mấy giờ.

@@ -7,7 +7,7 @@ Mehr Abstand zwischen Zeilen und Wörtern
 Sprache
 Brief fotografieren.
 Wissen, was zu tun ist.
-Fügen Sie eine Rechnung, ein Formular oder einen amtlichen Brief hinzu. Sie erfahren in einfachen Worten, was er bedeutet, bis wann und was zu tun ist.
+Fügen Sie eine Rechnung hinzu und erfahren Sie in einfachen Worten, was Sie schulden, wann sie fällig ist und was als Nächstes zu tun ist. Die App liest auch andere offizielle Briefe.
 Foto aufnehmen
 Aus Ihren Fotos wählen
 Kamera benutzen
@@ -16,11 +16,11 @@ Ordner wählen
 oder hier ablegen
 Text schreiben oder einfügen
 Text des Briefs
-Meinen Brief lesen
+Meine Rechnung oder meinen Brief lesen
 Abbrechen
 Ihr Brief wird zum Lesen an Google Gemini gesendet. Unletter speichert ihn nicht.
 So schützen wir Ihre Daten
-Kein Brief zur Hand? Öffnen Sie einen von uns
+Rechnungen und Briefe zum Üben
 Eine unbezahlte Wasserrechnung
 Finden Sie die Hilfe im Kleingedruckten
 Ein Schulausflug
@@ -30,7 +30,7 @@ Mit diesem Brief stimmt etwas nicht
 Zum ersten Mal hier?
 Üben Sie zuerst mit einem erfundenen Brief
 Wofür Unletter da ist
-Wichtige Briefe sind oft schwer zu lesen, und eine übersehene Zeile kann Geld oder eine Frist kosten. Unletter hilft Ihnen, diese Zeile zu finden und zu wissen, was als Nächstes zu tun ist.
+Rechnungen sind oft schwer zu lesen, und das Übersehen einer Zeile kann Sie Geld oder eine Frist kosten. Unletter hilft Ihnen, diese Zeile zu finden und zu wissen, was als Nächstes zu tun ist.
 Nutzen Sie es für
 Rechnungen, Mahnungen und Schuldenbriefe
 Briefe von Schule, Vermietung oder Behörden
@@ -49,7 +49,7 @@ Gespeicherte Briefe erscheinen hier mit ihren nächsten Terminen. Sie bleiben au
 Demnächst
 Gespeichert
 Alle gespeicherten Briefe löschen
-Dieser Brief ist erfunden, der Plan wurde vorab geschrieben. Dafür wurde keine KI benutzt.
+Nur zum Üben. Dieser Brief ist frei erfunden, Sie müssen also nichts bezahlen oder tun.
 Der Brief
 Zurück zum Plan
 Das könnte Betrug sein
@@ -77,7 +77,7 @@ Ziehen Sie über alles, was Sie nicht senden möchten, zum Beispiel eine Kontonu
 Fertig
 Letztes rückgängig
 Aus diesem Ordner wählen
-Wählen Sie bis zu {n} aus. Nichts wird gesendet, bevor Sie „Meinen Brief lesen“ wählen.
+Wählen Sie bis zu {n} aus. Nichts wird gesendet, bevor Sie „Meine Rechnung oder meinen Brief lesen“ wählen.
 Zu meinem Brief hinzufügen
 Unletter ist nicht erreichbar. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.
 Etwas ist schiefgelaufen. Versuchen Sie es erneut.
@@ -110,7 +110,7 @@ Als nicht erledigt markieren
 Erledigt, nächster Schritt
 Vorerst überspringen
 Von {name}
-Diesen Brief erklären auf: {language}
+Diesen Brief auf {language} anzeigen
 Wird geschrieben…
 Suche in Ihrem Brief…
 Plan kopiert. Fügen Sie ihn in eine Nachricht oder E-Mail ein.
@@ -128,13 +128,13 @@ Angehalten.
 Speichern Sie diesen Brief, um Ihre Notizen zu behalten.
 Kopiert
 Text zum Kopieren markieren
-Eigene Briefe können gerade nicht gelesen werden. Die Beispielbriefe funktionieren weiter.
-Sie sind offenbar offline. Gespeicherte Briefe und Beispiele lassen sich öffnen. Laden Sie neu, sobald Sie verbunden sind, um einen neuen zu lesen.
+Das Lesen eigener Briefe ist im Moment deaktiviert. Die Übungsbriefe funktionieren weiterhin.
+Sie scheinen offline zu sein. Gespeicherte Briefe und Übungsbriefe lassen sich weiterhin öffnen. Laden Sie die Seite neu, wenn Sie verbunden sind, um einen neuen Brief zu lesen.
 Der Brief nennt eine Frist: {limit}
 Datum prüfen
 Erstellt mit Unletter. Vergleichen Sie es mit dem Originalbrief.
 Aus dem Brief: {quote}
-Diese Seite gibt es vorerst nur auf Englisch.
+Übung
 Unletter hat sein Google-KI-Kontingent vorerst aufgebraucht. Warten Sie eine Minute und versuchen Sie es erneut.
 Der Lesedienst ist ausgelastet. Versuchen Sie es in einer Minute erneut.
 Der Lesedienst hat einen Fehler gemeldet. Versuchen Sie es gleich noch einmal.
@@ -158,3 +158,215 @@ Eine Mieterhöhung
 Wie viel, ab wann und wie Sie antworten
 Ein Strafzettel fürs Parken
 Früh zahlen und sparen oder widersprechen
+Ihre Rechnung oder Ihr Brief
+Diese sind frei erfunden, damit Sie sehen können, wie Unletter funktioniert. Keiner davon gehört Ihnen, und es gibt nichts zu bezahlen.
+Meine eigene Rechnung lesen
+Dieser Brief wird in {language} übersetzt. Sie können weiterlesen.
+Jede Rechnung beantwortet vier Fragen
+Üben Sie, sie unten zu finden, und lassen Sie es dann von Unletter für Sie erledigen.
+Mit einer fingierten Rechnung üben
+Machen Sie ein Foto, das funktioniert
+Verstehen Sie Ihre Ergebnisse
+Einen Betrug erkennen
+Halten Sie Ihre Daten privat
+Häufige Fragen
+Hillside Energy, Kundenkonten
+Sehr geehrte(r) Kunde/Kundin,
+Unsere Unterlagen zeigen, dass Ihr Guthaben von $62.40 unbezahlt ist.
+Bitte zahlen Sie am oder vor dem 30. Juni.
+Wenn die Zahlung bis zu diesem Datum nicht eingeht, wird Ihrem Konto eine Mahngebühr von $10 hinzugefügt.
+Sollten Sie Schwierigkeiten bei der Zahlung haben, kontaktieren Sie uns bitte, um Ratenzahlungen zu vereinbaren.
+Zurück
+Wenn Sie jedes Wort auf dem Foto lesen können, kann das Unletter in der Regel auch.
+Tun: Flach hinlegen und den Rahmen ausfüllen
+Alle vier Ecken einbeziehen.
+Vermeiden: Schatten auf der Seite
+Stellen Sie sich an ein Fenster oder schalten Sie ein Licht neben sich ein.
+Vermeiden: Schräg oder abgeschnitten
+Halten Sie das Telefon direkt über den Brief.
+Fügen Sie bei einem Brief mit mehr als einer Seite jede Seite der Reihe nach hinzu, bis zu sechs. Vergessen Sie nicht die Rückseite.
+Ihre Checkliste, der Reihe nach. Wenn es zu viel erscheint, wählen Sie „Schritt für Schritt“.
+Die Wörter in Anführungszeichen
+Diese stammen aus Ihrem Brief. Wählen Sie „Im Brief zeigen“, um zu sehen, wo.
+“Unletter hat dieses Datum aus dem Text berechnet”
+Der Brief enthielt kein klares Datum. Möglicherweise stand dort „innerhalb von 14 Tagen“ oder es wurde ein Datum wie 03/04 verwendet, das auf zwei Arten gelesen werden kann. Überprüfen Sie dies beim Absender.
+“Diese Worte stehen so nicht im Brief”
+Unletter konnte dies nicht mit Ihrem Brief abgleichen. Verlassen Sie sich erst darauf, nachdem Sie es überprüft haben.
+Offizielle Wörter aus Ihrem Brief in Alltagssprache.
+Dinge, die fehlen oder schwer zu lesen sind. Das sind gute Fragen an den Absender.
+Welche davon sind Warnzeichen?
+Wenn Sie unsicher sind, verwenden Sie nicht die Telefonnummer oder den Link im Brief. Suchen Sie die Daten der Organisation selbst auf einer alten Rechnung oder deren offizieller Website heraus und fragen Sie nach.
+Sehen Sie, wie Unletter mit einem Betrugsbrief umgeht
+Ihr Brief wird an Google Gemini gesendet, wo er gelesen wird. Für das, was Google empfängt, gelten die eigenen Regeln von Google.
+Unletter speichert keine Kopie Ihres Briefes.
+Der geöffnete Brief wird in diesem Browser-Tab gespeichert, bis Sie zum Anfang zurückkehren oder den Tab schließen.
+Gespeicherte Briefe bleiben in diesem Browser. Jeder, der dieses Gerät nutzt, könnte sie öffnen, speichern Sie sie daher nicht auf einem geteilten Computer.
+Um etwas auf einem Foto zu verbergen, wählen Sie „Angaben verdecken“ und ziehen Sie vor dem Senden eine Markierung darüber. Sie können es vor dem Foto auch auf dem Papier abdecken.
+Kann das falsch sein?
+Ja. KI kann Briefe falsch lesen. Deshalb werden Daten und Beträge mit den Wörtern dahinter angegeben. Überprüfen Sie diese immer mit dem Original.
+Mein Brief ist nicht auf Englisch. Spielt das eine Rolle?
+Nein. Fügen Sie ihn einfach hinzu und wählen Sie oben auf der Seite Ihre Sprache aus. Alles wird sofort darauf umgestellt.
+Kann ich jemand anderem bei seinem Brief helfen?
+Ja. Öffnen Sie den Brief gemeinsam und senden Sie den Plan über Teilen oder drucken Sie ihn aus. Gespeicherte Briefe behalten den Text und den Plan, aber nicht die Fotos.
+Wie bekomme ich die App auf den Startbildschirm meines Handys?
+Öffnen Sie Unletter auf dem iPhone in Safari, tippen Sie auf die Teilen-Schaltfläche und dann auf „Zum Home-Bildschirm“. Öffnen Sie unter Android das Menü des Browsers und suchen Sie nach „App installieren“ oder „Zum Home-Bildschirm“.
+Funktioniert das ohne Internet?
+Bereits gespeicherte Briefe lassen sich weiterhin öffnen. Für das Lesen eines neuen Briefes ist eine Verbindung erforderlich.
+Ist das eine Rechts- oder Medizinberatung?
+Nein. Sie hilft Ihnen, einen Brief zu verstehen. Sprechen Sie bei Gerichtsdokumenten, Schulden, Gesundheit oder Einwanderung mit einer qualifizierten Fachperson. Vielerorts gibt es kostenlose Angebote.
+Von wem ist er?
+Schauen Sie oben und auf die Unterschrift. Dieser stammt von einem Energieversorger. Kennen Sie diesen? Seien Sie andernfalls besonders vorsichtig.
+Was wollen sie?
+Finden Sie den Satz, der Sie betrifft. Hier schulden Sie noch $62.40.
+Bis wann?
+Achten Sie auf ein Datum oder Wörter wie „innerhalb“ und „spätestens“. Hier ist es der 30 June. Tragen Sie es in Ihren Kalender ein.
+Was, wenn Sie nichts tun?
+Achten Sie auf „falls“, „bei Nicht-“ oder „wird“. Hier wird eine Mahngebühr von $10 erhoben.
+Jetzt kennen Sie die vier Fragen
+Ist Ihnen die letzte Zeile aufgefallen? Sie können darum bitten, in Raten zu zahlen. Hilfe versteckt sich oft am Ende, und Unletter sucht ebenfalls danach.
+„Zahlen Sie mit Geschenkkarten und nennen Sie uns die Nummern.“
+Echte Unternehmen und Regierungen verlangen keine Geschenkkarten.
+„Wenn Sie nicht den gesammten Betrag zahlen können, kontaktieren Sie uns, um einen Zahlungsplan zu vereinbaren.“
+Hilfe anzubieten ist in echten Briefen üblich. Prüfen Sie dennoch, wer ihn abgeschickt hat.
+„Informieren Sie Ihre Bank nicht über diese Zahlung.“
+Wer von Ihnen verlangt, eine Zahlung geheim zu halten, versucht Sie daran zu hindern, Hilfe zu bekommen.
+„Unsere Bankdaten haben sich geändert. Zahlen Sie auf dieses neue Konto ein.“
+Dies ist ein häufiger Trick. Rufen Sie das Unternehmen unter einer Nummer an, die Sie bereits haben, bevor Sie bezahlen.
+„Bitte geben Sie bei einer Kontaktaufnahme Ihre Referenznummer an.“
+Eine Referenznummer hilft ihnen, Ihr Konto zu finden.
+Frage {n} von {total}
+Abgeschlossen
+Erneut starten
+Beenden
+Nächste Frage
+Das ist richtig.
+Nicht ganz, das ist ein Warnsignal.
+Nicht ganz, das ist normal.
+Warnsignal
+Normal
+Sie haben eine unbezahlte Wasserrechnung und können um Zahlungshilfe bitten
+Das Wasserunternehmen teilt mit, dass Sie £186.40 schulden. Sie können den gesamten Betrag bezahlen, Ratenzahlung beantragen oder einen günstigeren Tarif anfordern.
+Jemand könnte Ihr Zuhause aufsuchen und eine Gebühr von £25 erheben.
+Zahlen Sie den vollständigen Betrag, wenn Sie können
+Beantragen Sie einen Zahlungsplan oder den günstigeren Tarif
+Jemand könnte vorbeikommen, wenn Sie nicht bezahlt oder sich gemeldet haben
+Die unbezahlte Rechnung
+Mögliche zusätzliche Gebühr, falls ein Hausbesuch erforderlich ist
+Prüfen Sie, ob Sie dies schulden
+Vergleichen Sie den Betrag mit Ihrer letzten Rechnung und allen getätigten Zahlungen.
+Entscheiden Sie, ob Sie alles bezahlen können
+Wenn ja, bezahlen Sie über die Daten auf einer früheren Rechnung oder der offiziellen Website des Unternehmens.
+Wenn nein, bitten Sie um einen Zahlungsplan
+So können Sie in kleineren Beträgen bezahlen. Kontaktieren Sie diese vor Ablauf der Frist.
+Sammeln Sie einen Einkommensnachweis
+Zum Beispiel Gehaltsabrechnungen oder Leistungsbescheide. Diese benötigen Sie für den günstigeren Tarif.
+Notieren Sie, mit wem Sie gesprochen haben und wann
+Sie können das Notizfeld auf dieser Seite nutzen.
+Noch nicht bezahlt.
+Geld, das Sie schulden.
+Ein günstigerer Tarif für Personen mit geringem Einkommen.
+Jemand vom Unternehmen, der Hausbesuche macht.
+Der Brief enthält keine Telefonnummer und keine Adresse. Suchen Sie auf einer früheren Rechnung nach diesen.
+Es wird nicht genannt, wer den günstigeren Tarif erhalten kann.
+Die Klasse Ihres Kindes besucht das Science Museum
+Die Schule benötigt ein unterschriebenes Formular und 18,50 $ von Ihnen vor dem Ausflug. Wenn die Kosten ein Problem darstellen, können Sie im Büro um Hilfe bitten.
+Ihr Kind wird nicht an dem Ausflug teilnehmen können.
+Fragen Sie im Büro nach, wenn Sie Hilfe bei den Kosten benötigen.
+Geben Sie das unterschriebene Formular und das Geld zurück.
+Der Tag des Ausflugs.
+Kosten für ein Kind, einschließlich Fahrt und Eintritt.
+Suchen Sie die Einverständniserklärung, die dem Brief beilag.
+Wenn sie fehlt, fragen Sie im Schulbüro nach einer anderen.
+Wenn die Kosten ein Problem darstellen, wenden Sie sich an das Büro.
+Der Brief besagt, dass dies vertraulich behandelt wird.
+Unterschreiben Sie das Formular.
+Überprüfen Sie, ob Name und Klasse Ihres Kindes eingetragen sind.
+Senden Sie das Formular und 18,50 $ an das Schulbüro.
+Verlangen Sie eine Quittung, wenn Sie bar bezahlen.
+Packen Sie am Tag des Ausflugs Lunchpaket und eine regenfeste Jacke ein.
+Ein Papier, das Sie unterschreiben, um zu sagen, dass Ihr Kind mitgehen darf.
+Von Ihnen ordnungsgemäß unterschrieben.
+Sie werden es anderen Leuten nicht sagen.
+Es steht nicht darin, wie man bezahlen soll, wie etwa bar oder mit Karte.
+Diese Paketbenachrichtigung weist Anzeichen von Betrug auf.
+Es besagt, dass ein Paket wartet und fordert Sie auf, eine Gebühr von 45 $ mit Geschenkkarten zu bezahlen. Echte Zustelldienste nehmen keine Geschenkkarten als Bezahlung an.
+Es besagt, dass das Paket vernichtet wird und Sie strafrechtlich verfolgt werden. Drohungen wie diese werden verwendet, um Sie zu drängen.
+Das Datum, das sie verwenden, um Druck auf Sie auszuüben. Sie müssen bis dahin nicht bezahlen.
+Die Gebühr, die sie wollen. Zahlen Sie sie nicht.
+Zahlen Sie nicht, rufen Sie nicht an und teilen Sie keine Kartennummern mit.
+Zahlungen mit Geschenkkarten sind sehr schwer zurückzubekommen.
+Erwarten Sie ein Paket? Überprüfen Sie es selbst.
+Nutzen Sie die eigene Website oder App des Geschäfts oder Zustelldienstes, nicht die Angaben in diesem Brief.
+Erzählen Sie es jemandem, dem Sie vertrauen.
+Darüber zu sprechen macht es einfacher, Tricks zu erkennen.
+Melden Sie es.
+Ihr Postdienst oder Verbraucherschutz kann Ihnen sagen, wie.
+Bereits bezahlt? Kontaktieren Sie jetzt Ihre Bank und das Geschenkartenunternehmen.
+Schnell zu handeln gibt Ihnen die beste Chance, die Zahlung zu stoppen.
+Vor Gericht gebracht werden.
+Es fordert Sie auf, mit Geschenkkarten zu bezahlen.
+Es fordert Sie auf, dies vor Ihrer Bank geheim zu halten.
+Es droht Ihnen und lässt Ihnen sehr wenig Zeit.
+Es verwendet nicht Ihren Namen und gibt keine Sendungsnummer an.
+Wer es gesendet hat. Der Brief hat keine Adresse, Website oder Firmennummer.
+Sie haben einen Termin im Krankenhaus für Ihre Augen.
+Das Krankenhaus möchte Sie für eine Augenuntersuchung sehen. Sagen Sie Bescheid, wenn Sie nicht kommen können, und fahren Sie danach nicht nach Hause.
+Wenn Sie ihn verpassen, ohne Bescheid zu sagen, stoppen sie möglicherweise Ihre Überweisung und schicken Sie zu Ihrem Arzt zurück.
+Fragen Sie nach einem Dolmetscher, falls Sie einen benötigen.
+Sagen Sie Bescheid, wenn Sie nicht kommen können.
+Ihr Termin, um 10:20 Uhr. Kommen Sie bis 10:05 Uhr.
+Überprüfen Sie, ob Sie an diesem Tag gehen können.
+Wenn nicht, sagen Sie es der Klinik frühzeitig, damit sie eine andere Zeit anbieten kann.
+Fragen Sie nach einem Dolmetscher, wenn es helfen würde.
+Der Brief besagt, dass Sie nach einem fragen können.
+Planen Sie, wie Sie nach Hause kommen.
+Die Augentropfen können Ihre Sicht verschwimmen lassen, fahren Sie also an diesem Tag nicht Auto.
+Schreiben Sie eine Liste Ihrer Medikamente.
+Nehmen Sie sie mit, zusammen mit allen Brillen, die Sie benutzen.
+Ihr Arzt hat das Krankenhaus gebeten, Sie zu sehen.
+Jemand anderem gegeben.
+Die Klinik hört auf, sich um Sie zu kümmern.
+Augentropfen, die Ihre Pupillen größer machen, damit die Rückseite des Auges untersucht werden kann.
+Der Brief enthält keine Telefonnummer. Schauen Sie auf der offiziellen Website des Krankenhauses nach.
+Ihre Miete steigt.
+Der Vertreter Ihres Vermieters möchte Ihre Miete von 1.150 $ auf 1.240 $ pro Monat erhöhen. Sie können vor Beginn antworten.
+Der Brief besagt, dass wenn Sie nicht antworten, dies als Ja gewertet wird.
+Antworten Sie schriftlich, wenn Sie nicht einverstanden sind oder Fragen haben.
+Die neue Miete beginnt
+Neue Miete jeden Monat
+Miete, die Sie jetzt zahlen
+Finden Sie Ihren Mietvertrag
+Sehen Sie nach, was darin steht, wann und wie die Miete steigen kann.
+Fragen Sie einen kostenlosen Wohnungsberater nach den Regeln an Ihrem Wohnort.
+Viele Orte begrenzen, wie stark die Miete steigen darf und wie viel Vorlaufzeit Sie erhalten müssen.
+Entscheiden Sie, was Sie sagen möchten
+Sie könnten akzeptieren, eine geringere Erhöhung verlangen oder um eine Erklärung bitten.
+Antworten Sie vor Ablauf der Frist schriftlich.
+Behalten Sie eine Kopie und notieren Sie das Datum, an dem Sie sie gesendet haben.
+Beginnend am.
+Sagen Sie ihnen Ihre Meinung.
+Wird so behandelt, als hätten Sie Ja gesagt.
+Es wird kein Grund für die Erhöhung genannt.
+Es steht nicht darin, wohin Sie Ihre Antwort senden sollen.
+Sie haben einen Strafzettel fürs Parken, und frühes Bezahlen halbiert ihn.
+Die Stadt sagt, Ihr Auto stand zu lange in einer Parkbucht. Sie können frühzeitig einen geringeren Betrag zahlen oder ihn anfechten, wenn Sie glauben, dass er falsch ist.
+Die Buße steigt auf 90 $ und kann an ein Inkassobüro übergeben werden.
+Den geringeren Betrag bezahlen
+Oder senden Sie Ihren Einspruch
+Letzter Tag zur Zahlung der vollständigen Buße
+Wenn Sie früh bezahlen
+Die vollständige Buße
+Wenn Sie spät bezahlen
+Überprüfen Sie die Details
+War es Ihr Auto und waren Sie an diesem Datum dort?
+Wählen Sie: bezahlen oder Einspruch erheben
+Der niedrigere Preis wird gehalten, während Ihr Einspruch geprüft wird.
+Wenn Sie bezahlen, nutzen Sie die offizielle Website der Stadt.
+Falsche Strafzettel sind häufig, nutzen Sie daher keine per Textnachricht gesendeten Links.
+Wenn Sie Einspruch erheben, sammeln Sie Beweise
+Zum Beispiel Ihr Parkticket, Fotos oder eine Quittung.
+Die Person, auf die das Auto zugelassen ist.
+Die Zahlung schließt die Angelegenheit ab.
+Ein Aufpreis.
+Sagen Sie, dass Sie es für falsch halten.
+Es steht nicht dabei, welche Straße oder wie viel Uhr.
