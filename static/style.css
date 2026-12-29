@@ -11,8 +11,6 @@
   }
 }
 html { scroll-padding-top: 1rem; }
-html[data-size=large] { font-size: 118%; }
-html[data-size=xlarge] { font-size: 138%; }
 html[data-spacing=wide] body { line-height: 1.95; letter-spacing: .035em; word-spacing: .12em; }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
@@ -24,22 +22,25 @@ h1, h2, h3 { line-height: 1.25; text-wrap: balance; overflow-wrap: break-word; }
 h1 { font-size: clamp(1.8rem, 4.6vw, 3rem); margin: 0 0 1rem; letter-spacing: -.02em; }
 h2 { font-size: 1.3rem; margin: 2.25rem 0 .6rem; }
 h3 { font-size: 1.05rem; margin: 1rem 0 .4rem; }
-.skip { position: absolute; left: -99rem; background: var(--paper); padding: .6rem 1rem; z-index: 9; }
-.skip:focus { left: 1rem; top: 1rem; }
+.skip { position: absolute; inset-inline-start: -99rem; background: var(--paper); padding: .6rem 1rem; z-index: 9; }
+.skip:focus { inset-inline-start: 1rem; top: 1rem; }
 .sr { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; }
 
-.top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .25rem 1.5rem; max-width: 76rem; margin: auto; padding: 1rem 1.25rem; }
+.top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .25rem 1.5rem; max-width: 1292px; margin: auto; padding: 16px 20px; position: relative; }
+#language { padding: .35rem .5rem; }
 .brand { font-weight: 700; font-size: 1.35rem; text-decoration: none; padding: .3rem 0; }
 nav { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.4rem; }
 nav a, nav summary { padding: .55rem 0; cursor: pointer; text-decoration: none; }
 nav a:hover, nav summary:hover, nav [aria-current] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .35em; }
-.display { position: relative; }
-.menu { position: absolute; inset-inline-end: 0; z-index: 5; width: max-content; max-width: min(19rem, calc(100vw - 2.5rem)); background: var(--paper);
-  border: 1px solid var(--soft); border-radius: 8px; padding: 1rem; box-shadow: 0 10px 28px #0a1a3033; }
-.menu fieldset { border: 0; margin: 0 0 .6rem; padding: 0; }
-.menu legend { font-weight: 700; padding: 0; }
-.menu label { display: flex; align-items: flex-start; gap: .6rem; padding: .35rem 0; cursor: pointer; }
-.menu input { width: 1.2rem; height: 1.2rem; margin: .25rem 0 0; flex: none; accent-color: var(--ink); }
+/* Measured in pixels, so the slider stays still under your finger while the text grows. */
+.menu { position: absolute; inset-inline-end: 20px; top: 100%; z-index: 5; width: min(320px, calc(100vw - 40px)); font-size: 17px; background: var(--paper);
+  border: 1px solid var(--soft); border-radius: 8px; padding: 16px; box-shadow: 0 10px 28px #0a1a3033; }
+.size { display: flex; align-items: center; gap: 12px; }
+.size input { flex: 1; min-width: 0; height: 32px; margin: 0; accent-color: var(--ink); cursor: pointer; }
+.small-a { font-size: 15px; } .big-a { font-size: 28px; line-height: 1; }
+.menu output { display: block; text-align: center; font-weight: 700; margin-bottom: 8px; }
+.menu label { display: flex; align-items: flex-start; gap: 10px; padding: 6px 0; cursor: pointer; }
+.menu input[type=checkbox] { width: 20px; height: 20px; margin: 4px 0 0; flex: none; accent-color: var(--ink); }
 
 main { max-width: 76rem; margin: auto; padding: 1.5rem 1.25rem 5rem; }
 main:focus, h1:focus, h2:focus, h3:focus { outline: 0; }
@@ -128,6 +129,7 @@ aside h2 { margin-top: 0; }
 .one h3 { font-size: 1.6rem; margin: .2rem 0 .6rem; }
 .one p { margin: 0 0 .6rem; }
 .speaking { box-shadow: -6px 0 0 var(--marker); }
+[dir=rtl] .speaking { box-shadow: 6px 0 0 var(--marker); }
 .terms { margin: 0; }
 .terms div { border-top: 1px solid var(--line); padding: .6rem 0; }
 .terms dt { font-weight: 700; }
@@ -140,6 +142,12 @@ aside h2 { margin-top: 0; }
 dialog { width: min(42rem, calc(100% - 2rem)); max-height: 90vh; border: 0; border-radius: 10px; padding: 1.5rem; background: var(--paper); color: var(--ink); }
 dialog::backdrop { background: #0a142699; }
 dialog h2 { margin: 0 0 .8rem; }
+.folder { list-style: none; margin: 0; padding: 0; max-height: 50vh; overflow: auto; }
+.folder label { display: flex; align-items: center; gap: .8rem; padding: .5rem 0; border-top: 1px solid var(--line); cursor: pointer; }
+.folder input { width: 1.4rem; height: 1.4rem; flex: none; accent-color: var(--ink); }
+.folder .thumb { width: 3.2rem; height: 3.6rem; flex: none; object-fit: cover; }
+.folder .thumb.pdf { font-size: .9rem; }
+.folder span { min-width: 0; overflow-wrap: anywhere; }
 #coverCanvas { display: block; max-width: 100%; max-height: 55vh; margin: auto; touch-action: none; cursor: crosshair; border: 1px solid var(--line); }
 
 /* the guide */
@@ -168,11 +176,10 @@ dialog h2 { margin: 0 0 .8rem; }
 .faq summary { font-weight: 700; padding: .8rem 0; text-decoration: none; }
 .faq p { margin: 0 0 1rem; }
 
-@media (pointer: coarse) { .hint { display: none; } }
+.on-phone { display: none; }
+@media (pointer: coarse) { .on-phone { display: inline; } .on-computer { display: none; } }
 @media (max-width: 52rem) {
-  .top { position: relative; }
-  .display { position: static; }
-  .menu { inset-inline: 1.25rem; width: auto; max-width: none; }
+  .menu { inset-inline: 20px; width: auto; }
   .practice > div:last-child { order: -1; }
   .start, .columns, .practice { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
   aside { position: static; order: 2; max-height: none; overflow: visible; }

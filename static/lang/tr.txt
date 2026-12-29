@@ -1,0 +1,149 @@
+İçeriğe geç
+Ana menü
+Mektuplarım
+Nasıl çalışır
+Yazı boyutu
+Satırlar ve kelimeler arasında daha fazla boşluk
+Dil
+Mektubu çekin.
+Ne yapacağınızı öğrenin.
+Bir fatura, form veya resmî mektup ekleyin. Ne anlama geldiğini, son tarihini ve ne yapmanız gerektiğini basit sözlerle öğrenin.
+Fotoğraf çek
+Fotoğraflarınızdan seçin
+PDF seç
+Dosya seç
+Klasör seç
+veya buraya bırakın
+Metni yapıştır
+Mektubun metni
+Mektubumu oku
+İptal
+Mektubunuz okunmak üzere Google Gemini'ye gönderilir. Unletter onu saklamaz.
+Gizliliğiniz nasıl korunuyor
+Elinizde mektup yok mu? Bizimkilerden birini açın
+Ödenmemiş bir su faturası
+Küçük yazılarda gizli yardımı bulun
+Bir okul gezisi
+Bir form, bir ücret ve üç tarih
+Bir kargo bildirimi
+Bu mektupta bir tuhaflık var
+İlk kez mi geldiniz?
+Önce uydurma bir mektupla alıştırma yapın
+Unletter ne işe yarar
+Önemli mektuplar çoğu zaman zor okunur ve tek bir satırı kaçırmak size para veya süre kaybettirebilir. Unletter o satırı görmenize ve sonra ne yapacağınızı bilmenize yardım eder.
+Şunlar için kullanın
+Faturalar, gecikme bildirimleri ve borç mektupları
+Okul, konut veya devlet mektupları
+Randevular, formlar ve sigorta mektupları
+Dolandırıcılık olabileceğini düşündüğünüz bir mesaj
+Şu durumlarda işinize yarar
+Başka bir dilde daha rahat okuyorsanız
+Resmî dili karışık veya stresli buluyorsanız
+Sesli dinlemek veya daha büyük yazı istiyorsanız
+Bir yakınınıza, arkadaşınıza veya komşunuza mektuplarında yardım ediyorsanız
+Bilmekte fayda var
+Ücretsizdir ve hesap açmanız gerekmez
+Her tarih ve tutar, alındığı sözleri gösterir; böylece kontrol edebilirsiniz
+Hata yapabilir ve bir avukatın, doktorun veya danışmanın yerini tutmaz
+Kaydettiğiniz mektuplar sonraki tarihleriyle burada görünür. Bu cihazda kalırlar.
+Yaklaşanlar
+Kaydedildi
+Kayıtlı tüm mektupları sil
+Bu uydurma bir mektup ve planı önceden yazıldı. Bunun için yapay zekâ kullanılmadı.
+Mektup
+Plana dön
+Bu bir dolandırıcılık olabilir
+Hiçbir şey yapmazsanız:
+Mektuplarım'a kaydet
+Sesli oku
+Paylaş
+Yazdır
+Ne yapmalı
+Tarihler
+Hepsini takvime ekle
+Para
+Kelime açıklamaları
+Mektuptan anlaşılmayanlar
+Bu mektup hakkında sorun
+Taksitle ödeyebilir miyim?
+Sor
+Notlarım
+Kiminle, ne zaman konuştuğunuz ve varsa referans numarası.
+Yapay zekâ mektupları yanlış okuyabilir. Tarihleri ve tutarları aslıyla karşılaştırın. Bu, hukuki, tıbbi veya mali tavsiye değildir.
+Kopyala
+Kapat
+Özel bilgileri kapat
+Göndermek istemediğiniz yerlerin üzerinden sürükleyin, örneğin hesap numarası.
+Tamam
+Sonuncuyu geri al
+Bu klasörden seçin
+En fazla {n} dosya işaretleyin. Siz “Mektubumu oku”yu seçene kadar hiçbir şey gönderilmez.
+Mektubuma ekle
+Unletter'a ulaşılamıyor. Bağlantınızı kontrol edip yeniden deneyin.
+Bir sorun oldu. Yeniden deneyin.
+Bu cihazda yer kalmadı, son değişikliğiniz kaydedilmedi.
+Bir seferde en fazla {n} sayfa ekleyebilirsiniz.
+PDF en fazla 3 MB olabilir. Daha küçük bir dosya deneyin veya sayfaların fotoğrafını çekin.
+Bu dosya açılamadı. Bir fotoğraf (JPG veya PNG) ya da PDF kullanın.
+Sayfa {n}
+Bilgileri kapat
+Kaldır
+Bu sayfalar birlikte çok büyük. Birini kaldırıp yeniden deneyin.
+Bu klasörde fotoğraf veya PDF yok.
+Mektubunuz okunuyor. Bir iki dakika sürebilir.
+Hâlâ okunuyor. Uzun mektuplar daha çok zaman alır.
+Önce bir fotoğraf ekleyin veya metni yapıştırın.
+Bu sözler mektupta bulunamadı. Kendiniz kontrol edin.
+Mektupta göster
+Tarih net değil
+Unletter bu tarihi metinden hesapladı. Güvenmeden önce kontrol edin.
+Takvime ekle
+Yanıt taslağı yaz
+Telefon metni
+Daha basit açıkla
+Hepsi tamam. Bu mektup için yapılacak başka bir şey yok.
+{total} adımdan {n} tanesi tamam
+Tüm adımları göster
+Adım adım
+Adım {n}/{total}
+Yapılmadı olarak işaretle
+Tamam, sonraki adım
+Şimdilik atla
+Gönderen: {name}
+Bu mektubu şu dilde açıkla: {language}
+Yazılıyor…
+Mektubunuza bakılıyor…
+Plan kopyalandı. Bir mesaja veya e-postaya yapıştırın.
+Tarayıcınız kopyalamayı engelledi. Yazdırmayı deneyin.
+Okumayı durdur
+Bu cihazda bu dil için ses yok. Ayarlardan ekleyebilirsiniz.
+Bu mektup zaten Mektuplarım'da.
+Bu cihaza kaydedildi. Mektuplarım'da bulabilirsiniz.
+Tarayıcınız kaydedemedi. Yazdırın veya paylaşın.
+Hepsi tamam
+Sırada: {step}
+Sil
+Hepsini silmek için yeniden dokunun
+Durduruldu.
+Notlarınızı saklamak için bu mektubu kaydedin.
+Kopyalandı
+Kopyalamak için metni seçin
+Kendi mektuplarınızı okuma şu anda kapalı. Örnek mektuplar çalışmaya devam ediyor.
+Çevrimdışı görünüyorsunuz. Kayıtlı mektuplar ve örnekler yine açılır. Yeni bir mektup okumak için bağlanınca sayfayı yenileyin.
+Mektup bir süre veriyor: {limit}
+bu tarihi kontrol edin
+Unletter ile hazırlandı. Asıl mektupla karşılaştırın.
+Mektuptan: {quote}
+Bu sayfa şimdilik yalnızca İngilizce.
+Unletter şimdilik Google yapay zekâ kotasını doldurdu. Bir dakika bekleyip yeniden deneyin.
+Okuma hizmeti meşgul. Bir dakika sonra yeniden deneyin.
+Okuma hizmeti hata verdi. Birazdan yeniden deneyin.
+Okuma hizmetine ulaşılamıyor. Birazdan yeniden deneyin.
+Bu mektup tek seferde okunamayacak kadar uzun. Bir veya iki sayfa deneyin.
+Bu mektup için yanıt gelmedi. Daha net bir fotoğraf deneyin veya metni yapıştırın.
+Yanıt eksik geldi. Yeniden deneyin.
+Bu bir mektup, fatura veya forma benzemiyor. Başka bir fotoğraf deneyin.
+Plan yapmaya yetecek okunaklı metin yoktu. Daha net bir fotoğraf deneyin veya metni yapıştırın.
+Bir fotoğraf ekleyin veya mektuptan biraz daha yapıştırın.
+Unletter bugünkü sınırına ulaştı. Yarın yeniden gelin.
+Saatlik sınıra ulaştınız. Daha sonra yeniden deneyin.

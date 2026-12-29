@@ -20,15 +20,16 @@
     <nav aria-label="Main">
       <a href="/#mine">My letters</a>
       <a href="/guide.html" aria-current="page">How it works</a>
+      <select id="language" aria-label="Language"></select>
       <details class="display">
         <summary>Text size</summary>
         <div class="menu">
-          <fieldset>
-            <legend>Text size</legend>
-            <label><input type="radio" name="size" value="normal"> Normal</label>
-            <label><input type="radio" name="size" value="large"> Large</label>
-            <label><input type="radio" name="size" value="xlarge"> Extra large</label>
-          </fieldset>
+          <div class="size">
+            <span class="small-a" aria-hidden="true">A</span>
+            <input type="range" min="80" max="160" step="5" value="100" aria-label="Text size">
+            <span class="big-a" aria-hidden="true">A</span>
+          </div>
+          <output></output>
           <label><input type="checkbox"> More space between lines and words</label>
         </div>
       </details>
@@ -36,6 +37,8 @@
   </header>
 
   <main id="main" class="guide" tabindex="-1">
+    <p id="englishOnly" class="notice" hidden>This page is only in English for now.</p>
+    <div data-english lang="en" dir="ltr">
     <h1>Every letter answers <mark>four questions</mark></h1>
     <p class="lead">Practise finding them below, then let Unletter do it for you.</p>
     <ul class="contents">
@@ -117,7 +120,7 @@
     <section id="questions" aria-labelledby="faqHead">
       <h2 id="faqHead">Common questions</h2>
       <details class="faq"><summary>Can it be wrong?</summary><p>Yes. AI can misread letters. That's why dates and amounts come with the words behind them. Always check those against the original.</p></details>
-      <details class="faq"><summary>My letter isn't in English. Does that matter?</summary><p>No. Add it as it is and choose the language you want it explained in. Buttons and menus are only in English for now.</p></details>
+      <details class="faq"><summary>My letter isn't in English. Does that matter?</summary><p>No. Add it as it is and pick your language at the top of the page. The app and its explanations will use it. Only this guide stays in English.</p></details>
       <details class="faq"><summary>Can I help someone else with their letter?</summary><p>Yes. Open their letter with them, then use Share to send them the plan, or print it. Saved letters keep the text and the plan, but not the photos.</p></details>
       <details class="faq"><summary>How do I put it on my phone's home screen?</summary><p>On iPhone, open Unletter in Safari, tap the share button, then “Add to Home Screen”. On Android, open the browser menu and look for “Install app” or “Add to Home screen”.</p></details>
       <details class="faq"><summary>Does it work without internet?</summary><p>Letters you've saved still open. Reading a new letter needs a connection.</p></details>
@@ -125,6 +128,7 @@
     </section>
 
     <section aria-label="Start"><a class="button" href="/">Read a letter</a></section>
+    </div>
   </main>
 </body>
 </html>

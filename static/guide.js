@@ -1,3 +1,5 @@
+import { language, startLanguage } from "./i18n.js";
+
 const $ = (id) => document.getElementById(id);
 
 // ---- practice letter ----
@@ -54,3 +56,6 @@ QUIZ.forEach(([line, isSign, why]) => {
   li.append(p, row, out);
   $("quiz").append(li);
 });
+
+const englishNote = () => { $("englishOnly").hidden = language === "English"; };
+startLanguage(englishNote).then(englishNote);

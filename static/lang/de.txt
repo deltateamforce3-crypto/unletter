@@ -1,0 +1,149 @@
+Zum Inhalt springen
+Hauptmenü
+Meine Briefe
+So funktioniert es
+Textgröße
+Mehr Abstand zwischen Zeilen und Wörtern
+Sprache
+Brief fotografieren.
+Wissen, was zu tun ist.
+Fügen Sie eine Rechnung, ein Formular oder einen amtlichen Brief hinzu. Sie erfahren in einfachen Worten, was er bedeutet, bis wann und was zu tun ist.
+Foto aufnehmen
+Aus Ihren Fotos wählen
+PDF wählen
+Dateien wählen
+Ordner wählen
+oder hier ablegen
+Text einfügen
+Text des Briefs
+Meinen Brief lesen
+Abbrechen
+Ihr Brief wird zum Lesen an Google Gemini gesendet. Unletter speichert ihn nicht.
+So schützen wir Ihre Daten
+Kein Brief zur Hand? Öffnen Sie einen von uns
+Eine unbezahlte Wasserrechnung
+Finden Sie die Hilfe im Kleingedruckten
+Ein Schulausflug
+Ein Formular, ein Betrag und drei Termine
+Eine Paketbenachrichtigung
+Mit diesem Brief stimmt etwas nicht
+Zum ersten Mal hier?
+Üben Sie zuerst mit einem erfundenen Brief
+Wofür Unletter da ist
+Wichtige Briefe sind oft schwer zu lesen, und eine übersehene Zeile kann Geld oder eine Frist kosten. Unletter hilft Ihnen, diese Zeile zu finden und zu wissen, was als Nächstes zu tun ist.
+Nutzen Sie es für
+Rechnungen, Mahnungen und Schuldenbriefe
+Briefe von Schule, Vermietung oder Behörden
+Termine, Formulare und Versicherungsbriefe
+Eine Nachricht, die Betrug sein könnte
+Es hilft, wenn Sie
+Leichter in einer anderen Sprache lesen
+Amtsdeutsch verwirrend oder stressig finden
+Vorlesen oder größeren Text möchten
+Eltern, Freunden oder Nachbarn mit ihrer Post helfen
+Gut zu wissen
+Es ist kostenlos und braucht kein Konto
+Zu jedem Datum und Betrag sehen Sie die Originalworte und können sie prüfen
+Es kann Fehler machen und ersetzt keine Rechts-, Arzt- oder Fachberatung
+Gespeicherte Briefe erscheinen hier mit ihren nächsten Terminen. Sie bleiben auf diesem Gerät.
+Demnächst
+Gespeichert
+Alle gespeicherten Briefe löschen
+Dieser Brief ist erfunden, der Plan wurde vorab geschrieben. Dafür wurde keine KI benutzt.
+Der Brief
+Zurück zum Plan
+Das könnte Betrug sein
+Wenn Sie nichts tun:
+In Meine Briefe speichern
+Vorlesen
+Teilen
+Drucken
+Was zu tun ist
+Termine
+Alle in den Kalender
+Geld
+Wörter erklärt
+Was der Brief nicht klar sagt
+Frage zu diesem Brief
+Kann ich in Raten zahlen?
+Fragen
+Meine Notizen
+Mit wem Sie wann gesprochen haben und jedes Aktenzeichen.
+KI kann Briefe falsch lesen. Prüfen Sie Termine und Beträge am Original. Dies ist keine Rechts-, Medizin- oder Finanzberatung.
+Kopieren
+Schließen
+Private Angaben verdecken
+Ziehen Sie über alles, was Sie nicht senden möchten, zum Beispiel eine Kontonummer.
+Fertig
+Letztes rückgängig
+Aus diesem Ordner wählen
+Wählen Sie bis zu {n} aus. Nichts wird gesendet, bevor Sie „Meinen Brief lesen“ wählen.
+Zu meinem Brief hinzufügen
+Unletter ist nicht erreichbar. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.
+Etwas ist schiefgelaufen. Versuchen Sie es erneut.
+Auf diesem Gerät ist kein Platz mehr. Ihre letzte Änderung wurde nicht gespeichert.
+Sie können bis zu {n} Seiten auf einmal hinzufügen.
+PDFs dürfen bis zu 3 MB groß sein. Nehmen Sie eine kleinere Datei oder fotografieren Sie die Seiten.
+Diese Datei ließ sich nicht öffnen. Nehmen Sie ein Foto (JPG oder PNG) oder ein PDF.
+Seite {n}
+Angaben verdecken
+Entfernen
+Die Seiten sind zusammen zu groß. Entfernen Sie eine und versuchen Sie es erneut.
+In diesem Ordner sind keine Fotos oder PDFs.
+Ihr Brief wird gelesen. Das kann ein bis zwei Minuten dauern.
+Es wird noch gelesen. Längere Briefe brauchen mehr Zeit.
+Fügen Sie zuerst ein Foto oder den Text hinzu.
+Diese Worte stehen so nicht im Brief. Prüfen Sie es selbst.
+Im Brief zeigen
+Datum unklar
+Unletter hat dieses Datum aus dem Text berechnet. Prüfen Sie es, bevor Sie sich darauf verlassen.
+In den Kalender
+Antwort entwerfen
+Text für den Anruf
+Einfacher erklären
+Alles erledigt. Mehr ist für diesen Brief nicht zu tun.
+{n} von {total} erledigt
+Alle Schritte zeigen
+Schritt für Schritt
+Schritt {n} von {total}
+Als nicht erledigt markieren
+Erledigt, nächster Schritt
+Vorerst überspringen
+Von {name}
+Diesen Brief erklären auf: {language}
+Wird geschrieben…
+Suche in Ihrem Brief…
+Plan kopiert. Fügen Sie ihn in eine Nachricht oder E-Mail ein.
+Ihr Browser hat das Kopieren blockiert. Versuchen Sie es mit Drucken.
+Vorlesen beenden
+Dieses Gerät hat keine Stimme für diese Sprache. Sie können in den Einstellungen eine hinzufügen.
+Dieser Brief ist schon in Meine Briefe.
+Auf diesem Gerät gespeichert. Sie finden ihn unter Meine Briefe.
+Ihr Browser konnte ihn nicht speichern. Drucken oder teilen Sie ihn.
+Alles erledigt
+Als Nächstes: {step}
+Löschen
+Noch einmal tippen, um alle zu löschen
+Angehalten.
+Speichern Sie diesen Brief, um Ihre Notizen zu behalten.
+Kopiert
+Text zum Kopieren markieren
+Eigene Briefe können gerade nicht gelesen werden. Die Beispielbriefe funktionieren weiter.
+Sie sind offenbar offline. Gespeicherte Briefe und Beispiele lassen sich öffnen. Laden Sie neu, sobald Sie verbunden sind, um einen neuen zu lesen.
+Der Brief nennt eine Frist: {limit}
+Datum prüfen
+Erstellt mit Unletter. Vergleichen Sie es mit dem Originalbrief.
+Aus dem Brief: {quote}
+Diese Seite gibt es vorerst nur auf Englisch.
+Unletter hat sein Google-KI-Kontingent vorerst aufgebraucht. Warten Sie eine Minute und versuchen Sie es erneut.
+Der Lesedienst ist ausgelastet. Versuchen Sie es in einer Minute erneut.
+Der Lesedienst hat einen Fehler gemeldet. Versuchen Sie es gleich noch einmal.
+Der Lesedienst ist nicht erreichbar. Versuchen Sie es gleich noch einmal.
+Dieser Brief ist zu lang für einen Durchgang. Versuchen Sie es mit ein oder zwei Seiten.
+Für diesen Brief kam keine Antwort. Nehmen Sie ein schärferes Foto oder fügen Sie den Text ein.
+Die Antwort war unvollständig. Versuchen Sie es erneut.
+Das sieht nicht nach einem Brief, einer Rechnung oder einem Formular aus. Versuchen Sie ein anderes Foto.
+Es gab zu wenig lesbaren Text für einen Plan. Nehmen Sie ein schärferes Foto oder fügen Sie den Text ein.
+Fügen Sie ein Foto oder etwas mehr vom Brief hinzu.
+Unletter hat sein Tageslimit erreicht. Kommen Sie morgen wieder.
+Sie haben das Stundenlimit erreicht. Versuchen Sie es später erneut.

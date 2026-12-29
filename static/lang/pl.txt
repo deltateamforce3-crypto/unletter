@@ -1,0 +1,149 @@
+Przejdź do treści
+Menu główne
+Moje listy
+Jak to działa
+Rozmiar tekstu
+Większe odstępy między wierszami i słowami
+Język
+Zrób zdjęcie listu.
+Dowiedz się, co dalej.
+Dodaj rachunek, formularz lub pismo urzędowe. Dowiesz się prostymi słowami, co oznacza, do kiedy i co trzeba zrobić.
+Zrób zdjęcie
+Wybierz ze swoich zdjęć
+Wybierz PDF
+Wybierz pliki
+Wybierz folder
+lub upuść je tutaj
+Wklej tekst
+Tekst listu
+Przeczytaj mój list
+Anuluj
+List jest wysyłany do Google Gemini, aby go odczytać. Unletter go nie przechowuje.
+Jak chronimy prywatność
+Nie masz listu pod ręką? Otwórz jeden z naszych
+Niezapłacony rachunek za wodę
+Znajdź pomoc ukrytą w drobnym druku
+Wycieczka szkolna
+Formularz, opłata i trzy terminy
+Zawiadomienie o paczce
+Z tym listem jest coś nie tak
+Pierwszy raz tutaj?
+Najpierw poćwicz na wymyślonym liście
+Do czego służy Unletter
+Ważne listy bywają trudne do przeczytania, a pominięcie jednej linijki może kosztować pieniądze lub termin. Unletter pomaga zauważyć tę linijkę i wiedzieć, co zrobić dalej.
+Używaj do
+Rachunków, wezwań do zapłaty i listów o długach
+Listów ze szkoły, w sprawie mieszkania lub z urzędu
+Wizyt, formularzy i listów z ubezpieczalni
+Wiadomości, która może być oszustwem
+Pomaga, jeśli
+Łatwiej czytasz w innym języku
+Język urzędowy jest dla ciebie trudny lub stresujący
+Chcesz słuchać na głos lub mieć większy tekst
+Pomagasz bliskim lub sąsiadom z ich pocztą
+Warto wiedzieć
+Jest bezpłatny i nie wymaga konta
+Każda data i kwota pokazuje słowa, z których pochodzi, więc można ją sprawdzić
+Może się mylić i nie zastępuje prawnika, lekarza ani doradcy
+Zapisane listy pojawią się tutaj z najbliższymi terminami. Zostają na tym urządzeniu.
+Najbliższe terminy
+Zapisano
+Usuń wszystkie zapisane listy
+Ten list jest wymyślony, a plan napisano wcześniej. Nie użyto do niego AI.
+List
+Wróć do planu
+To może być oszustwo
+Jeśli nic nie zrobisz:
+Zapisz w Moich listach
+Czytaj na głos
+Udostępnij
+Drukuj
+Co zrobić
+Terminy
+Dodaj wszystkie do kalendarza
+Pieniądze
+Wyjaśnione słowa
+Czego list nie wyjaśnia
+Zapytaj o ten list
+Czy mogę płacić w ratach?
+Zapytaj
+Moje notatki
+Z kim i kiedy była rozmowa oraz numer sprawy.
+AI może źle odczytać list. Sprawdź daty i kwoty w oryginale. To nie jest porada prawna, medyczna ani finansowa.
+Kopiuj
+Zamknij
+Zakryj prywatne dane
+Przeciągnij po tym, czego nie chcesz wysyłać, na przykład po numerze konta.
+Gotowe
+Cofnij ostatnie
+Wybierz z tego folderu
+Zaznacz najwyżej {n}. Nic nie zostanie wysłane, dopóki nie wybierzesz „Przeczytaj mój list”.
+Dodaj do mojego listu
+Nie można połączyć się z Unletter. Sprawdź połączenie i spróbuj ponownie.
+Coś poszło nie tak. Spróbuj ponownie.
+Na tym urządzeniu brakuje miejsca, więc ostatnia zmiana nie została zapisana.
+Limit stron dodawanych naraz: {n}.
+PDF może mieć do 3 MB. Wybierz mniejszy albo zrób zdjęcia stron.
+Nie udało się otworzyć pliku. Użyj zdjęcia (JPG lub PNG) albo PDF.
+Strona {n}
+Zakryj dane
+Usuń
+Te strony są razem za duże. Usuń jedną i spróbuj ponownie.
+W tym folderze nie ma zdjęć ani plików PDF.
+Czytam list. Może to potrwać minutę lub dwie.
+Nadal czytam. Dłuższe listy zajmują więcej czasu.
+Najpierw dodaj zdjęcie lub wklej tekst.
+Nie znaleziono tych słów w liście. Sprawdź samodzielnie.
+Pokaż w liście
+Data niejasna
+Unletter obliczył tę datę na podstawie tekstu. Sprawdź ją, zanim na niej polegasz.
+Dodaj do kalendarza
+Napisz odpowiedź
+Tekst rozmowy telefonicznej
+Wyjaśnij prościej
+Wszystko zrobione. To już całość w sprawie tego listu.
+Zrobione: {n} z {total}
+Pokaż wszystkie kroki
+Krok po kroku
+Krok {n} z {total}
+Oznacz jako niezrobione
+Zrobione, następny krok
+Pomiń na razie
+Od: {name}
+Wyjaśnij ten list w języku: {language}
+Piszę…
+Szukam w liście…
+Plan skopiowany. Wklej go do wiadomości lub e-maila.
+Przeglądarka zablokowała kopiowanie. Spróbuj wydrukować.
+Przestań czytać
+To urządzenie nie ma głosu dla tego języka. Można go dodać w ustawieniach.
+Ten list jest już w Moich listach.
+Zapisano na tym urządzeniu. Znajdziesz go w Moich listach.
+Przeglądarka nie mogła go zapisać. Wydrukuj go lub udostępnij.
+Wszystko zrobione
+Dalej: {step}
+Usuń
+Dotknij ponownie, aby usunąć wszystkie
+Zatrzymano.
+Zapisz ten list, aby zachować notatki.
+Skopiowano
+Zaznacz tekst, aby go skopiować
+Czytanie własnych listów jest teraz wyłączone. Przykłady nadal działają.
+Wygląda na to, że nie masz połączenia. Zapisane listy i przykłady nadal się otwierają. Odśwież stronę po połączeniu, aby przeczytać nowy list.
+List podaje termin: {limit}
+sprawdź tę datę
+Utworzono w Unletter. Porównaj z oryginalnym listem.
+Z listu: {quote}
+Ta strona jest na razie tylko po angielsku.
+Unletter wykorzystał na razie swój limit AI Google. Poczekaj minutę i spróbuj ponownie.
+Usługa czytania jest zajęta. Spróbuj ponownie za minutę.
+Usługa czytania zwróciła błąd. Spróbuj ponownie za chwilę.
+Nie można połączyć się z usługą czytania. Spróbuj ponownie za chwilę.
+Ten list jest za długi na jeden raz. Spróbuj z jedną lub dwiema stronami.
+Brak odpowiedzi dla tego listu. Zrób wyraźniejsze zdjęcie lub wklej tekst.
+Odpowiedź była niepełna. Spróbuj ponownie.
+To nie wygląda na list, rachunek ani formularz. Spróbuj z innym zdjęciem.
+Za mało czytelnego tekstu, aby zrobić plan. Zrób wyraźniejsze zdjęcie lub wklej tekst.
+Dodaj zdjęcie lub wklej większy fragment listu.
+Unletter osiągnął dzisiejszy limit. Wróć jutro.
+Osiągnięto limit godzinowy. Spróbuj później.

@@ -48,7 +48,7 @@ Run the tests with `python3 -m unittest` and `node --test`. They use a stand-in 
 | `GEMINI_API_KEY` | none | Turns on letter reading |
 | `GEMINI_MODEL` | `gemini-3.8-flash` | Model to use |
 | `GEMINI_BACKUP_MODELS` | `gemini-3.5-flash-lite,gemini-3.6-flash,gemini-3.1-flash-lite` | Up to three models to try in order when the main one is busy or slow. Set it empty to turn this off |
-| `HOURLY_PER_VISITOR` | `20` | Requests per visitor per hour |
+| `HOURLY_PER_VISITOR` | `40` | Requests per visitor per hour |
 | `DAILY_TOTAL` | `300` | Requests per day for everyone |
 | `HOST`, `PORT` | `127.0.0.1`, `8010` | Where the server listens |
 | `TRUST_PROXY` | off | Set to `1` only behind a proxy such as Render |

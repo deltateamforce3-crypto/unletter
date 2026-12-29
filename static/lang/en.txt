@@ -1,0 +1,149 @@
+Skip to content
+Main
+My letters
+How it works
+Text size
+More space between lines and words
+Language
+Snap the letter.
+Get the next step.
+Add a bill, form or official letter. You'll get what it means, when it's due and what to do, in plain words.
+Take a photo
+Choose from your photos
+Choose a PDF
+Choose files
+Choose a folder
+or drop them here
+Paste the text instead
+Text of the letter
+Read my letter
+Cancel
+Your letter is sent to Google Gemini to be read. Unletter doesn't store it.
+How your privacy works
+No letter handy? Open one of ours
+An unpaid water bill
+Find the help hidden in the small print
+A school trip
+A form, a fee and three dates
+A parcel notice
+Something isn't right with this one
+New here?
+Practise with a pretend letter first
+What Unletter is for
+Important letters are often hard to read, and missing one line can cost you money or a deadline. Unletter helps you spot that line and know what to do next.
+Use it for
+Bills, late notices and debt letters
+School, housing and council or government letters
+Appointments, forms and insurance letters
+A message you think might be a scam
+It helps if you
+Read more easily in another language
+Find official wording confusing or stressful
+Want it read aloud, or in larger text
+Help a parent, friend or neighbour with their mail
+Good to know
+It's free, with no account to make
+Each date and amount shows the words it came from, so you can check it
+It can make mistakes, and it doesn't replace a lawyer, doctor or adviser
+Letters you save show up here, with their next dates. They stay on this device.
+Coming up
+Saved
+Delete all saved letters
+This is an invented letter with a plan written in advance. No AI was used for it.
+The letter
+Back to the plan
+This could be a scam
+If you do nothing:
+Save to My letters
+Read aloud
+Share
+Print
+What to do
+Dates
+Add all to calendar
+Money
+Words explained
+Couldn't tell from the letter
+Ask about this letter
+Can I pay in smaller amounts?
+Ask
+My notes
+Who you spoke to, when, and any reference number.
+AI can misread letters. Check dates and amounts against the original. This isn't legal, medical or financial advice.
+Copy
+Close
+Cover private details
+Drag across anything you don't want to send, such as an account number.
+Done
+Undo last
+Choose from this folder
+Tick up to {n}. Nothing is sent until you choose “Read my letter”.
+Add to my letter
+Can't reach Unletter. Check your connection and try again.
+Something went wrong. Try again.
+This device is out of space, so your last change wasn't saved.
+You can add up to {n} pages at a time.
+PDFs can be up to 3 MB. Try a smaller one, or photograph the pages.
+That file couldn't be opened. Use a photo (JPG or PNG) or a PDF.
+Page {n}
+Cover details
+Remove
+Those pages are too big together. Remove one and try again.
+There are no photos or PDFs in that folder.
+Reading your letter. This can take a minute or two.
+Still reading. Longer letters take more time.
+Add a photo or paste the text first.
+This wording wasn't found in the letter. Check it yourself.
+Show in letter
+Date not clear
+Unletter worked this date out from the wording. Check it before relying on it.
+Add to calendar
+Draft a reply
+Phone script
+Explain more simply
+All done. That's everything for this letter.
+{n} of {total} done
+Show all steps
+One step at a time
+Step {n} of {total}
+Mark as not done
+Done, next step
+Skip for now
+From {name}
+Explain this letter in {language}
+Writing…
+Looking in your letter…
+Plan copied. Paste it into a message or email.
+Your browser blocked copying. Try Print instead.
+Stop reading
+This device has no voice for this language. You can add one in its settings.
+This letter is already in My letters.
+Saved on this device. Find it under My letters.
+Your browser wouldn't save it. Print or share it instead.
+All done
+Next: {step}
+Delete
+Tap again to delete them all
+Stopped.
+Save this letter to keep your notes.
+Copied
+Select the text to copy
+Reading your own letters is off right now. The example letters still work.
+You seem to be offline. Saved letters and examples still open. Reload when you're connected to read a new one.
+The letter gives a time limit: {limit}
+check this date
+Made with Unletter. Check it against the original letter.
+From the letter: {quote}
+This page is only in English for now.
+Unletter has used up its Google AI allowance for now. Wait a minute and try again.
+The reading service is busy. Try again in a minute.
+The reading service returned an error. Try again shortly.
+The reading service can't be reached. Try again shortly.
+This letter is too long to read in one go. Try one or two pages.
+No answer came back for this letter. Try a clearer photo, or paste the text.
+The answer came back garbled. Try again.
+That doesn't look like a letter, bill or form. Try another photo.
+There wasn't enough readable text to make a plan. Try a clearer photo, or paste the text.
+Add a photo, or paste a bit more of the letter.
+Unletter has reached its limit for today. Come back tomorrow.
+You've reached the hourly limit. Try again later.

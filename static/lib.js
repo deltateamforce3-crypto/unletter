@@ -44,20 +44,21 @@ export function upcoming(plans, now = new Date()) {
     .sort((a, b) => a.date.localeCompare(b.date));
 }
 
-export function planText(plan) {
+const plain = (s, v = {}) => s.replace(/\{(\w+)\}/g, (all, k) => v[k] ?? all);
+export function planText(plan, t = plain) {
   const out = [plan.title, "", plan.summary];
-  if (plan.warnings.length) out.push("", "Warning, this could be a scam:", ...plan.warnings.map((w) => `- ${w}`));
+  if (plan.warnings.length) out.push("", `${t("This could be a scam")}:`, ...plan.warnings.map((w) => `- ${w}`));
   if (plan.deadlines.length) {
-    out.push("", "Dates:", ...plan.deadlines.map((d) => `- ${d.date ? longDate(d.date, plan.language) : "Date not clear"}: ${d.what}`
-      + (d.date && !d.stated ? " (check this date)" : "")));
+    out.push("", `${t("Dates")}:`, ...plan.deadlines.map((d) => `- ${d.date ? longDate(d.date, plan.language) : t("Date not clear")}: ${d.what}`
+      + (d.date && !d.stated ? ` (${t("check this date")})` : "")));
   }
-  if (plan.amounts.length) out.push("", "Money:", ...plan.amounts.map((a) => `- ${a.amount}: ${a.what}`));
-  out.push("", "What to do:", ...plan.steps.map((s, i) => `[${plan.done.includes(i) ? "x" : " "}] ${s.title}${s.detail ? `. ${s.detail}`.replace(/([.!?])\. /, "$1 ") : ""}`));
-  out.push("", "Made with Unletter. Check it against the original letter.");
+  if (plan.amounts.length) out.push("", `${t("Money")}:`, ...plan.amounts.map((a) => `- ${a.amount}: ${a.what}`));
+  out.push("", `${t("What to do")}:`, ...plan.steps.map((s, i) => `[${plan.done.includes(i) ? "x" : " "}] ${s.title}${s.detail ? `. ${s.detail}`.replace(/([.!?])\. /, "$1 ") : ""}`));
+  out.push("", t("Made with Unletter. Check it against the original letter."));
   return out.join("\n");
 }
 
-export function calendarFile(dates, title, now = new Date()) {
+export function calendarFile(dates, title, now = new Date(), t = plain) {
   const esc = (s) => s.replace(/\\/g, "\\\\").replace(/\r?\n/g, "\\n").replace(/([,;])/g, "\\$1");
   const bytes = new TextEncoder();
   const fold = (s) => {   // a line may hold at most 75 bytes
@@ -76,7 +77,7 @@ export function calendarFile(dates, title, now = new Date()) {
     end.setDate(end.getDate() + 1);
     return ["BEGIN:VEVENT", `UID:${stamp}-${i}-${Math.random().toString(36).slice(2)}@unletter`, `DTSTAMP:${stamp}`,
       `DTSTART;VALUE=DATE:${d.date.replace(/-/g, "")}`, `DTEND;VALUE=DATE:${isoDay(end).replace(/-/g, "")}`,
-      `SUMMARY:${esc(d.what)}`, `DESCRIPTION:${esc(`${title}\nFrom the letter: ${d.quote}`)}`,
+      `SUMMARY:${esc(d.what)}`, `DESCRIPTION:${esc(`${title}\n${t("From the letter: {quote}", { quote: d.quote })}`)}`,
       "BEGIN:VALARM", "ACTION:DISPLAY", `DESCRIPTION:${esc(d.what)}`, "TRIGGER:-P2D", "END:VALARM", "END:VEVENT"];
   });
   return ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Unletter//EN", ...events, "END:VCALENDAR", ""].map(fold).join("\r\n");

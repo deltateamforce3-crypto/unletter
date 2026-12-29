@@ -20,15 +20,16 @@
     <nav aria-label="Main">
       <a id="mineLink" href="/#mine">My letters</a>
       <a href="/guide.html">How it works</a>
+      <select id="language" aria-label="Language"></select>
       <details class="display">
         <summary>Text size</summary>
         <div class="menu">
-          <fieldset>
-            <legend>Text size</legend>
-            <label><input type="radio" name="size" value="normal"> Normal</label>
-            <label><input type="radio" name="size" value="large"> Large</label>
-            <label><input type="radio" name="size" value="xlarge"> Extra large</label>
-          </fieldset>
+          <div class="size">
+            <span class="small-a" aria-hidden="true">A</span>
+            <input type="range" min="80" max="160" step="5" value="100" aria-label="Text size">
+            <span class="big-a" aria-hidden="true">A</span>
+          </div>
+          <output></output>
           <label><input type="checkbox"> More space between lines and words</label>
         </div>
       </details>
@@ -46,9 +47,12 @@
           <form id="form">
             <div id="drop" class="drop">
               <div class="pick">
-                <span id="cameraWrap"><input id="camera" class="sr" type="file" accept="image/*" capture="environment"><label for="camera" class="button">Take a photo</label></span>
-                <span><input id="file" class="sr" type="file" accept="image/*,application/pdf" multiple><label for="file" class="button">Choose photos or a PDF</label></span>
-                <span class="hint">or drop them here</span>
+                <span class="on-phone"><input id="camera" class="sr" type="file" accept="image/*" capture="environment"><label for="camera" class="button">Take a photo</label></span>
+                <span class="on-phone"><input id="photos" class="sr" type="file" accept="image/*" multiple><label for="photos" class="button">Choose from your photos</label></span>
+                <span class="on-phone"><input id="pdf" class="sr" type="file" accept="application/pdf"><label for="pdf" class="button quiet">Choose a PDF</label></span>
+                <span class="on-computer"><input id="file" class="sr" type="file" accept="image/*,application/pdf" multiple><label for="file" class="button">Choose files</label></span>
+                <span class="on-computer" id="folderWrap"><input id="folder" class="sr" type="file" webkitdirectory><label for="folder" class="button quiet">Choose a folder</label></span>
+                <span class="on-computer">or drop them here</span>
               </div>
               <ol id="pages" class="pages" hidden></ol>
             </div>
@@ -58,7 +62,6 @@
               <textarea id="text" rows="7" maxlength="30000"></textarea>
             </details>
             <div class="row end">
-              <label class="lang">Explain it in <select id="language"></select></label>
               <button id="submit" type="submit" class="button">Read my letter</button>
               <button id="cancel" type="button" class="button quiet" hidden>Cancel</button>
             </div>
@@ -142,7 +145,7 @@
             <button id="share" type="button" class="button quiet">Share</button>
             <button id="print" type="button" class="button quiet">Print</button>
           </div>
-          <p id="relang" class="row" hidden><label class="lang">Explain it in <select id="language2"></select></label></p>
+          <p id="relang" hidden><button id="relangGo" type="button" class="button"></button></p>
           <p id="planStatus" role="status" aria-live="polite"></p>
 
           <section aria-labelledby="stepsHead">
@@ -179,6 +182,15 @@
     <div class="row">
       <button id="copy" type="button" class="button">Copy</button>
       <button id="closeHelp" type="button" class="button quiet">Close</button>
+    </div>
+  </dialog>
+  <dialog id="folderPick" aria-labelledby="folderTitle">
+    <h2 id="folderTitle">Choose from this folder</h2>
+    <p id="folderHint"></p>
+    <ul id="folderList" class="folder"></ul>
+    <div class="row">
+      <button id="folderAdd" type="button" class="button">Add to my letter</button>
+      <button id="folderCancel" type="button" class="button quiet">Cancel</button>
     </div>
   </dialog>
   <dialog id="cover" aria-labelledby="coverTitle">

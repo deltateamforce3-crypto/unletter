@@ -46,6 +46,38 @@ test("saved letters", () => {
 });
 
 test("offline file list matches what the server offers", () => {
-  const listed = readFileSync("static/sw.js", "utf8").match(/FILES = \[([^\]]+)\]/)[1].match(/"([^"]+)"/g).map((s) => s.slice(1, -1));
+  const sw = readFileSync("static/sw.js", "utf8");
+  const listed = sw.match(/FILES = \[([\s\S]*?)\.\.\./)[1].match(/"([^"]+)"/g).map((s) => s.slice(1, -1));
+  for (const code of Object.values(LANGUAGES)) assert.ok(sw.includes(`"${code === "en-GB" ? "en" : code}"`), code);
   for (const f of listed) readFileSync(`static/${f === "/" ? "index.html" : f.slice(1)}`);
+});
+
+test("every phrase exists in every language", () => {
+  const read = (code) => readFileSync(`static/lang/${code}.txt`, "utf8").trimEnd().split("\n");
+  const blanks = (s) => (s.match(/\{\w+\}/g) || []).sort().join();
+  const en = read("en");
+  assert.equal(new Set(en).size, en.length);
+  for (const code of Object.values(LANGUAGES).slice(1)) {
+    const other = read(code);
+    assert.equal(other.length, en.length, code);
+    en.forEach((line, i) => {
+      assert.ok(other[i].trim(), `${code} line ${i + 1}`);
+      assert.equal(blanks(other[i]), blanks(line), `${code} line ${i + 1}`);
+    });
+    const same = en.filter((line, i) => line === other[i] && line.length > 12);
+    assert.deepEqual(same, [], code);
+  }
+
+  const known = new Set(en), used = [];
+  const page = readFileSync("static/index.html", "utf8").replace(/^[\s\S]*<body>/, "").replace(/<select[\s\S]*?<\/select>/g, "");
+  for (const m of page.matchAll(/>([^<>]+)</g)) used.push(m[1].trim());
+  for (const m of page.matchAll(/(?:placeholder|aria-label)="([^"]+)"/g)) used.push(m[1]);
+  for (const file of ["app.js", "lib.js", "guide.js"]) {
+    const code = readFileSync(`static/${file}`, "utf8");
+    for (const m of code.matchAll(/\bt\((?:[\w.()!> ]+\? )?"((?:[^"\\]|\\.)+)"(?: : "((?:[^"\\]|\\.)+)")?/g)) used.push(m[1], m[2]);
+  }
+  for (const m of readFileSync("server.py", "utf8").matchAll(/AppError\(4(?:22|29), "([^"]+)"(?:\s+"([^"]+)")?/g)) used.push(m[1] + (m[2] || ""));
+  const missing = used.filter((s) => s && !known.has(s) && !["Un", "letter", ".", "A"].includes(s));
+  assert.deepEqual(missing, []);
+  assert.ok(used.length > 150);
 });

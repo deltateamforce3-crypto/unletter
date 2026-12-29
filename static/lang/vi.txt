@@ -1,0 +1,149 @@
+Chuyển đến nội dung
+Trình đơn chính
+Thư của tôi
+Cách hoạt động
+Cỡ chữ
+Tăng khoảng cách giữa các dòng và từ
+Ngôn ngữ
+Chụp lá thư.
+Biết việc cần làm.
+Thêm hóa đơn, biểu mẫu hoặc thư chính thức. Bạn sẽ biết thư nói gì, hạn khi nào và cần làm gì, bằng lời dễ hiểu.
+Chụp ảnh
+Chọn từ ảnh của bạn
+Chọn tệp PDF
+Chọn tệp
+Chọn thư mục
+hoặc thả vào đây
+Dán văn bản
+Nội dung thư
+Đọc thư của tôi
+Hủy
+Thư của bạn được gửi đến Google Gemini để đọc. Unletter không lưu thư.
+Cách chúng tôi bảo vệ sự riêng tư của bạn
+Không có thư sẵn? Mở một lá thư mẫu
+Hóa đơn nước chưa trả
+Tìm sự hỗ trợ ẩn trong phần chữ nhỏ
+Chuyến đi của trường
+Một biểu mẫu, một khoản phí và ba ngày cần nhớ
+Thông báo bưu kiện
+Lá thư này có gì đó không ổn
+Lần đầu đến đây?
+Hãy luyện tập với một lá thư giả định trước
+Unletter dùng để làm gì
+Thư quan trọng thường khó đọc, và bỏ sót một dòng có thể khiến bạn mất tiền hoặc lỡ hạn. Unletter giúp bạn thấy dòng đó và biết việc cần làm tiếp theo.
+Dùng cho
+Hóa đơn, thông báo trễ hạn và thư đòi nợ
+Thư từ trường học, nhà ở hoặc cơ quan nhà nước
+Lịch hẹn, biểu mẫu và thư bảo hiểm
+Tin nhắn mà bạn nghi là lừa đảo
+Hữu ích nếu bạn
+Đọc dễ hơn bằng ngôn ngữ khác
+Thấy ngôn ngữ hành chính khó hiểu hoặc căng thẳng
+Muốn nghe đọc to hoặc dùng chữ lớn hơn
+Giúp cha mẹ, bạn bè hoặc hàng xóm xem thư
+Nên biết
+Miễn phí, không cần tạo tài khoản
+Mỗi ngày và số tiền đều kèm câu gốc trong thư để bạn kiểm tra
+Có thể sai sót và không thay thế luật sư, bác sĩ hay cố vấn
+Thư bạn lưu sẽ hiện ở đây cùng các ngày sắp tới. Chúng chỉ nằm trên thiết bị này.
+Sắp tới
+Đã lưu
+Xóa tất cả thư đã lưu
+Đây là lá thư giả định, kế hoạch được viết sẵn. Không dùng AI.
+Lá thư
+Quay lại kế hoạch
+Đây có thể là lừa đảo
+Nếu bạn không làm gì:
+Lưu vào Thư của tôi
+Đọc to
+Chia sẻ
+In
+Việc cần làm
+Ngày tháng
+Thêm tất cả vào lịch
+Tiền
+Giải thích từ ngữ
+Điều lá thư không nói rõ
+Hỏi về lá thư này
+Tôi có thể trả góp không?
+Hỏi
+Ghi chú của tôi
+Bạn đã nói chuyện với ai, khi nào và số tham chiếu nếu có.
+AI có thể đọc sai. Hãy đối chiếu ngày và số tiền với bản gốc. Đây không phải tư vấn pháp lý, y tế hay tài chính.
+Sao chép
+Đóng
+Che thông tin riêng tư
+Kéo qua phần bạn không muốn gửi, chẳng hạn số tài khoản.
+Xong
+Hoàn tác lần cuối
+Chọn từ thư mục này
+Đánh dấu tối đa {n} mục. Không có gì được gửi cho đến khi bạn chọn “Đọc thư của tôi”.
+Thêm vào thư của tôi
+Không kết nối được với Unletter. Kiểm tra mạng và thử lại.
+Đã xảy ra lỗi. Hãy thử lại.
+Thiết bị này hết dung lượng nên thay đổi cuối cùng chưa được lưu.
+Bạn có thể thêm tối đa {n} trang mỗi lần.
+PDF tối đa 3 MB. Hãy thử tệp nhỏ hơn hoặc chụp các trang.
+Không mở được tệp đó. Hãy dùng ảnh (JPG hoặc PNG) hoặc PDF.
+Trang {n}
+Che thông tin
+Bỏ ra
+Các trang này gộp lại quá lớn. Bỏ một trang và thử lại.
+Không có ảnh hay PDF trong thư mục đó.
+Đang đọc thư của bạn. Có thể mất một hoặc hai phút.
+Vẫn đang đọc. Thư dài cần nhiều thời gian hơn.
+Trước tiên hãy thêm ảnh hoặc dán văn bản.
+Không tìm thấy những từ này trong thư. Hãy tự kiểm tra.
+Hiện trong thư
+Ngày không rõ
+Unletter tính ra ngày này từ nội dung thư. Hãy kiểm tra trước khi tin vào nó.
+Thêm vào lịch
+Soạn thư trả lời
+Lời nói khi gọi điện
+Giải thích đơn giản hơn
+Đã xong hết. Lá thư này không còn việc gì nữa.
+Đã xong {n}/{total}
+Hiện tất cả các bước
+Từng bước một
+Bước {n}/{total}
+Đánh dấu chưa xong
+Xong, bước tiếp theo
+Bỏ qua lúc này
+Từ {name}
+Giải thích lá thư này bằng {language}
+Đang viết…
+Đang tìm trong thư của bạn…
+Đã sao chép kế hoạch. Hãy dán vào tin nhắn hoặc email.
+Trình duyệt đã chặn sao chép. Hãy thử in.
+Dừng đọc
+Thiết bị này không có giọng đọc cho ngôn ngữ này. Bạn có thể thêm trong phần cài đặt.
+Lá thư này đã có trong Thư của tôi.
+Đã lưu trên thiết bị này. Tìm trong Thư của tôi.
+Trình duyệt không lưu được. Hãy in hoặc chia sẻ.
+Đã xong hết
+Tiếp theo: {step}
+Xóa
+Chạm lần nữa để xóa tất cả
+Đã dừng.
+Lưu lá thư này để giữ ghi chú.
+Đã sao chép
+Chọn văn bản để sao chép
+Hiện chưa thể đọc thư của riêng bạn. Các thư mẫu vẫn dùng được.
+Có vẻ bạn đang ngoại tuyến. Thư đã lưu và thư mẫu vẫn mở được. Tải lại khi có mạng để đọc thư mới.
+Lá thư đưa ra thời hạn: {limit}
+hãy kiểm tra ngày này
+Tạo bằng Unletter. Hãy đối chiếu với thư gốc.
+Trích từ thư: {quote}
+Trang này hiện chỉ có tiếng Anh.
+Unletter tạm hết hạn mức AI của Google. Đợi một phút rồi thử lại.
+Dịch vụ đọc đang bận. Hãy thử lại sau một phút.
+Dịch vụ đọc báo lỗi. Hãy thử lại sau ít phút.
+Không kết nối được dịch vụ đọc. Hãy thử lại sau ít phút.
+Lá thư này quá dài để đọc một lần. Hãy thử một hoặc hai trang.
+Không có kết quả cho lá thư này. Hãy thử ảnh rõ hơn hoặc dán văn bản.
+Câu trả lời không đầy đủ. Hãy thử lại.
+Đây không giống thư, hóa đơn hay biểu mẫu. Hãy thử ảnh khác.
+Không đủ chữ đọc được để lập kế hoạch. Hãy thử ảnh rõ hơn hoặc dán văn bản.
+Thêm ảnh hoặc dán thêm nội dung thư.
+Unletter đã đạt giới hạn hôm nay. Hãy quay lại vào ngày mai.
+Bạn đã đạt giới hạn mỗi giờ. Hãy thử lại sau.

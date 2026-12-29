@@ -1,0 +1,149 @@
+Ir para o conteúdo
+Principal
+Minhas cartas
+Como funciona
+Tamanho do texto
+Mais espaço entre linhas e palavras
+Idioma
+Fotografe a carta.
+Saiba o que fazer.
+Adicione uma conta, um formulário ou uma carta oficial. Você saberá o que significa, até quando e o que fazer, em palavras simples.
+Tirar uma foto
+Escolher das suas fotos
+Escolher um PDF
+Escolher arquivos
+Escolher uma pasta
+ou solte-os aqui
+Colar o texto
+Texto da carta
+Ler minha carta
+Cancelar
+Sua carta é enviada ao Google Gemini para ser lida. O Unletter não a guarda.
+Como protegemos sua privacidade
+Sem uma carta à mão? Abra uma das nossas
+Uma conta de água em atraso
+Encontre a ajuda escondida nas letras miúdas
+Um passeio da escola
+Um formulário, um pagamento e três datas
+Um aviso de encomenda
+Há algo errado nesta carta
+Primeira vez aqui?
+Pratique antes com uma carta inventada
+Para que serve o Unletter
+Cartas importantes costumam ser difíceis de ler, e perder uma linha pode custar dinheiro ou um prazo. O Unletter ajuda você a ver essa linha e a saber o que fazer depois.
+Use para
+Contas, avisos de atraso e cartas de dívida
+Cartas da escola, da moradia ou do governo
+Consultas, formulários e cartas de seguro
+Uma mensagem que pode ser golpe
+Ajuda se você
+Lê melhor em outro idioma
+Acha a linguagem oficial confusa ou estressante
+Quer ouvir em voz alta ou com letras maiores
+Ajuda um parente, amigo ou vizinho com a correspondência
+Bom saber
+É grátis e não precisa criar conta
+Cada data e valor mostra as palavras de onde veio, para você conferir
+Pode errar e não substitui um advogado, médico ou consultor
+As cartas salvas aparecem aqui com as próximas datas. Elas ficam neste aparelho.
+Próximas datas
+Salva
+Apagar todas as cartas salvas
+Esta carta é inventada e o plano foi escrito antes. Nenhuma IA foi usada.
+A carta
+Voltar ao plano
+Isto pode ser um golpe
+Se você não fizer nada:
+Salvar em Minhas cartas
+Ler em voz alta
+Compartilhar
+Imprimir
+O que fazer
+Datas
+Adicionar todas ao calendário
+Dinheiro
+Palavras explicadas
+O que a carta não deixa claro
+Pergunte sobre esta carta
+Posso pagar em parcelas menores?
+Perguntar
+Minhas anotações
+Com quem você falou, quando, e qualquer número de referência.
+A IA pode ler errado. Confira datas e valores no original. Isto não é orientação jurídica, médica ou financeira.
+Copiar
+Fechar
+Cobrir dados privados
+Arraste sobre o que não quiser enviar, como um número de conta.
+Pronto
+Desfazer o último
+Escolher desta pasta
+Marque até {n}. Nada é enviado até você escolher “Ler minha carta”.
+Adicionar à minha carta
+Não foi possível acessar o Unletter. Verifique sua conexão e tente de novo.
+Algo deu errado. Tente de novo.
+Este aparelho está sem espaço, então sua última mudança não foi salva.
+Você pode adicionar até {n} páginas por vez.
+PDFs podem ter até 3 MB. Tente um menor ou fotografe as páginas.
+Não foi possível abrir esse arquivo. Use uma foto (JPG ou PNG) ou um PDF.
+Página {n}
+Cobrir dados
+Remover
+Essas páginas juntas são grandes demais. Remova uma e tente de novo.
+Não há fotos nem PDFs nessa pasta.
+Lendo sua carta. Pode levar um ou dois minutos.
+Ainda lendo. Cartas longas demoram mais.
+Primeiro adicione uma foto ou cole o texto.
+Estas palavras não foram encontradas na carta. Confira você mesmo.
+Mostrar na carta
+Data não clara
+O Unletter calculou esta data pelo texto. Confira antes de confiar nela.
+Adicionar ao calendário
+Escrever uma resposta
+Roteiro para ligar
+Explicar mais fácil
+Tudo feito. Não falta nada nesta carta.
+{n} de {total} feitos
+Mostrar todos os passos
+Um passo de cada vez
+Passo {n} de {total}
+Marcar como não feito
+Feito, próximo passo
+Pular por enquanto
+De {name}
+Explicar esta carta em {language}
+Escrevendo…
+Procurando na sua carta…
+Plano copiado. Cole em uma mensagem ou e-mail.
+Seu navegador bloqueou a cópia. Tente imprimir.
+Parar de ler
+Este aparelho não tem voz para este idioma. Você pode adicionar uma nas configurações.
+Esta carta já está em Minhas cartas.
+Salva neste aparelho. Encontre-a em Minhas cartas.
+Seu navegador não conseguiu salvar. Imprima ou compartilhe.
+Tudo feito
+Próximo: {step}
+Apagar
+Toque de novo para apagar todas
+Parado.
+Salve esta carta para guardar suas anotações.
+Copiado
+Selecione o texto para copiar
+A leitura das suas cartas está desligada no momento. Os exemplos ainda funcionam.
+Parece que você está sem internet. Cartas salvas e exemplos ainda abrem. Recarregue quando estiver conectado para ler uma nova.
+A carta dá um prazo: {limit}
+confira esta data
+Feito com o Unletter. Compare com a carta original.
+Da carta: {quote}
+Por enquanto esta página só está em inglês.
+O Unletter esgotou por ora sua cota da IA do Google. Espere um minuto e tente de novo.
+O serviço de leitura está ocupado. Tente de novo em um minuto.
+O serviço de leitura deu um erro. Tente de novo em breve.
+Não foi possível acessar o serviço de leitura. Tente de novo em breve.
+Esta carta é longa demais para ler de uma vez. Tente uma ou duas páginas.
+Não houve resposta para esta carta. Tente uma foto mais nítida ou cole o texto.
+A resposta chegou incompleta. Tente de novo.
+Isso não parece uma carta, conta ou formulário. Tente outra foto.
+Não havia texto legível suficiente para um plano. Tente uma foto mais nítida ou cole o texto.
+Adicione uma foto ou cole um pouco mais da carta.
+O Unletter chegou ao limite de hoje. Volte amanhã.
+Você chegou ao limite por hora. Tente mais tarde.

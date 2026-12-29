@@ -34,7 +34,7 @@ BACKUP_MODELS = [m.strip() for m in os.environ.get(
 API_BASE = os.environ.get("GEMINI_BASE", "https://generativelanguage.googleapis.com/v1beta")
 # Vercel always sets X-Forwarded-For itself, so visitors can't fake it there.
 TRUST_PROXY = os.environ.get("TRUST_PROXY") == "1" or os.environ.get("VERCEL") == "1"
-HOURLY_PER_VISITOR = int(os.environ.get("HOURLY_PER_VISITOR", "20"))
+HOURLY_PER_VISITOR = int(os.environ.get("HOURLY_PER_VISITOR", "40"))
 DAILY_TOTAL = int(os.environ.get("DAILY_TOTAL", "300"))
 
 MAX_BODY = 4_400_000  # Vercel rejects requests over 4.5 MB
@@ -58,7 +58,9 @@ FILES = {
     "/icon-180.png": ("icon-180.png", "image/png"),
     "/icon-512.png": ("icon-512.png", "image/png"),
     **{f"/{name}.js": (f"{name}.js", "text/javascript; charset=utf-8")
-       for name in ("app", "lib", "examples", "prefs", "guide", "sw")},
+       for name in ("app", "lib", "i18n", "examples", "prefs", "guide", "sw")},
+    **{f"/lang/{f.name}": (f"lang/{f.name}", "text/plain; charset=utf-8")
+       for f in (STATIC / "lang").glob("*.txt")},
 }
 MONTHS = ("jan", "feb", "mar", "apr", "may", "jun",
           "jul", "aug", "sep", "oct", "nov", "dec")

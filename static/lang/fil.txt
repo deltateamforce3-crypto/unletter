@@ -1,0 +1,149 @@
+Pumunta sa nilalaman
+Pangunahing menu
+Mga sulat ko
+Paano ito gumagana
+Laki ng teksto
+Mas maluwag na pagitan ng mga linya at salita
+Wika
+Kunan ang sulat.
+Alamin ang susunod.
+Magdagdag ng bayarin, form o opisyal na sulat. Malalaman mo sa simpleng salita ang ibig sabihin, hanggang kailan at kung ano ang gagawin.
+Kumuha ng litrato
+Pumili sa mga litrato mo
+Pumili ng PDF
+Pumili ng mga file
+Pumili ng folder
+o i-drop dito
+I-paste ang teksto
+Teksto ng sulat
+Basahin ang sulat ko
+Kanselahin
+Ipinapadala ang sulat mo sa Google Gemini para basahin. Hindi ito itinatago ng Unletter.
+Paano pinoprotektahan ang privacy mo
+Walang sulat ngayon? Buksan ang isa sa amin
+Hindi pa bayad na bayarin sa tubig
+Hanapin ang tulong na nakatago sa maliliit na letra
+Lakbay-aral ng paaralan
+Isang form, isang bayad at tatlong petsa
+Abiso tungkol sa parsela
+May mali sa sulat na ito
+Bago ka rito?
+Magsanay muna sa gawa-gawang sulat
+Para saan ang Unletter
+Madalas mahirap basahin ang mahahalagang sulat, at ang isang linyang nalaktawan ay maaaring magdulot ng gastos o paglampas sa takdang petsa. Tinutulungan ka ng Unletter na makita ang linyang iyon at malaman ang susunod na gagawin.
+Gamitin para sa
+Mga bayarin, abiso ng pagkahuli at sulat tungkol sa utang
+Mga sulat mula sa paaralan, pabahay o gobyerno
+Mga appointment, form at sulat ng insurance
+Mensaheng sa tingin mo ay panloloko
+Makakatulong ito kung ikaw ay
+Mas madaling magbasa sa ibang wika
+Nalilito o nai-stress sa opisyal na pananalita
+Gustong marinig ito o palakihin ang teksto
+Tumutulong sa magulang, kaibigan o kapitbahay sa kanilang sulat
+Mabuting malaman
+Libre ito at hindi kailangan ng account
+Makikita sa bawat petsa at halaga ang mga salitang pinagkunan nito, para masuri mo
+Maaari itong magkamali, at hindi ito kapalit ng abogado, doktor o tagapayo
+Dito lalabas ang mga sulat na ise-save mo at ang susunod na mga petsa. Nananatili ang mga ito sa device na ito.
+Mga paparating
+Na-save
+Burahin ang lahat ng na-save na sulat
+Gawa-gawa ang sulat na ito at isinulat nang maaga ang plano. Walang AI na ginamit dito.
+Ang sulat
+Bumalik sa plano
+Maaaring panloloko ito
+Kung wala kang gagawin:
+I-save sa Mga sulat ko
+Basahin nang malakas
+Ibahagi
+I-print
+Ano ang gagawin
+Mga petsa
+Idagdag lahat sa kalendaryo
+Pera
+Paliwanag ng mga salita
+Mga hindi malinaw sa sulat
+Magtanong tungkol sa sulat na ito
+Puwede ba akong magbayad nang hulugan?
+Magtanong
+Mga tala ko
+Sino ang nakausap mo, kailan, at anumang reference number.
+Maaaring magkamali ng basa ang AI. Ihambing ang mga petsa at halaga sa orihinal. Hindi ito payong legal, medikal o pinansyal.
+Kopyahin
+Isara
+Takpan ang mga pribadong detalye
+I-drag sa ibabaw ng ayaw mong ipadala, tulad ng account number.
+Tapos na
+I-undo ang huli
+Pumili mula sa folder na ito
+Lagyan ng tsek ang hanggang {n}. Walang ipapadala hangga't hindi mo pinipili ang “Basahin ang sulat ko”.
+Idagdag sa sulat ko
+Hindi makakonekta sa Unletter. Tingnan ang koneksyon at subukan muli.
+May naging problema. Subukan muli.
+Puno na ang device na ito, kaya hindi na-save ang huling pagbabago mo.
+Hanggang {n} pahina ang maidaragdag nang sabay.
+Hanggang 3 MB lang ang PDF. Sumubok ng mas maliit, o kunan ng litrato ang mga pahina.
+Hindi mabuksan ang file. Gumamit ng litrato (JPG o PNG) o PDF.
+Pahina {n}
+Takpan ang detalye
+Alisin
+Masyadong malaki ang mga pahinang ito kapag pinagsama. Mag-alis ng isa at subukan muli.
+Walang litrato o PDF sa folder na iyon.
+Binabasa ang sulat mo. Maaaring umabot ng isa o dalawang minuto.
+Binabasa pa rin. Mas matagal ang mahahabang sulat.
+Magdagdag muna ng litrato o i-paste ang teksto.
+Hindi nakita ang mga salitang ito sa sulat. Suriin mo mismo.
+Ipakita sa sulat
+Hindi malinaw ang petsa
+Kinuha ng Unletter ang petsang ito mula sa teksto. Suriin muna bago umasa rito.
+Idagdag sa kalendaryo
+Gumawa ng sagot
+Sasabihin sa telepono
+Ipaliwanag nang mas simple
+Tapos na lahat. Wala nang gagawin para sa sulat na ito.
+{n} sa {total} ang tapos
+Ipakita ang lahat ng hakbang
+Isang hakbang sa bawat pagkakataon
+Hakbang {n} sa {total}
+Markahang hindi pa tapos
+Tapos na, susunod na hakbang
+Laktawan muna
+Mula kay {name}
+Ipaliwanag ang sulat na ito sa {language}
+Isinusulat…
+Hinahanap sa sulat mo…
+Nakopya ang plano. I-paste ito sa mensahe o email.
+Hinarangan ng browser ang pagkopya. Subukang i-print.
+Itigil ang pagbasa
+Walang boses para sa wikang ito ang device. Maaari kang magdagdag sa settings.
+Nasa Mga sulat ko na ang sulat na ito.
+Na-save sa device na ito. Makikita sa Mga sulat ko.
+Hindi ito na-save ng browser. I-print o ibahagi na lang.
+Tapos na lahat
+Susunod: {step}
+Burahin
+Pindutin muli para burahin lahat
+Itinigil.
+I-save ang sulat na ito para manatili ang mga tala mo.
+Nakopya
+Piliin ang teksto para kopyahin
+Hindi muna mababasa ang sarili mong mga sulat. Gumagana pa rin ang mga halimbawa.
+Mukhang offline ka. Bumubukas pa rin ang mga na-save na sulat at halimbawa. I-reload kapag may koneksyon para magbasa ng bago.
+May takdang panahon sa sulat: {limit}
+suriin ang petsang ito
+Ginawa gamit ang Unletter. Ihambing sa orihinal na sulat.
+Mula sa sulat: {quote}
+Ingles lang muna ang pahinang ito.
+Naubos muna ng Unletter ang laan nitong Google AI. Maghintay ng isang minuto at subukan muli.
+Abala ang serbisyo sa pagbasa. Subukan muli makalipas ang isang minuto.
+Nagka-error ang serbisyo sa pagbasa. Subukan muli maya-maya.
+Hindi maabot ang serbisyo sa pagbasa. Subukan muli maya-maya.
+Masyadong mahaba ang sulat para basahin nang isahan. Subukan ang isa o dalawang pahina.
+Walang sagot para sa sulat na ito. Sumubok ng mas malinaw na litrato, o i-paste ang teksto.
+Hindi kumpleto ang dumating na sagot. Subukan muli.
+Mukhang hindi ito sulat, bayarin o form. Sumubok ng ibang litrato.
+Kulang ang nababasang teksto para gumawa ng plano. Sumubok ng mas malinaw na litrato, o i-paste ang teksto.
+Magdagdag ng litrato, o mag-paste pa ng bahagi ng sulat.
+Naabot na ng Unletter ang limitasyon ngayong araw. Bumalik bukas.
+Naabot mo na ang limitasyon kada oras. Subukan muli mamaya.

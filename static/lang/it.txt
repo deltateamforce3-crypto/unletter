@@ -1,0 +1,149 @@
+Vai al contenuto
+Principale
+Le mie lettere
+Come funziona
+Dimensione del testo
+Più spazio tra righe e parole
+Lingua
+Fotografa la lettera.
+Scopri cosa fare.
+Aggiungi una bolletta, un modulo o una lettera ufficiale. Saprai cosa significa, entro quando e cosa fare, in parole semplici.
+Scatta una foto
+Scegli dalle tue foto
+Scegli un PDF
+Scegli i file
+Scegli una cartella
+o trascinali qui
+Incolla il testo
+Testo della lettera
+Leggi la mia lettera
+Annulla
+La tua lettera viene inviata a Google Gemini per essere letta. Unletter non la conserva.
+Come proteggiamo la tua privacy
+Non hai una lettera? Apri una delle nostre
+Una bolletta dell'acqua non pagata
+Trova l'aiuto nascosto tra le righe piccole
+Una gita scolastica
+Un modulo, una quota e tre date
+Un avviso di pacco
+In questa lettera qualcosa non va
+È la prima volta?
+Fai pratica con una lettera inventata
+A cosa serve Unletter
+Le lettere importanti sono spesso difficili da leggere, e saltare una riga può costarti denaro o una scadenza. Unletter ti aiuta a vedere quella riga e a sapere cosa fare dopo.
+Usalo per
+Bollette, solleciti e lettere sui debiti
+Lettere di scuola, casa o uffici pubblici
+Appuntamenti, moduli e lettere assicurative
+Un messaggio che potrebbe essere una truffa
+Ti aiuta se
+Leggi meglio in un'altra lingua
+Trovi il linguaggio ufficiale confuso o stressante
+Vuoi ascoltarlo o avere un testo più grande
+Aiuti un familiare, un amico o un vicino con la posta
+Buono a sapersi
+È gratis e non serve un account
+Ogni data e importo mostra le parole da cui viene, così puoi controllare
+Può sbagliare e non sostituisce un avvocato, un medico o un consulente
+Le lettere salvate appaiono qui con le prossime date. Restano su questo dispositivo.
+In arrivo
+Salvata
+Elimina tutte le lettere salvate
+Questa lettera è inventata e il piano è stato scritto prima. Non è stata usata l'IA.
+La lettera
+Torna al piano
+Potrebbe essere una truffa
+Se non fai nulla:
+Salva in Le mie lettere
+Leggi ad alta voce
+Condividi
+Stampa
+Cosa fare
+Date
+Aggiungi tutte al calendario
+Denaro
+Parole spiegate
+Cosa la lettera non chiarisce
+Chiedi qualcosa su questa lettera
+Posso pagare a rate?
+Chiedi
+Le mie note
+Con chi hai parlato, quando, e ogni numero di riferimento.
+L'IA può leggere male. Controlla date e importi sull'originale. Questa non è consulenza legale, medica o finanziaria.
+Copia
+Chiudi
+Copri i dati privati
+Trascina su ciò che non vuoi inviare, come un numero di conto.
+Fatto
+Annulla l'ultimo
+Scegli da questa cartella
+Seleziona fino a {n} file. Non viene inviato nulla finché non scegli «Leggi la mia lettera».
+Aggiungi alla mia lettera
+Impossibile raggiungere Unletter. Controlla la connessione e riprova.
+Qualcosa è andato storto. Riprova.
+Lo spazio su questo dispositivo è finito, quindi l'ultima modifica non è stata salvata.
+Puoi aggiungere fino a {n} pagine alla volta.
+I PDF possono pesare fino a 3 MB. Provane uno più piccolo o fotografa le pagine.
+Impossibile aprire il file. Usa una foto (JPG o PNG) o un PDF.
+Pagina {n}
+Copri i dati
+Rimuovi
+Queste pagine insieme sono troppo grandi. Rimuovine una e riprova.
+In questa cartella non ci sono foto o PDF.
+Sto leggendo la lettera. Può volerci un minuto o due.
+Sto ancora leggendo. Le lettere lunghe richiedono più tempo.
+Prima aggiungi una foto o incolla il testo.
+Queste parole non sono state trovate nella lettera. Controlla tu.
+Mostra nella lettera
+Data non chiara
+Unletter ha ricavato questa data dal testo. Controllala prima di fidarti.
+Aggiungi al calendario
+Scrivi una risposta
+Testo per telefonare
+Spiega più semplicemente
+Tutto fatto. Non resta altro per questa lettera.
+{n} di {total} fatti
+Mostra tutti i passi
+Un passo alla volta
+Passo {n} di {total}
+Segna come non fatto
+Fatto, passo successivo
+Salta per ora
+Da {name}
+Spiega questa lettera in {language}
+Sto scrivendo…
+Cerco nella lettera…
+Piano copiato. Incollalo in un messaggio o un'e-mail.
+Il browser ha bloccato la copia. Prova a stampare.
+Smetti di leggere
+Questo dispositivo non ha una voce per questa lingua. Puoi aggiungerla nelle impostazioni.
+Questa lettera è già in Le mie lettere.
+Salvata su questo dispositivo. La trovi in Le mie lettere.
+Il browser non è riuscito a salvarla. Stampala o condividila.
+Tutto fatto
+Poi: {step}
+Elimina
+Tocca di nuovo per eliminarle tutte
+Interrotto.
+Salva questa lettera per conservare le note.
+Copiato
+Seleziona il testo da copiare
+Al momento non si possono leggere le tue lettere. Gli esempi funzionano ancora.
+Sembra che tu sia offline. Le lettere salvate e gli esempi si aprono ancora. Ricarica quando sei connesso per leggerne una nuova.
+La lettera indica un termine: {limit}
+controlla questa data
+Creato con Unletter. Confrontalo con la lettera originale.
+Dalla lettera: {quote}
+Per ora questa pagina è solo in inglese.
+Unletter ha esaurito per ora la sua quota di IA di Google. Aspetta un minuto e riprova.
+Il servizio di lettura è occupato. Riprova tra un minuto.
+Il servizio di lettura ha dato un errore. Riprova tra poco.
+Il servizio di lettura non è raggiungibile. Riprova tra poco.
+Questa lettera è troppo lunga da leggere in una volta. Prova con una o due pagine.
+Nessuna risposta per questa lettera. Prova una foto più nitida o incolla il testo.
+La risposta è arrivata incompleta. Riprova.
+Non sembra una lettera, una bolletta o un modulo. Prova un'altra foto.
+Non c'era abbastanza testo leggibile per un piano. Prova una foto più nitida o incolla il testo.
+Aggiungi una foto o incolla un altro po' della lettera.
+Unletter ha raggiunto il limite di oggi. Torna domani.
+Hai raggiunto il limite orario. Riprova più tardi.

@@ -1,0 +1,149 @@
+Aller au contenu
+Principal
+Mes lettres
+Comment ça marche
+Taille du texte
+Plus d'espace entre les lignes et les mots
+Langue
+Photographiez la lettre.
+Sachez quoi faire.
+Ajoutez une facture, un formulaire ou un courrier officiel. Vous saurez ce qu'il veut dire, pour quand et quoi faire, en mots simples.
+Prendre une photo
+Choisir dans vos photos
+Choisir un PDF
+Choisir des fichiers
+Choisir un dossier
+ou déposez-les ici
+Coller le texte
+Texte de la lettre
+Lire ma lettre
+Annuler
+Votre lettre est envoyée à Google Gemini pour être lue. Unletter ne la conserve pas.
+Comment votre vie privée est protégée
+Pas de lettre sous la main ? Ouvrez l'une des nôtres
+Une facture d'eau impayée
+Trouvez l'aide cachée dans les petites lignes
+Une sortie scolaire
+Un formulaire, un paiement et trois dates
+Un avis de colis
+Quelque chose cloche dans cette lettre
+Première visite ?
+Entraînez-vous d'abord avec une fausse lettre
+À quoi sert Unletter
+Les courriers importants sont souvent difficiles à lire, et manquer une ligne peut vous coûter de l'argent ou un délai. Unletter vous aide à repérer cette ligne et à savoir quoi faire ensuite.
+Utilisez-le pour
+Les factures, rappels et lettres de dettes
+Les courriers de l'école, du logement ou de l'administration
+Les rendez-vous, formulaires et lettres d'assurance
+Un message qui pourrait être une arnaque
+Il vous aide si vous
+Lisez plus facilement dans une autre langue
+Trouvez le langage officiel déroutant ou stressant
+Voulez l'écouter ou agrandir le texte
+Aidez un parent, un ami ou un voisin avec son courrier
+Bon à savoir
+C'est gratuit, sans compte à créer
+Chaque date et montant montre les mots d'origine, pour que vous puissiez vérifier
+Il peut se tromper et ne remplace pas un avocat, un médecin ou un conseiller
+Les lettres enregistrées apparaissent ici avec leurs prochaines dates. Elles restent sur cet appareil.
+À venir
+Enregistrée
+Supprimer toutes les lettres enregistrées
+Cette lettre est inventée et son plan a été écrit à l'avance. Aucune IA n'a été utilisée.
+La lettre
+Revenir au plan
+C'est peut-être une arnaque
+Si vous ne faites rien :
+Enregistrer dans Mes lettres
+Lire à voix haute
+Partager
+Imprimer
+Que faire
+Dates
+Tout ajouter au calendrier
+Argent
+Mots expliqués
+Ce que la lettre ne précise pas
+Poser une question sur cette lettre
+Puis-je payer en plusieurs fois ?
+Demander
+Mes notes
+À qui vous avez parlé, quand, et tout numéro de référence.
+L'IA peut mal lire une lettre. Vérifiez les dates et les montants sur l'original. Ceci n'est pas un conseil juridique, médical ou financier.
+Copier
+Fermer
+Masquer les détails privés
+Faites glisser sur ce que vous ne voulez pas envoyer, comme un numéro de compte.
+Terminé
+Annuler le dernier
+Choisir dans ce dossier
+Cochez jusqu'à {n} fichiers. Rien n'est envoyé avant que vous choisissiez « Lire ma lettre ».
+Ajouter à ma lettre
+Impossible de joindre Unletter. Vérifiez votre connexion et réessayez.
+Un problème est survenu. Réessayez.
+Cet appareil n'a plus d'espace, votre dernière modification n'a pas été enregistrée.
+Vous pouvez ajouter jusqu'à {n} pages à la fois.
+Les PDF sont limités à 3 Mo. Essayez un fichier plus petit ou photographiez les pages.
+Impossible d'ouvrir ce fichier. Utilisez une photo (JPG ou PNG) ou un PDF.
+Page {n}
+Masquer des détails
+Retirer
+Ces pages sont trop lourdes ensemble. Retirez-en une et réessayez.
+Il n'y a ni photo ni PDF dans ce dossier.
+Lecture de votre lettre. Cela peut prendre une minute ou deux.
+Lecture en cours. Les longues lettres prennent plus de temps.
+Ajoutez d'abord une photo ou collez le texte.
+Ces mots n'ont pas été trouvés dans la lettre. Vérifiez vous-même.
+Voir dans la lettre
+Date pas claire
+Unletter a déduit cette date du texte. Vérifiez-la avant de vous y fier.
+Ajouter au calendrier
+Rédiger une réponse
+Texte pour téléphoner
+Expliquer plus simplement
+Tout est fait. Il ne reste rien pour cette lettre.
+{n} sur {total} faits
+Voir toutes les étapes
+Une étape à la fois
+Étape {n} sur {total}
+Marquer comme non fait
+Fait, étape suivante
+Passer pour l'instant
+De {name}
+Expliquer cette lettre en {language}
+Rédaction…
+Recherche dans votre lettre…
+Plan copié. Collez-le dans un message ou un e-mail.
+Votre navigateur a bloqué la copie. Essayez d'imprimer.
+Arrêter la lecture
+Cet appareil n'a pas de voix pour cette langue. Vous pouvez en ajouter une dans les réglages.
+Cette lettre est déjà dans Mes lettres.
+Enregistrée sur cet appareil. Retrouvez-la dans Mes lettres.
+Votre navigateur n'a pas pu l'enregistrer. Imprimez-la ou partagez-la.
+Tout est fait
+Ensuite : {step}
+Supprimer
+Touchez encore pour tout supprimer
+Arrêté.
+Enregistrez cette lettre pour garder vos notes.
+Copié
+Sélectionnez le texte à copier
+La lecture de vos lettres est désactivée pour le moment. Les exemples fonctionnent toujours.
+Vous semblez hors ligne. Les lettres enregistrées et les exemples s'ouvrent toujours. Rechargez une fois connecté pour en lire une nouvelle.
+La lettre donne un délai : {limit}
+vérifiez cette date
+Créé avec Unletter. Vérifiez avec la lettre d'origine.
+Extrait de la lettre : {quote}
+Cette page n'existe qu'en anglais pour l'instant.
+Unletter a épuisé pour l'instant son quota d'IA Google. Attendez une minute et réessayez.
+Le service de lecture est occupé. Réessayez dans une minute.
+Le service de lecture a renvoyé une erreur. Réessayez bientôt.
+Le service de lecture est injoignable. Réessayez bientôt.
+Cette lettre est trop longue pour être lue d'un coup. Essayez une ou deux pages.
+Aucune réponse pour cette lettre. Essayez une photo plus nette ou collez le texte.
+La réponse est arrivée incomplète. Réessayez.
+Cela ne ressemble pas à une lettre, une facture ou un formulaire. Essayez une autre photo.
+Il n'y avait pas assez de texte lisible pour faire un plan. Essayez une photo plus nette ou collez le texte.
+Ajoutez une photo ou collez un peu plus de la lettre.
+Unletter a atteint sa limite du jour. Revenez demain.
+Vous avez atteint la limite horaire. Réessayez plus tard.
